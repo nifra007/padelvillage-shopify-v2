@@ -31,17 +31,35 @@
 
     {% render 'meta-tags' %}
 
-    {%- unless settings.type_header_font.system? -%}
-      {{ settings.type_header_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
-    {%- endunless -%}
-    {%- unless settings.type_body_font.system? -%}
+    {%- liquid
+      assign preload_heading = settings.type_header_font | font_modify: 'weight', settings.heading_weight
+      if preload_heading == blank
+        assign preload_heading = settings.type_header_font
+      endif
+    -%}
+    {%- if preload_heading != blank and preload_heading.system? == false -%}
+      {{ preload_heading | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+    {%- endif -%}
+    {%- if settings.type_body_font != blank and settings.type_body_font.system? == false -%}
       {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
-    {%- endunless -%}
+    {%- endif -%}
 
     {% render 'css-variables' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
-    <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.className = d.className.replace('no-js', 'js');
+        {%- if settings.enable_animations and request.design_mode == false %}
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+          d.classList.add('anim');
+          // Sicherheitsnetz: falls theme.js nicht lädt, Inhalte nicht unsichtbar lassen
+          setTimeout(function () { if (!window.__pvAnimReady) d.classList.remove('anim'); }, 2500);
+        }
+        {%- endif %}
+      })();
+    </script>
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
@@ -49,7 +67,7 @@
     {% render 'structured-data' %}
   </head>
 
-  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}{% if settings.highlight_placeholders %} show-placeholders{% endif %}">
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}{% if settings.highlight_placeholders %} show-placeholders{% endif %}{% if settings.enable_image_zoom %} has-image-zoom{% endif %}">
     <a class="skip-link button" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}
@@ -87,10 +105,8 @@
           email: {{ 'forms.errors.email' | t | json }},
           consent: {{ 'forms.errors.consent' | t | json }},
           formHasErrors: {{ 'forms.errors.summary' | t | json }},
-          eventsEmpty: {{ 'events.empty' | t | json }},
-          eventsRegister: {{ 'events.register' | t | json }},
-          eventsFull: {{ 'events.full' | t | json }},
-          eventsSpotsLeft: {{ 'events.spots_left' | t | json }}
+          pause: {{ 'accessibility.pause' | t | json }},
+          play: {{ 'accessibility.play' | t | json }}
         }
       };
     </script>

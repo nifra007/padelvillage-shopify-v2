@@ -1,51 +1,46 @@
 {
   "sections": {
-    "hero_1": {
-      "type": "hero",
+    "page_hero_1": {
+      "type": "page-hero",
       "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Single-Court, Duell 1 gegen 1]]",
-        "overlay": 40,
-        "layout": "overlay",
-        "height": "medium",
-        "alignment": "left",
-        "color_scheme": "scheme-4",
-        "eyebrow": "Single-Court Soest",
+        "show_breadcrumbs": true,
+        "parent_title": "",
+        "parent_link": "",
+        "breadcrumb_title": "Single-Court",
+        "kicker": "Single-Court Soest",
         "heading": "Single-Court in Soest – Padel 1 gegen 1",
-        "is_page_title": true,
         "text": "<p>Kein vierter Mitspieler in Sicht? Auf dem Single-Court spielst du Padel zu zweit – im direkten 1-gegen-1 auf einem schmaleren Feld. Bei Padel Village stehen dafür gleich zwei Single-Courts bereit, nicht nur einer.</p>",
-        "button_1_label": "Zur Platzbuchung",
-        "button_1_link": "/booking",
-        "button_1_style": "book",
-        "button_2_label": "So funktioniert's",
-        "button_2_link": "/pages/so-funktionierts",
-        "button_2_style": "secondary"
+        "button_label": "Zur Platzbuchung",
+        "button_link": "/booking",
+        "button_style": "light",
+        "link_label": "Kontakt & Anfahrt",
+        "link_url": "/pages/kontakt",
+        "show_image_area": false,
+        "image_placeholder": "",
+        "color_scheme": "scheme-4"
       },
       "blocks": {
         "fact_1": {
           "type": "fact",
           "settings": {
-            "icon": "single",
             "text": "2 Single-Courts"
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "icon": "single",
             "text": "1 gegen 1"
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "icon": "check",
             "text": "Ohne Mitgliedschaft"
           }
         },
         "fact_4": {
           "type": "fact",
           "settings": {
-            "icon": "check",
             "text": "Rund um die Uhr"
           }
         }
@@ -126,48 +121,53 @@
         "column_3"
       ]
     },
-    "rich_text_3": {
-      "type": "rich-text",
+    "content_rows_3": {
+      "type": "content-rows",
       "settings": {
-        "eyebrow": "",
-        "heading": "2 Single-Courts statt nur einem",
-        "is_page_title": false,
-        "text": "<p>Die meisten Padelhallen bauen fast ausschließlich Doppel-Courts – Single-Courts sind die Ausnahme. Bei uns sind es gleich zwei. Das heißt: Du bist nicht darauf angewiesen, vier Leute zusammenzubekommen, und zwei Duelle können parallel laufen, statt dass ihr euch einen Platz teilen müsst.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-2",
+        "kicker": "",
+        "heading": "",
+        "text": "",
+        "layout": "split",
+        "numbered": false,
+        "anchor": "",
         "padding": "medium",
-        "anchor": ""
-      }
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "2 Single-Courts statt nur einem",
+            "text": "<p>Die meisten Padelhallen bauen fast ausschließlich Doppel-Courts – Single-Courts sind die Ausnahme. Bei uns sind es gleich zwei. Das heißt: Du bist nicht darauf angewiesen, vier Leute zusammenzubekommen, und zwei Duelle können parallel laufen, statt dass ihr euch einen Platz teilen müsst.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "Für wen sich der Single-Court lohnt",
+            "text": "<p>Perfekt, wenn ihr <strong>nur zu zweit</strong> seid und trotzdem spielen wollt – spontan nach Feierabend oder als feste Verabredung. Genauso beliebt ist der Single-Court als <strong>Trainingsform</strong>: Ambitionierte Spieler:innen nutzen das 1-gegen-1 gezielt, um an Technik, Beinarbeit und Ballkontrolle zu feilen, weil hier niemand einen Ball für dich mitnehmen kann.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ]
     },
-    "rich_text_4": {
-      "type": "rich-text",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Für wen sich der Single-Court lohnt",
-        "is_page_title": false,
-        "text": "<p>Perfekt, wenn ihr <strong>nur zu zweit</strong> seid und trotzdem spielen wollt – spontan nach Feierabend oder als feste Verabredung. Genauso beliebt ist der Single-Court als <strong>Trainingsform</strong>: Ambitionierte Spieler:innen nutzen das 1-gegen-1 gezielt, um an Technik, Beinarbeit und Ballkontrolle zu feilen, weil hier niemand einen Ball für dich mitnehmen kann.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-1",
-        "padding": "medium",
-        "anchor": ""
-      }
-    },
-    "multicolumn_5": {
+    "multicolumn_4": {
       "type": "multicolumn",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Schritt für Schritt",
         "heading": "So buchst du deinen Single-Court",
         "text": "<p>Auch auf dem Single-Court zahlst du pro Court, nicht pro Person – zu zweit geteilt bleibt Padel günstig.</p>",
         "header_alignment": "left",
@@ -233,10 +233,10 @@
         "column_3"
       ]
     },
-    "faq_6": {
+    "faq_5": {
       "type": "faq",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Fragen & Antworten",
         "heading": "Häufige Fragen zum Single-Court",
         "text": "",
         "layout": "side",
@@ -244,7 +244,7 @@
         "schema_markup": true,
         "color_scheme": "scheme-1",
         "padding": "medium",
-        "anchor": ""
+        "anchor": "faq"
       },
       "blocks": {
         "question_1": {
@@ -283,112 +283,116 @@
         "question_4"
       ]
     },
-    "multicolumn_7": {
-      "type": "multicolumn",
+    "link_tiles_6": {
+      "type": "link-tiles",
       "settings": {
-        "eyebrow": "",
+        "kicker": "Weiterlesen",
         "heading": "Das könnte dich auch interessieren",
         "text": "",
-        "header_alignment": "left",
-        "link_label": "",
-        "link_url": "",
-        "columns_desktop": 2,
-        "style": "outline",
-        "alignment": "left",
-        "numbered": false,
-        "show_images": false,
-        "image_ratio": "landscape",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "primary",
-        "color_scheme": "scheme-1",
-        "padding": "small",
-        "anchor": ""
+        "columns": "4",
+        "anchor": "",
+        "padding": "medium",
+        "color_scheme": "scheme-2"
       },
       "blocks": {
-        "column_1": {
-          "type": "column",
+        "tile_1": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Padel in Soest",
-            "text": "<p>Alle 4 Courts, Ablauf und Standort im Überblick.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Alle 4 Courts, Ablauf und Standort im Überblick.",
             "link": "/pages/padel-soest"
           }
         },
-        "column_2": {
-          "type": "column",
+        "tile_2": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Padel spielen in Soest",
-            "text": "<p>In drei Schritten auf den Court – auch ohne Erfahrung.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "In drei Schritten auf den Court – auch ohne Erfahrung.",
             "link": "/pages/padel-spielen-soest"
           }
         },
-        "column_3": {
-          "type": "column",
+        "tile_3": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Preise",
-            "text": "<p>Preis pro Court statt pro Person.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Preis pro Court statt pro Person.",
             "link": "/pages/preise"
           }
         },
-        "column_4": {
-          "type": "column",
+        "tile_4": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Unsere Padelhalle",
-            "text": "<p>Ausstattung und Verleih im Detail.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Ausstattung und Verleih im Detail.",
             "link": "/pages/padelhalle-soest"
           }
         }
       },
       "block_order": [
-        "column_1",
-        "column_2",
-        "column_3",
-        "column_4"
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4"
       ]
     },
-    "cta_box_8": {
+    "cta_box_7": {
       "type": "cta-box",
       "settings": {
-        "eyebrow": "",
+        "kicker": "Padel Village Soest",
         "heading": "Bereit fürs Duell zu zweit?",
         "text": "<p>Sieh dir den aktuellen Stand zur Platzbuchung an und sichere dir einen unserer zwei Single-Courts.</p>",
         "button_label": "Single-Court in Soest buchen",
         "button_link": "/booking",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-4",
-        "padding": "medium"
-      }
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
+        "padding": "medium",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Doppel-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27 · Soest"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
     }
   },
   "order": [
-    "hero_1",
+    "page_hero_1",
     "multicolumn_2",
-    "rich_text_3",
-    "rich_text_4",
-    "multicolumn_5",
-    "faq_6",
-    "multicolumn_7",
-    "cta_box_8"
+    "content_rows_3",
+    "multicolumn_4",
+    "faq_5",
+    "link_tiles_6",
+    "cta_box_7"
   ]
 }

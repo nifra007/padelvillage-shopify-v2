@@ -10,7 +10,7 @@
         "eyebrow_1": {
           "type": "eyebrow",
           "settings": {
-            "text": "Wertgutschein"
+            "text": "Gutschein"
           }
         },
         "title_2": {
@@ -36,8 +36,8 @@
           "settings": {
             "show_quantity": true,
             "show_inquiry": false,
-            "inquiry_label": "Event anfragen",
-            "inquiry_url": "/pages/events-turniere"
+            "inquiry_label": "Frage stellen",
+            "inquiry_url": "/pages/kontakt"
           }
         },
         "description_7": {
@@ -49,9 +49,9 @@
           "settings": {
             "heading": "So funktioniert's",
             "icon": "sparkle",
-            "content": "<ol><li>Motiv und Betrag wählen, optional direkt an die beschenkte Person schicken.</li><li>Der Gutscheincode kommt per E-Mail – sofort oder zum gewünschten Datum.</li><li>Gutschein ausdrucken oder digital weitergeben und einlösen.</li></ol>",
             "metafield_key": "",
-            "open": false
+            "open": true,
+            "content": "<ol><li>Betrag wählen – auf Wunsch direkt mit E-Mail-Adresse und Nachricht für die beschenkte Person.</li><li>Der Gutscheincode kommt per E-Mail.</li><li>Gutschein ausdrucken oder digital weitergeben.</li></ol>"
           }
         },
         "collapsible_tab_9": {
@@ -59,7 +59,7 @@
           "settings": {
             "heading": "Einlösung",
             "icon": "check",
-            "content": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>",
+            "content": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem einlösen]]</p>",
             "metafield_key": "",
             "open": false
           }
@@ -67,19 +67,9 @@
         "collapsible_tab_10": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Gültigkeit & Teileinlösung",
+            "heading": "Gültigkeit",
             "icon": "calendar",
-            "content": "<p>Gültigkeit: [[PLATZHALTER: Gültigkeit, z. B. 3 Jahre gesetzlich]]</p><p>Teileinlösung: [[PLATZHALTER: Teileinlösung möglich ja/nein]]</p>",
-            "metafield_key": "",
-            "open": false
-          }
-        },
-        "collapsible_tab_11": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Ausdrucken & Verschenken",
-            "icon": "gift",
-            "content": "<p>Mit dem Link in der E-Mail öffnest du deinen Gutschein im Padel-Village-Design – mit Code und QR-Code. Einfach ausdrucken oder digital weiterleiten.</p>",
+            "content": "<p>[[PLATZHALTER: Gültigkeit und Teileinlösung]]</p>",
             "metafield_key": "",
             "open": false
           }
@@ -95,99 +85,58 @@
         "description_7",
         "collapsible_tab_8",
         "collapsible_tab_9",
-        "collapsible_tab_10",
-        "collapsible_tab_11"
+        "collapsible_tab_10"
       ]
     },
-    "multicolumn_2": {
-      "type": "multicolumn",
+    "cta_box_2": {
+      "type": "cta-box",
       "settings": {
-        "eyebrow": "",
-        "heading": "So funktioniert's",
-        "text": "",
-        "header_alignment": "center",
-        "link_label": "",
-        "link_url": "",
-        "columns_desktop": 3,
-        "style": "cards",
-        "alignment": "center",
-        "numbered": true,
-        "show_images": false,
-        "image_ratio": "landscape",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "primary",
-        "color_scheme": "scheme-3",
+        "kicker": "Padel Village Soest",
+        "heading": "Bereit für dein nächstes Match?",
+        "text": "<p>Sichere dir jetzt deinen Wunschtermin online und starte direkt durch.</p>",
+        "button_label": "Jetzt Padelplatz buchen",
+        "button_link": "/booking",
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
         "padding": "medium",
-        "anchor": ""
+        "color_scheme": "scheme-4"
       },
       "blocks": {
-        "column_1": {
-          "type": "column",
+        "fact_1": {
+          "type": "fact",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
-            "title": "Kaufen",
-            "text": "<p>Motiv und Betrag wählen – auf Wunsch direkt mit Empfänger-E-Mail und persönlicher Nachricht.</p>",
-            "price": "",
-            "link_label": "",
-            "link": ""
+            "text": "2 Single-Courts"
           }
         },
-        "column_2": {
-          "type": "column",
+        "fact_2": {
+          "type": "fact",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
-            "title": "E-Mail mit Code",
-            "text": "<p>Der Gutschein kommt sofort oder zum Wunschdatum per E-Mail – zum Ausdrucken oder Weiterleiten.</p>",
-            "price": "",
-            "link_label": "",
-            "link": ""
+            "text": "2 Doppel-Courts"
           }
         },
-        "column_3": {
-          "type": "column",
+        "fact_3": {
+          "type": "fact",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
-            "title": "Einlösen",
-            "text": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>",
-            "price": "",
-            "link_label": "",
-            "link": ""
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27 · Soest"
           }
         }
       },
       "block_order": [
-        "column_1",
-        "column_2",
-        "column_3"
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
       ]
-    },
-    "featured_collection_3": {
-      "type": "featured-collection",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Weitere Gutscheine",
-        "text": "",
-        "collection_handle": "gutscheine",
-        "limit": 8,
-        "layout": "carousel",
-        "columns": 4,
-        "link_label": "Alle Gutscheine",
-        "link_url": "/collections/gutscheine",
-        "color_scheme": "scheme-1",
-        "padding": "medium"
-      }
     }
   },
   "order": [
     "main",
-    "multicolumn_2",
-    "featured_collection_3"
+    "cta_box_2"
   ]
 }

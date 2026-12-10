@@ -1,51 +1,46 @@
 {
   "sections": {
-    "hero_1": {
-      "type": "hero",
+    "page_hero_1": {
+      "type": "page-hero",
       "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Doppel-Court in der Halle Soest]]",
-        "overlay": 40,
-        "layout": "overlay",
-        "height": "medium",
-        "alignment": "left",
-        "color_scheme": "scheme-4",
-        "eyebrow": "Padel Soest",
+        "show_breadcrumbs": true,
+        "parent_title": "",
+        "parent_link": "",
+        "breadcrumb_title": "Padel in Soest",
+        "kicker": "Padel Soest",
         "heading": "Padel in Soest – dein Court bei Padel Village",
-        "is_page_title": true,
         "text": "<p>Du suchst nach einem Ort, um in Soest Padel zu spielen? Bei Padel Village entsteht eine moderne Indoor-Anlage mit vier Courts mitten in der Region. Padel ist die dynamische Mischung aus Tennis und Squash – gespielt auf einem verglasten Court, bei dem die Wände Teil des Spiels sind. Das macht jeden Ballwechsel spannend und sorgt dafür, dass Padel so schnell süchtig macht.</p>",
-        "button_1_label": "Zur Platzbuchung",
-        "button_1_link": "/booking",
-        "button_1_style": "book",
-        "button_2_label": "So funktioniert's",
-        "button_2_link": "/pages/so-funktionierts",
-        "button_2_style": "secondary"
+        "button_label": "Zur Platzbuchung",
+        "button_link": "/booking",
+        "button_style": "light",
+        "link_label": "Kontakt & Anfahrt",
+        "link_url": "/pages/kontakt",
+        "show_image_area": false,
+        "image_placeholder": "",
+        "color_scheme": "scheme-4"
       },
       "blocks": {
         "fact_1": {
           "type": "fact",
           "settings": {
-            "icon": "court",
             "text": "4 Indoor-Courts"
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "icon": "racket",
             "text": "Schlägerverleih"
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "icon": "parking",
             "text": "Kostenlos parken"
           }
         },
         "fact_4": {
           "type": "fact",
           "settings": {
-            "icon": "check",
             "text": "Ohne Mitgliedschaft"
           }
         }
@@ -112,29 +107,40 @@
         "column_2"
       ]
     },
-    "rich_text_3": {
-      "type": "rich-text",
+    "content_rows_3": {
+      "type": "content-rows",
       "settings": {
-        "eyebrow": "",
-        "heading": "Zwei Single-Courts – der Unterschied in Soest",
-        "is_page_title": false,
-        "text": "<p>Die meisten Padelhallen bauen fast ausschließlich Doppel-Courts – Single-Courts sind die Ausnahme. Bei uns sind es gleich zwei. Das heißt für dich: Du bist nicht darauf angewiesen, vier Leute zusammenzubekommen. Zu zweit spontan nach Feierabend spielen funktioniert bei uns genauso gut wie die geplante Vierer-Runde am Wochenende.</p><p>Mehr zum schmaleren Feld, zur Taktik im 1-gegen-1 und wie du deinen Single-Court buchst, findest du auf der <a href=\"/pages/single-court\">eigenen Single-Court-Seite</a>.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-2",
+        "kicker": "",
+        "heading": "",
+        "text": "",
+        "layout": "split",
+        "numbered": false,
+        "anchor": "",
         "padding": "medium",
-        "anchor": ""
-      }
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "Zwei Single-Courts – der Unterschied in Soest",
+            "text": "<p>Die meisten Padelhallen bauen fast ausschließlich Doppel-Courts – Single-Courts sind die Ausnahme. Bei uns sind es gleich zwei. Das heißt für dich: Du bist nicht darauf angewiesen, vier Leute zusammenzubekommen. Zu zweit spontan nach Feierabend spielen funktioniert bei uns genauso gut wie die geplante Vierer-Runde am Wochenende.</p><p>Mehr zum schmaleren Feld, zur Taktik im 1-gegen-1 und wie du deinen Single-Court buchst, findest du auf der <a href=\"/pages/single-court\">eigenen Single-Court-Seite</a>.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "row_1"
+      ]
     },
     "multicolumn_4": {
       "type": "multicolumn",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Schritt für Schritt",
         "heading": "So einfach spielst du bei uns Padel",
         "text": "<p>Du zahlst pro Court, nicht pro Person – aufgeteilt auf mehrere Spieler wird Padel damit richtig günstig.</p>",
         "header_alignment": "left",
@@ -200,48 +206,53 @@
         "column_3"
       ]
     },
-    "rich_text_5": {
-      "type": "rich-text",
+    "content_rows_5": {
+      "type": "content-rows",
       "settings": {
-        "eyebrow": "",
-        "heading": "Für Einsteiger und Fortgeschrittene",
-        "is_page_title": false,
-        "text": "<p>Noch nie gespielt? Padel ist der ideale Einstiegssport. Die Regeln sind schnell erklärt, die ersten Ballwechsel gelingen fast von allein. Wer strukturiert lernen möchte, startet später mit einem Schnupper- oder Anfängerkurs bei unseren Coaches. Ambitionierte Spieler verbessern im Training Technik und Taktik – und messen sich bei Events und Turnieren in der Halle.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-1",
+        "kicker": "",
+        "heading": "",
+        "text": "",
+        "layout": "split",
+        "numbered": false,
+        "anchor": "",
         "padding": "medium",
-        "anchor": ""
-      }
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "Für Einsteiger und Fortgeschrittene",
+            "text": "<p>Noch nie gespielt? Padel ist der ideale Einstiegssport. Die Regeln sind schnell erklärt, die ersten Ballwechsel gelingen fast von allein. Wer strukturiert lernen möchte, startet später mit einem Schnupper- oder Anfängerkurs bei unseren Coaches. Ambitionierte Spieler verbessern im Training Technik und Taktik – und messen sich bei Events und Turnieren in der Halle.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "Zentral in Soest, stark für die Region",
+            "text": "<p>Padel Village liegt am Overweg 27, 59494 Soest, gut erreichbar mit dem Auto und mit kostenlosen Parkplätzen direkt vor der Tür. Als zentrale Indoor-Halle sind wir Anlaufpunkt für den gesamten Kreis Soest – von Lippstadt bis Werl.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ]
     },
-    "rich_text_6": {
-      "type": "rich-text",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Zentral in Soest, stark für die Region",
-        "is_page_title": false,
-        "text": "<p>Padel Village liegt am Overweg 27, 59494 Soest, gut erreichbar mit dem Auto und mit kostenlosen Parkplätzen direkt vor der Tür. Als zentrale Indoor-Halle sind wir Anlaufpunkt für den gesamten Kreis Soest – von Lippstadt bis Werl.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-2",
-        "padding": "medium",
-        "anchor": ""
-      }
-    },
-    "faq_7": {
+    "faq_6": {
       "type": "faq",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Fragen & Antworten",
         "heading": "Häufige Fragen zu Padel in Soest",
         "text": "",
         "layout": "side",
@@ -249,14 +260,14 @@
         "schema_markup": true,
         "color_scheme": "scheme-1",
         "padding": "medium",
-        "anchor": ""
+        "anchor": "faq"
       },
       "blocks": {
         "question_1": {
           "type": "question",
           "settings": {
             "question": "Wo kann man in Soest Padel spielen?",
-            "answer": "<p>Bei Padel Village, Overweg 27 in Soest, auf vier modernen Indoor-Courts – zwei Doppel-Courts und zwei Single-Courts. Die Halle eröffnet [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]].</p>"
+            "answer": "<p>Bei Padel Village, Overweg 27 in Soest, auf vier modernen Indoor-Courts – zwei Doppel-Courts und zwei Single-Courts. Die Halle eröffnet Ende 2026.</p>"
           }
         },
         "question_2": {
@@ -288,127 +299,127 @@
         "question_4"
       ]
     },
-    "multicolumn_8": {
-      "type": "multicolumn",
+    "link_tiles_7": {
+      "type": "link-tiles",
       "settings": {
-        "eyebrow": "",
+        "kicker": "Weiterlesen",
         "heading": "Das könnte dich auch interessieren",
         "text": "",
-        "header_alignment": "left",
-        "link_label": "",
-        "link_url": "",
-        "columns_desktop": 4,
-        "style": "outline",
-        "alignment": "left",
-        "numbered": false,
-        "show_images": false,
-        "image_ratio": "landscape",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "primary",
-        "color_scheme": "scheme-1",
-        "padding": "small",
-        "anchor": ""
+        "columns": "3",
+        "anchor": "",
+        "padding": "medium",
+        "color_scheme": "scheme-2"
       },
       "blocks": {
-        "column_1": {
-          "type": "column",
+        "tile_1": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Moderne Padelhalle in Soest",
-            "text": "<p>Ausstattung, Courts und Komfort im Überblick.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Ausstattung, Courts und Komfort im Überblick.",
             "link": "/pages/padelhalle-soest"
           }
         },
-        "column_2": {
-          "type": "column",
+        "tile_2": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Indoor Padel in Soest",
-            "text": "<p>Warum du bei jedem Wetter spielen kannst.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Warum du bei jedem Wetter spielen kannst.",
             "link": "/pages/indoor-padel-soest"
           }
         },
-        "column_3": {
-          "type": "column",
+        "tile_3": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Padel spielen in Soest",
-            "text": "<p>Der einfachste Weg auf den Court – auch ohne Erfahrung.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Der einfachste Weg auf den Court – auch ohne Erfahrung.",
             "link": "/pages/padel-spielen-soest"
           }
         },
-        "column_4": {
-          "type": "column",
+        "tile_4": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Padel im Kreis Soest",
-            "text": "<p>Die Halle für die ganze Region.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Die Halle für die ganze Region.",
             "link": "/pages/padel-kreis-soest"
           }
         },
-        "column_5": {
-          "type": "column",
+        "tile_5": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Single-Court – Padel 1 gegen 1",
-            "text": "<p>2 Single-Courts für ein Duell zu zweit.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "2 Single-Courts für ein Duell zu zweit.",
             "link": "/pages/single-court"
           }
         }
       },
       "block_order": [
-        "column_1",
-        "column_2",
-        "column_3",
-        "column_4",
-        "column_5"
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "tile_5"
       ]
     },
-    "cta_box_9": {
+    "cta_box_8": {
       "type": "cta-box",
       "settings": {
-        "eyebrow": "",
+        "kicker": "Padel Village Soest",
         "heading": "Bereit für dein erstes Match in Soest?",
-        "text": "<p>Sieh dir den aktuellen Stand zur Platzbuchung an und sei dabei, wenn wir [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]] eröffnen.</p>",
+        "text": "<p>Sieh dir den aktuellen Stand zur Platzbuchung an und sei dabei, wenn wir Ende 2026 eröffnen.</p>",
         "button_label": "Padel Court in Soest buchen",
         "button_link": "/booking",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-4",
-        "padding": "medium"
-      }
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
+        "padding": "medium",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Doppel-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27 · Soest"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
     }
   },
   "order": [
-    "hero_1",
+    "page_hero_1",
     "multicolumn_2",
-    "rich_text_3",
+    "content_rows_3",
     "multicolumn_4",
-    "rich_text_5",
-    "rich_text_6",
-    "faq_7",
-    "multicolumn_8",
-    "cta_box_9"
+    "content_rows_5",
+    "faq_6",
+    "link_tiles_7",
+    "cta_box_8"
   ]
 }

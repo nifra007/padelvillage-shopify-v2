@@ -1,47 +1,65 @@
-# Padel Village Soest – Shopify-Theme
+# Padel Village Soest – Shopify-Theme (v2)
 
-Shopify-OS-2.0-Theme für padelvillage.de. Es ist komplett in Liquid und Vanilla-JS geschrieben, ohne jQuery und ohne Theme-Abhängigkeiten. Alle Texte sind im Theme-Editor änderbar.
+Shopify-OS-2.0-Theme für padelvillage.de. Es ist komplett in Liquid und Vanilla-JS geschrieben, ohne jQuery und ohne Theme-Abhängigkeiten. Alle Texte lassen sich im Theme-Editor ändern.
 
-## Ergebnisse
+**Inhalte:** ausschließlich von padelvillage.de übernommen. Kein Blog.
 
-| # | Ergebnis | Wo |
+**Gestaltung nach Vorbildern:**
+
+| Vorbild | Übernommenes Muster | Umsetzung im Theme |
 |---|---|---|
-| 1 | Vollständiges Theme | Theme-Ordner (`assets/`, `config/`, `layout/`, `locales/`, `sections/`, `snippets/`, `templates/`) |
-| 2 | Seiten, Kollektionen, Produkte mit Handle, Vorlage und Inhalt | [ADMIN-SETUP.md](ADMIN-SETUP.md) Abschnitte 4–7, Daten in `content/` |
-| 3 | URL-Weiterleitungen | [ADMIN-SETUP.md](ADMIN-SETUP.md) Abschnitt 9, Import-Datei `content/redirects.csv` |
-| 4 | Farb- und Schrift-Einstellungen | [FARBEN-SCHRIFTEN.md](FARBEN-SCHRIFTEN.md) |
-| 5 | Platzhalterliste | [PLATZHALTER.md](PLATZHALTER.md), neu erzeugen mit `node scripts/placeholder-report.mjs` |
-| 6 | Temporär eingesetzte Padel-Pulse-Fotos | [FOTOS-PADEL-PULSE.md](FOTOS-PADEL-PULSE.md): keine |
+| perlen-reich.de | Header mit Menü oben und zentriertem Logo; Mega-Menü öffnet beim Hovern | `sections/header.liquid` und `snippets/nav-item.liquid`. Das Menü öffnet mit kurzer Verzögerung, der Header wird dabei weiß, die Links bekommen eine Unterstreichungs-Animation und erscheinen gestaffelt. |
+| perlen-reich.de | Hero mit animierter Leiste, die beim Hovern stoppt | `sections/hero.liquid` (Slideshow mit Fortschrittsbalken) und `snippets/marquee.liquid` (Laufband am unteren Rand) |
+| perlen-reich.de | Scroll-Animationen | Inhalte gleiten beim Scrollen gestaffelt ein, Bilder zoomen leicht. Abschaltbar unter *Theme-Einstellungen → Animationen*. |
+| padel-pulse.de | Gutschein ganz oben | `sections/gift-bar.liquid` über dem Header, dazu eine Gutschein-Kachel im Mega-Menü |
+| padel-pulse.de | Übersichtliche Unterseiten | `sections/page-hero.liquid` (Brotkrumen, Kurzfakten, Button), `content-rows`, `link-tiles` |
+
+Von beiden Vorbildern wurden weder Texte noch Fotos übernommen.
 
 ## Aufbau
 
 ```
-assets/      base.css (Designsystem), theme.js (Navigation, Warenkorb-Drawer, Produkt, Formulare, Einwilligung),
-             logo.png, logo-white.png, og-image.png (QR-Code der Gutscheinseite: Shopify-eigenes vendor/qrcode.js)
-config/      settings_schema.json (Fakten, Gutscheine, Farben, Typografie, SEO, Platzhalter), settings_data.json
+assets/      base.css (Designsystem und Animationen), theme.js (Header, Mega-Menü, Mobilmenü,
+             Slideshow, Laufband, Scroll-Animationen, Warenkorb, Produkt, Formulare, Einwilligung),
+             logo.png, logo-white.png, og-image.png
+config/      settings_schema.json (Fakten, Gutscheine, Farben, Typografie, Animationen, SEO, Platzhalter), settings_data.json
 layout/      theme.liquid, password.liquid
 locales/     de.default.json, en.json
-sections/    43 Sektionen + header-group.json / footer-group.json
-snippets/    Button (/booking-Logik), Icons, Bild/Platzhalter, Preis, Produktkarte, Formularfelder, Consent-Embed …
-templates/   56 Vorlagen: Startseite, Standardseite + 32 Seitenvorlagen, Produkt (Standard, Geschenkkarte, Erlebnis-Gutschein, Event),
-             Kollektion (Standard, Gutscheine, Events), Blog, Artikel, Suche, Warenkorb, 404, Passwort,
-             Kundenkonto (7), gift_card.liquid (druckbarer Gutschein mit QR-Code)
-content/     Seiten-, Blog-, Produkt-, Menü- und Weiterleitungsdaten für die Einrichtung (wird nicht hochgeladen)
-scripts/     placeholder-report.mjs, admin-setup.mjs (ungetestet)
+sections/    37 Sektionen + header-group.json (Gutschein-Leiste, Header) / footer-group.json (Gutschein-Kachel, Footer)
+snippets/    nav-item (Mega-Menü + Mobil-Ebenen), marquee, court-art (Linien-Grafik), button (/booking-Logik), icon, media …
+templates/   Startseite, 16 Seitenvorlagen, Standardseite, Produkt (Standard, Geschenkkarte), Kollektion (Standard, Gutscheine),
+             Suche, Warenkorb, 404, Passwort, Kundenkonto (7), gift_card.liquid (druckbarer Gutschein mit QR-Code)
+content/     Seiten-, Produkt-, Menü- und Weiterleitungsdaten für die Einrichtung (wird nicht hochgeladen)
+scripts/     admin-setup.mjs (ungetestet), placeholder-report.mjs
 docs/        diese Dokumentation (wird nicht hochgeladen)
 ```
 
+## Neue Sektionen
+
+| Sektion | Name im Editor | Zweck |
+|---|---|---|
+| `gift-bar` | Gutschein-Leiste | Leiste über dem Header. Wegklickbar (der Browser merkt sich das), mit Ablaufdatum `JJJJ-MM-TT`; blendet sich auf Gutscheinseiten aus. |
+| `header` | Header | Menü links, Logo mittig, Suche/Konto/Warenkorb/„Court buchen“ rechts. Auf der Startseite transparent über dem Hero. Smart-Sticky: verschwindet beim Runterscrollen und erscheint beim Hochscrollen. |
+| `hero` | Hero (Slideshow) | Bis zu 4 Folien mit Autoplay, Ken-Burns-Zoom und Fortschrittsbalken. Das Laufband unten stoppt beim Hovern; ein Pause-Knopf stoppt alles. |
+| `marquee` | Laufband | Eigenständiges Laufband, optional schräg gestellt |
+| `page-hero` | Seitenkopf | Kopf jeder Unterseite: Brotkrumen, Kicker, Überschrift, Kurzfakten, Button |
+| `content-rows` | Inhaltsblöcke | Textabschnitte als zweispaltige Reihen (Überschrift links, Text rechts) oder mit Bild |
+| `link-tiles` | Querverweise | Kacheln zu verwandten Seiten |
+| `cta-box` | Abschluss-Banner | Blauer Abschluss mit Fakten und zwei Buttons |
+
+Weiterhin enthalten sind image-with-text, multicolumn, rich-text, faq, featured-collection, promo-banner, embed, location, contact-form, custom-liquid und alle Shop-Sektionen.
+
+Entfernt wurden Blog, Artikel, Ankündigungsleiste, Termine, Ranking, Bewertungen, Team, Community, Newsletter, Preistabellen, Fakten-Leiste und Kollektions-Kacheln.
+
 ## Wichtige Konventionen
 
-- **`/booking`:** Jeder Link `/booking` (Buttons, Menü) führt zur Buchungs-URL aus den Theme-Einstellungen. Solange sie leer ist, führt er auf /pages/so-funktionierts, und der Button wird als Platzhalter markiert.
+- **`/booking`:** Jeder Link auf `/booking` (Buttons, Menü) führt zur Buchungs-URL aus den Theme-Einstellungen. Solange keine eingetragen ist, führt er auf /pages/buchen. Dort steht der Hinweis „Online-Buchung noch in Arbeit“, wie auf padelvillage.de.
 - **Platzhalter:** `[[PLATZHALTER: …]]` wird im Frontend gelb markiert, solange *Theme-Einstellungen → Platzhalter* aktiv ist.
-- **Fotos:** Fehlt ein Bild, zeigt die Sektion eine gestreifte Fläche mit Motivbeschreibung.
-- **Einwilligung:** Google Maps und Instagram-Embeds laden erst nach Zustimmung. Grundlage ist das Shopify-Cookie-Banner (Customer Privacy API) oder ein Klick auf „Inhalt laden“.
-- **Formulare:** Kontakt, Event, Business und Training laufen über das Shopify-Kontaktformular und gehen an die Absender-E-Mail des Shops. `?anlass=`, `?kurs=` und `?betreff=` in der URL wählen die passende Option vor.
-- **Gutscheine:** Wertgutscheine sind Shopify-Geschenkkarten (Code, E-Mail, Restguthaben, Empfängerfelder). Erlebnis-Gutscheine sind normale Produkte mit dem Tag `Gutschein`.
-- **Events:** Produkte mit dem Tag `Event` und Personen-Varianten. Der Tag `nur-anfrage` blendet den Warenkorb aus.
-- **Ranking und Termine:** Die Sektionen sind fertig und können JSON aus einer Datenquelle-URL lesen. Ohne Datenquelle zeigen sie einen Hinweis. Ranking ist nicht im Menü verlinkt.
-- **Bewertungen:** Keine erfundenen Bewertungen. Die Sektion zeigt einen Platzhalter, bis echte Google-Bewertungen eingetragen sind.
+- **Fotos:** Fehlt ein Bild, zeigt die Sektion eine animierte Court-Linien-Grafik in Blau. Die Motivbeschreibung erscheint nur, wenn die Platzhalter-Markierung aktiv ist.
+- **Mega-Menü:** Hat ein Menüpunkt im Menü `main-menu` Unterpunkte, wird er zum Mega-Menü. Ohne Menü greift eine eingebaute Navigation (Padel spielen, Die Halle, Region, Gutscheine, Kontakt).
+- **Barrierefreiheit:** Slideshow und Laufband sind pausierbar; inaktive Folien sind für Tastatur und Screenreader gesperrt. Mit „Bewegung reduzieren“ im Betriebssystem laufen keine Animationen.
+- **Einwilligung:** Google Maps und der Instagram-Feed (Elfsight-Widget von padelvillage.de) laden erst nach Zustimmung.
+- **Gutscheine:** Wertgutscheine sind Shopify-Geschenkkarten mit Code, E-Mail, Restguthaben und Empfängerfeldern.
 
 ## Prüfen
 

@@ -1,38 +1,60 @@
 {
   "sections": {
-    "rich_text_1": {
-      "type": "rich-text",
+    "page_hero_1": {
+      "type": "page-hero",
       "settings": {
-        "eyebrow": "Gutscheine",
-        "heading": "Verschenke Padel",
-        "is_page_title": true,
-        "text": "<p>Ob Geburtstag, Weihnachten oder einfach so: Mit einem Gutschein von Padel Village verschenkst du Bewegung, Spaß und gemeinsame Zeit auf dem Court.</p><p>Alle Gutscheine sind digital und kommen sofort per E-Mail – zum Ausdrucken oder Weiterleiten. Einlösbar für [[PLATZHALTER: wofür einlösbar]].</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-3",
-        "padding": "medium",
-        "anchor": ""
-      }
+        "show_breadcrumbs": true,
+        "parent_title": "",
+        "parent_link": "",
+        "breadcrumb_title": "Gutscheine",
+        "kicker": "Gutscheine",
+        "heading": "Padel verschenken",
+        "text": "<p>Ein Gutschein für Padel Village in Soest – für Freunde, Familie oder dein Team. Digital per E-Mail, zum Ausdrucken oder Weiterleiten.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "light",
+        "link_label": "",
+        "link_url": "",
+        "show_image_area": false,
+        "image_placeholder": "",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "Digital per E-Mail"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "Zum Ausdrucken"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single- & 2 Doppel-Courts"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
     },
     "main": {
       "type": "main-collection",
       "settings": {
         "show_header": false,
-        "enable_filters": true,
-        "enable_sorting": true,
+        "enable_filters": false,
+        "enable_sorting": false,
         "per_page": 24,
-        "columns": 4,
-        "group_gift_cards": true,
-        "group_1_title": "Wertgutscheine",
-        "group_1_text": "<p>Wunschbetrag und Motiv wählen – das Guthaben kannst du flexibel einsetzen.</p><p>[[PLATZHALTER: Gutschein-App für Wunschbetrag ab 10 € ja/nein]]</p>",
-        "group_2_title": "Erlebnis-Gutscheine",
-        "group_2_text": "<p>Eine Stunde auf dem Court oder der erste Schnupperkurs – zum Verschenken als Erlebnis.</p>",
-        "empty_text": "[[PLATZHALTER: Gutschein-Produkte anlegen (siehe docs/ADMIN-SETUP.md)]]",
+        "columns": 3,
+        "group_gift_cards": false,
+        "empty_text": "[[PLATZHALTER: Gutschein-Produkt anlegen (siehe docs/ADMIN-SETUP.md)]]",
         "color_scheme": "scheme-1"
       }
     },
@@ -42,12 +64,12 @@
         "eyebrow": "In 3 Schritten",
         "heading": "So funktioniert's",
         "text": "",
-        "header_alignment": "center",
+        "header_alignment": "left",
         "link_label": "",
         "link_url": "",
         "columns_desktop": 3,
         "style": "cards",
-        "alignment": "center",
+        "alignment": "left",
         "numbered": true,
         "show_images": false,
         "image_ratio": "landscape",
@@ -66,7 +88,7 @@
             "image_placeholder": "",
             "badge": "",
             "title": "Kaufen",
-            "text": "<p>Gutschein auswählen, Betrag und Motiv festlegen und bezahlen.</p>",
+            "text": "<p>Betrag wählen – auf Wunsch direkt mit E-Mail-Adresse und Nachricht für die beschenkte Person.</p>",
             "price": "",
             "link_label": "",
             "link": ""
@@ -79,7 +101,7 @@
             "image_placeholder": "",
             "badge": "",
             "title": "E-Mail mit Code",
-            "text": "<p>Der Code kommt sofort per E-Mail – auf Wunsch direkt an die beschenkte Person, auch zu einem Wunschdatum.</p>",
+            "text": "<p>Der Gutscheincode kommt per E-Mail – zum Ausdrucken oder Weiterleiten.</p>",
             "price": "",
             "link_label": "",
             "link": ""
@@ -92,7 +114,7 @@
             "image_placeholder": "",
             "badge": "",
             "title": "Einlösen",
-            "text": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>",
+            "text": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem einlösen]]</p>",
             "price": "",
             "link_label": "",
             "link": ""
@@ -108,7 +130,7 @@
     "faq_4": {
       "type": "faq",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Fragen & Antworten",
         "heading": "Fragen zu Gutscheinen",
         "text": "",
         "layout": "side",
@@ -122,42 +144,34 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "Wie lange ist der Gutschein gültig?",
-            "answer": "<p>[[PLATZHALTER: Gültigkeit, z. B. 3 Jahre gesetzlich]]</p>"
+            "question": "Wie bekomme ich den Gutschein?",
+            "answer": "<p>Per E-Mail – auf Wunsch direkt an die beschenkte Person. Über den Link in der E-Mail kannst du den Gutschein ausdrucken.</p>"
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
             "question": "Wie löse ich den Gutschein ein?",
-            "answer": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>"
+            "answer": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem einlösen]]</p>"
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Kann ich den Gutschein in mehreren Teilen einlösen?",
-            "answer": "<p>[[PLATZHALTER: Teileinlösung möglich ja/nein]]</p>"
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Kann ich den Gutschein ausdrucken?",
-            "answer": "<p>Ja. Über den Link in der E-Mail öffnest du den Gutschein im Padel-Village-Design mit Code und QR-Code – einfach ausdrucken oder digital weitergeben.</p>"
+            "question": "Wie lange ist der Gutschein gültig?",
+            "answer": "<p>[[PLATZHALTER: Gültigkeit]]</p>"
           }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
-        "question_3",
-        "question_4"
+        "question_3"
       ]
     }
   },
   "order": [
-    "rich_text_1",
+    "page_hero_1",
     "main",
     "multicolumn_3",
     "faq_4"

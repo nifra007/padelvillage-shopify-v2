@@ -4,115 +4,83 @@
     "items": [
       {
         "title": "Padel spielen",
-        "url": "/pages/so-funktionierts",
+        "url": "/pages/padel-spielen-soest",
         "items": [
           {
-            "title": "Court buchen",
-            "url": "/booking"
+            "title": "Padel spielen in Soest",
+            "url": "/pages/padel-spielen-soest"
           },
           {
-            "title": "So funktioniert's",
-            "url": "/pages/so-funktionierts"
-          },
-          {
-            "title": "Preise",
-            "url": "/pages/preise"
+            "title": "Padel in Soest",
+            "url": "/pages/padel-soest"
           },
           {
             "title": "Single-Court",
             "url": "/pages/single-court"
           },
           {
-            "title": "Padel ausprobieren",
-            "url": "/pages/padel-ausprobieren"
+            "title": "Preise",
+            "url": "/pages/preise"
+          },
+          {
+            "title": "Court buchen",
+            "url": "/booking"
           }
         ]
       },
       {
-        "title": "Besuche uns",
-        "url": "/pages/padel-village-soest",
+        "title": "Die Halle",
+        "url": "/pages/padelhalle-soest",
         "items": [
           {
-            "title": "Öffnungszeiten & Anfahrt",
-            "url": "/pages/padel-village-soest"
+            "title": "Unsere Padelhalle",
+            "url": "/pages/padelhalle-soest"
           },
           {
-            "title": "Die Halle",
-            "url": "/pages/die-halle"
+            "title": "Indoor Padel",
+            "url": "/pages/indoor-padel-soest"
           },
           {
-            "title": "Hallenordnung",
-            "url": "/pages/hallenordnung"
+            "title": "Kontakt & Anfahrt",
+            "url": "/pages/kontakt"
           }
         ]
       },
       {
-        "title": "Academy",
-        "url": "/pages/academy",
+        "title": "Region",
+        "url": "/pages/padel-kreis-soest",
         "items": [
           {
-            "title": "Kurse & Coaches",
-            "url": "/pages/academy"
+            "title": "Kreis Soest",
+            "url": "/pages/padel-kreis-soest"
           },
           {
-            "title": "Training anfragen",
-            "url": "/pages/training"
+            "title": "Lippstadt",
+            "url": "/pages/padel-lippstadt"
           },
           {
-            "title": "Kids & Jugend",
-            "url": "/pages/academy#kids"
-          }
-        ]
-      },
-      {
-        "title": "Events",
-        "url": "/collections/events",
-        "items": [
-          {
-            "title": "Termine",
-            "url": "/pages/termine"
+            "title": "Werl",
+            "url": "/pages/padel-werl"
           },
           {
-            "title": "Turniere",
-            "url": "/pages/events-turniere"
+            "title": "Bad Sassendorf",
+            "url": "/pages/padel-bad-sassendorf"
           },
           {
-            "title": "Geburtstag",
-            "url": "/products/event-geburtstag"
+            "title": "Möhnesee",
+            "url": "/pages/padel-moehnesee"
           },
           {
-            "title": "Firmenevent",
-            "url": "/products/event-firmenevent"
+            "title": "Erwitte",
+            "url": "/pages/padel-erwitte"
           },
           {
-            "title": "Gruppenevent / JGA",
-            "url": "/products/event-gruppenevent-jga"
+            "title": "Anröchte",
+            "url": "/pages/padel-anroechte"
           },
           {
-            "title": "Alle Events",
-            "url": "/collections/events"
-          }
-        ]
-      },
-      {
-        "title": "Business",
-        "url": "/pages/business",
-        "items": [
-          {
-            "title": "Partner werden",
-            "url": "/pages/business"
-          },
-          {
-            "title": "Firmenfitness",
-            "url": "/pages/firmenfitness"
-          },
-          {
-            "title": "Wellpass",
-            "url": "/pages/wellpass"
-          },
-          {
-            "title": "Epassi",
-            "url": "/pages/epassi"
+            "title": "Warstein",
+            "url": "/pages/padel-warstein"
           }
         ]
       },
@@ -126,66 +94,86 @@
       }
     ]
   },
-  "footer-padel-village": {
-    "title": "Footer – Padel Village",
-    "items": [
-      {
-        "title": "Über uns",
-        "url": "/pages/ueber-uns"
-      },
-      {
-        "title": "Standort & Anfahrt",
-        "url": "/pages/padel-village-soest"
-      },
-      {
-        "title": "Blog",
-        "url": "/blogs/blog"
-      }
-    ]
-  },
-  "footer-hilfe": {
-    "title": "Footer – Hilfe",
-    "items": [
-      {
-        "title": "FAQ",
-        "url": "/pages/faq"
-      },
-      {
-        "title": "So funktioniert's",
-        "url": "/pages/so-funktionierts"
-      },
-      {
-        "title": "Preise",
-        "url": "/pages/preise"
-      },
-      {
-        "title": "Gutscheine einlösen",
-        "url": "/pages/faq#gutscheine"
-      },
-      {
-        "title": "Kontakt",
-        "url": "/pages/kontakt"
-      }
-    ]
-  },
-  "footer-region": {
-    "title": "Footer – Padel rund um Soest",
+  "footer-padel-spielen": {
+    "title": "Footer – Padel spielen",
     "items": [
       {
         "title": "Padel in Soest",
         "url": "/pages/padel-soest"
       },
       {
+        "title": "Padel spielen in Soest",
+        "url": "/pages/padel-spielen-soest"
+      },
+      {
+        "title": "Single-Court",
+        "url": "/pages/single-court"
+      },
+      {
+        "title": "Preise",
+        "url": "/pages/preise"
+      },
+      {
+        "title": "Court buchen",
+        "url": "/booking"
+      }
+    ]
+  },
+  "footer-halle": {
+    "title": "Footer – Die Halle",
+    "items": [
+      {
+        "title": "Unsere Padelhalle",
+        "url": "/pages/padelhalle-soest"
+      },
+      {
+        "title": "Indoor Padel",
+        "url": "/pages/indoor-padel-soest"
+      },
+      {
+        "title": "Gutscheine",
+        "url": "/collections/gutscheine"
+      },
+      {
+        "title": "Kontakt & Anfahrt",
+        "url": "/pages/kontakt"
+      }
+    ]
+  },
+  "footer-region": {
+    "title": "Footer – Region",
+    "items": [
+      {
         "title": "Padel im Kreis Soest",
         "url": "/pages/padel-kreis-soest"
       },
       {
-        "title": "Padel in Lippstadt",
+        "title": "Lippstadt",
         "url": "/pages/padel-lippstadt"
       },
       {
-        "title": "Padel in Werl",
+        "title": "Werl",
         "url": "/pages/padel-werl"
+      },
+      {
+        "title": "Bad Sassendorf",
+        "url": "/pages/padel-bad-sassendorf"
+      },
+      {
+        "title": "Möhnesee",
+        "url": "/pages/padel-moehnesee"
+      },
+      {
+        "title": "Erwitte",
+        "url": "/pages/padel-erwitte"
+      },
+      {
+        "title": "Anröchte",
+        "url": "/pages/padel-anroechte"
+      },
+      {
+        "title": "Warstein",
+        "url": "/pages/padel-warstein"
       }
     ]
   },
@@ -197,20 +185,16 @@
         "url": "/pages/impressum"
       },
       {
-        "title": "AGB",
-        "url": "/policies/terms-of-service"
-      },
-      {
         "title": "Datenschutz",
         "url": "/policies/privacy-policy"
       },
       {
-        "title": "Widerrufsbelehrung",
-        "url": "/policies/refund-policy"
+        "title": "AGB",
+        "url": "/policies/terms-of-service"
       },
       {
-        "title": "Hallenordnung",
-        "url": "/pages/hallenordnung"
+        "title": "Widerrufsbelehrung",
+        "url": "/policies/refund-policy"
       }
     ]
   }

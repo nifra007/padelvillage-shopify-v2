@@ -36,8 +36,8 @@
           "settings": {
             "show_quantity": true,
             "show_inquiry": false,
-            "inquiry_label": "Event anfragen",
-            "inquiry_url": "/pages/events-turniere"
+            "inquiry_label": "Frage stellen",
+            "inquiry_url": "/pages/kontakt"
           }
         },
         "description_7": {
@@ -55,25 +55,55 @@
         "description_7"
       ]
     },
-    "featured_collection_2": {
-      "type": "featured-collection",
+    "cta_box_2": {
+      "type": "cta-box",
       "settings": {
-        "eyebrow": "",
-        "heading": "Das könnte dir auch gefallen",
-        "text": "",
-        "collection_handle": "gutscheine",
-        "limit": 8,
-        "layout": "carousel",
-        "columns": 4,
-        "link_label": "Alle Gutscheine",
-        "link_url": "/collections/gutscheine",
-        "color_scheme": "scheme-1",
-        "padding": "medium"
-      }
+        "kicker": "Padel Village Soest",
+        "heading": "Bereit für dein nächstes Match?",
+        "text": "<p>Sichere dir jetzt deinen Wunschtermin online und starte direkt durch.</p>",
+        "button_label": "Jetzt Padelplatz buchen",
+        "button_link": "/booking",
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
+        "padding": "medium",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Doppel-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27 · Soest"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
     }
   },
   "order": [
     "main",
-    "featured_collection_2"
+    "cta_box_2"
   ]
 }

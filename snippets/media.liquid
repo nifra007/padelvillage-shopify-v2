@@ -34,9 +34,9 @@
         alt: alt_text
     }}
   {%- else -%}
-    <div class="media__placeholder" role="img" aria-label="{{ placeholder | default: 'Bild folgt' | escape }}">
-      {% render 'icon', name: 'image' %}
-      <span>{{ placeholder | default: '[[PLATZHALTER: Foto]]' }}</span>
+    <div class="media__placeholder" role="img" aria-label="{{ placeholder | default: 'Bild folgt' | strip_html | escape }}">
+      {% render 'court-art' %}
+      <span class="media__placeholder-note">{{ placeholder | default: '[[PLATZHALTER: Foto]]' }}</span>
     </div>
   {%- endif -%}
 </div>

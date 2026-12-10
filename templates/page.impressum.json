@@ -1,14 +1,34 @@
 {
   "sections": {
-    "rich_text_1": {
+    "page_hero_1": {
+      "type": "page-hero",
+      "settings": {
+        "show_breadcrumbs": true,
+        "parent_title": "",
+        "parent_link": "",
+        "breadcrumb_title": "Impressum",
+        "kicker": "Rechtliche Informationen",
+        "heading": "Impressum",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "light",
+        "link_label": "",
+        "link_url": "",
+        "show_image_area": false,
+        "image_placeholder": "",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "rich_text_2": {
       "type": "rich-text",
       "settings": {
-        "eyebrow": "Rechtliche Informationen",
-        "heading": "Impressum",
-        "is_page_title": true,
-        "text": "<p><strong>Angaben gemäß § 5 DDG</strong></p><p>Padel Village GmbH<br>Overweg 27<br>59494 Soest</p><p><strong>Vertreten durch</strong><br>Adriano Hüwel, Hannes Terholsen und Andre Michael Herbert (Geschäftsführer)</p><p><strong>Kontakt</strong><br>Telefon: <a href=\"tel:+4915772939680\">+49 1577 2939680</a><br>E-Mail: <a href=\"mailto:info@padelvillage.de\">info@padelvillage.de</a></p><p><strong>Registereintrag</strong><br>Eintragung im Handelsregister<br>Registergericht: Amtsgericht Arnsberg<br>Registernummer: HRB [[PLATZHALTER: HRB-Nummer]]</p><p><strong>Umsatzsteuer-ID</strong><br>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [[PLATZHALTER: USt-IdNr.]]</p><p>[[PLATZHALTER: rechtlich geprüfte Ergänzungen, z. B. Verantwortlich nach § 18 Abs. 2 MStV, Verbraucherstreitbeilegung]]</p><p><strong>Gestaltung und Umsetzung</strong><br>Fraune Digital – <a href=\"https://www.fraune-digital.de\">www.fraune-digital.de</a></p>",
+        "eyebrow": "",
+        "heading": "",
+        "is_page_title": false,
         "alignment": "left",
         "width": "narrow",
+        "text": "<h2>Angaben gemäß § 5 DDG</h2><p>Padel Village GmbH<br>Overweg 27, 59494 Soest</p><h2>Vertreten durch</h2><p>Adriano Hüwel, Hannes Terholsen und Andre Michael Herbert</p><h2>Kontakt</h2><p>Telefon: <a href=\"tel:+4915772939680\">+49 1577 2939680</a><br>E-Mail: <a href=\"mailto:info@padelvillage.de\">info@padelvillage.de</a></p><h2>Registereintrag</h2><p>Eintragung im Handelsregister.<br>Registergericht: Amtsgericht Arnsberg<br>Registernummer: [[PLATZHALTER: HRB-Nummer]]</p><h2>Gestaltung und Umsetzung</h2><p>Fraune Digital – <a href=\"https://www.fraune-digital.de\">www.fraune-digital.de</a></p>",
         "button_1_label": "",
         "button_1_link": "",
         "button_1_style": "primary",
@@ -21,6 +41,7 @@
     }
   },
   "order": [
-    "rich_text_1"
+    "page_hero_1",
+    "rich_text_2"
   ]
 }

@@ -14,34 +14,123 @@
         "type": "paragraph",
         "content": "Zentrale Angaben, die an vielen Stellen im Theme genutzt werden (Header, Footer, Kontakt, strukturierte Daten). Texte mit [[PLATZHALTER: …]] werden im Frontend gelb markiert."
       },
-      { "type": "header", "content": "Buchung" },
+      {
+        "type": "header",
+        "content": "Buchung"
+      },
       {
         "type": "text",
         "id": "booking_url",
         "label": "Buchungssystem-URL",
-        "info": "[[PLATZHALTER: Name und URL des Buchungssystems]] – solange leer, führen alle „Court buchen“-Buttons auf /pages/so-funktionierts."
+        "info": "Leer lassen, solange das Buchungssystem fehlt: Dann führen alle „Court buchen“-Buttons zur Seite /pages/buchen."
       },
-      { "type": "text", "id": "booking_system_name", "label": "Name des Buchungssystems", "default": "[[PLATZHALTER: Name des Buchungssystems]]" },
-      { "type": "text", "id": "booking_label", "label": "Beschriftung Buchen-Button", "default": "Court buchen" },
-      { "type": "checkbox", "id": "booking_new_tab", "label": "Buchungssystem in neuem Tab öffnen", "default": true },
-      { "type": "header", "content": "Kontakt & Standort" },
-      { "type": "text", "id": "business_name", "label": "Name", "default": "Padel Village Soest" },
-      { "type": "text", "id": "company_name", "label": "Firma", "default": "Padel Village GmbH" },
-      { "type": "text", "id": "street", "label": "Straße", "default": "Overweg 27" },
-      { "type": "text", "id": "zip", "label": "PLZ", "default": "59494" },
-      { "type": "text", "id": "city", "label": "Ort", "default": "Soest" },
-      { "type": "text", "id": "phone", "label": "Telefon (Anzeige)", "default": "+49 1577 2939680" },
-      { "type": "text", "id": "phone_link", "label": "Telefon (Link, ohne Leerzeichen)", "default": "+4915772939680" },
-      { "type": "text", "id": "email", "label": "E-Mail", "default": "info@padelvillage.de" },
-      { "type": "text", "id": "opening_hours", "label": "Öffnungszeiten", "default": "24/7 · Mo–So 0–24 Uhr" },
-      { "type": "text", "id": "status_text", "label": "Status / Eröffnung", "default": "[[PLATZHALTER: eröffnet am … / Eröffnung am …]]" },
-      { "type": "text", "id": "price_from", "label": "„ab“-Preis pro Stunde (nur Zahl)", "default": "[[PLATZHALTER: ab-Preis €/h]]" },
-      { "type": "text", "id": "geo_lat", "label": "Breitengrad (strukturierte Daten)" },
-      { "type": "text", "id": "geo_lng", "label": "Längengrad (strukturierte Daten)" },
-      { "type": "header", "content": "Social & Community" },
-      { "type": "text", "id": "instagram_url", "label": "Instagram-URL", "default": "https://www.instagram.com/padelvillagesoest/" },
-      { "type": "text", "id": "instagram_handle", "label": "Instagram-Name", "default": "@padelvillagesoest" },
-      { "type": "text", "id": "whatsapp_url", "label": "WhatsApp-Community-Link", "info": "[[PLATZHALTER: WhatsApp-Community-Link]] – leer lassen, dann wird Instagram verlinkt." }
+      {
+        "type": "text",
+        "id": "booking_system_name",
+        "label": "Name des Buchungssystems"
+      },
+      {
+        "type": "text",
+        "id": "booking_label",
+        "label": "Beschriftung Buchen-Button",
+        "default": "Court buchen"
+      },
+      {
+        "type": "checkbox",
+        "id": "booking_new_tab",
+        "label": "Buchungssystem in neuem Tab öffnen",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Kontakt & Standort"
+      },
+      {
+        "type": "text",
+        "id": "business_name",
+        "label": "Name",
+        "default": "Padel Village Soest"
+      },
+      {
+        "type": "text",
+        "id": "company_name",
+        "label": "Firma",
+        "default": "Padel Village GmbH"
+      },
+      {
+        "type": "text",
+        "id": "street",
+        "label": "Straße",
+        "default": "Overweg 27"
+      },
+      {
+        "type": "text",
+        "id": "zip",
+        "label": "PLZ",
+        "default": "59494"
+      },
+      {
+        "type": "text",
+        "id": "city",
+        "label": "Ort",
+        "default": "Soest"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Telefon (Anzeige)",
+        "default": "+49 1577 2939680"
+      },
+      {
+        "type": "text",
+        "id": "phone_link",
+        "label": "Telefon (Link, ohne Leerzeichen)",
+        "default": "+4915772939680"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "E-Mail",
+        "default": "info@padelvillage.de"
+      },
+      {
+        "type": "text",
+        "id": "opening_hours",
+        "label": "Öffnungszeiten",
+        "default": "Mo–So: 0:00–24:00 Uhr"
+      },
+      {
+        "type": "text",
+        "id": "status_text",
+        "label": "Status / Eröffnung",
+        "info": "Optional, z. B. „Eröffnet am …“. Leer = ausgeblendet."
+      },
+      {
+        "type": "text",
+        "id": "geo_lat",
+        "label": "Breitengrad (strukturierte Daten)"
+      },
+      {
+        "type": "text",
+        "id": "geo_lng",
+        "label": "Längengrad (strukturierte Daten)"
+      },
+      {
+        "type": "header",
+        "content": "Social Media"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram-URL",
+        "default": "https://www.instagram.com/padelvillagesoest/"
+      },
+      {
+        "type": "text",
+        "id": "instagram_handle",
+        "label": "Instagram-Name",
+        "default": "@padelvillagesoest"
+      }
     ]
   },
   {
@@ -57,56 +146,208 @@
         "label": "So löst du den Gutschein ein",
         "default": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>"
       },
-      { "type": "text", "id": "voucher_validity", "label": "Gültigkeit", "default": "[[PLATZHALTER: Gültigkeit, z. B. 3 Jahre gesetzlich]]" },
-      { "type": "text", "id": "voucher_partial", "label": "Teileinlösung", "default": "[[PLATZHALTER: Teileinlösung möglich ja/nein]]" },
-      { "type": "text", "id": "voucher_usable_for", "label": "Einlösbar für", "default": "[[PLATZHALTER: wofür einlösbar]]" }
+      {
+        "type": "text",
+        "id": "voucher_validity",
+        "label": "Gültigkeit",
+        "default": "[[PLATZHALTER: Gültigkeit, z. B. 3 Jahre gesetzlich]]"
+      },
+      {
+        "type": "text",
+        "id": "voucher_partial",
+        "label": "Teileinlösung",
+        "default": "[[PLATZHALTER: Teileinlösung möglich ja/nein]]"
+      },
+      {
+        "type": "text",
+        "id": "voucher_usable_for",
+        "label": "Einlösbar für",
+        "default": "[[PLATZHALTER: wofür einlösbar]]"
+      }
     ]
   },
   {
     "name": "Logo & Favicon",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leer = mitgeliefertes Logo (assets/logo.png)." },
-      { "type": "image_picker", "id": "logo_inverse", "label": "Logo für dunkle Flächen", "info": "Leer = mitgeliefertes weißes Logo (assets/logo-white.png)." },
-      { "type": "range", "id": "logo_height", "label": "Logo-Höhe Desktop", "min": 32, "max": 120, "step": 2, "unit": "px", "default": 64 },
-      { "type": "range", "id": "logo_height_mobile", "label": "Logo-Höhe Mobil", "min": 28, "max": 90, "step": 2, "unit": "px", "default": 48 },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 × 32 px" }
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Leer = mitgeliefertes Logo (assets/logo.png)."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_inverse",
+        "label": "Logo für dunkle Flächen",
+        "info": "Leer = mitgeliefertes weißes Logo (assets/logo-white.png)."
+      },
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "Logo-Höhe Desktop",
+        "min": 32,
+        "max": 120,
+        "step": 2,
+        "unit": "px",
+        "default": 56
+      },
+      {
+        "type": "range",
+        "id": "logo_height_mobile",
+        "label": "Logo-Höhe Mobil",
+        "min": 28,
+        "max": 90,
+        "step": 2,
+        "unit": "px",
+        "default": 44
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 × 32 px"
+      }
     ]
   },
   {
     "name": "Farben",
     "settings": [
-      { "type": "header", "content": "Markenfarben" },
+      {
+        "type": "header",
+        "content": "Markenfarben"
+      },
       {
         "type": "paragraph",
-        "content": "pv-blue wurde aus dem Logo gemessen (#1960A0). Weiße Schrift auf pv-blue erreicht ca. 6,5 : 1 (WCAG AA)."
+        "content": "Blautöne wie auf padelvillage.de (#144F86, #0F3A5F). Weiße Schrift auf pv-blue erfüllt WCAG AA."
       },
-      { "type": "color", "id": "pv_blue", "label": "pv-blue – Buttons, Links, Akzente, Ankündigungsleiste", "default": "#1960A0" },
-      { "type": "color", "id": "pv_blue_dark", "label": "pv-blue-dark – Hover/aktiv", "default": "#144F83" },
-      { "type": "color", "id": "pv_blue_light", "label": "pv-blue-light – Sektionshintergründe", "default": "#E3ECF4" },
-      { "type": "color", "id": "neutral_white", "label": "Weiß", "default": "#FFFFFF" },
-      { "type": "color", "id": "neutral_offwhite", "label": "Off-White", "default": "#F6F5F1" },
-      { "type": "color", "id": "neutral_anthracite", "label": "Anthrazit – Text", "default": "#22272C" },
-      { "type": "color", "id": "placeholder_color", "label": "Markierung Platzhalter", "default": "#FFE45C" },
-      { "type": "header", "content": "Farbschemata" },
+      {
+        "type": "color",
+        "id": "pv_blue",
+        "label": "pv-blue – Buttons, Links, Akzente, Ankündigungsleiste",
+        "default": "#144F86"
+      },
+      {
+        "type": "color",
+        "id": "pv_blue_dark",
+        "label": "pv-blue-dark – Hover/aktiv",
+        "default": "#0F3A5F"
+      },
+      {
+        "type": "color",
+        "id": "pv_blue_light",
+        "label": "pv-blue-light – Sektionshintergründe",
+        "default": "#E3ECF4"
+      },
+      {
+        "type": "color",
+        "id": "neutral_white",
+        "label": "Weiß",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "neutral_offwhite",
+        "label": "Off-White",
+        "default": "#F6F5F1"
+      },
+      {
+        "type": "color",
+        "id": "neutral_anthracite",
+        "label": "Anthrazit – Text",
+        "default": "#1B2430"
+      },
+      {
+        "type": "color",
+        "id": "placeholder_color",
+        "label": "Markierung Platzhalter",
+        "default": "#FFE45C"
+      },
+      {
+        "type": "header",
+        "content": "Farbschemata"
+      },
       {
         "type": "color_scheme_group",
         "id": "color_schemes",
         "definition": [
-          { "type": "color", "id": "background", "label": "Hintergrund", "default": "#FFFFFF" },
-          { "type": "color_background", "id": "background_gradient", "label": "Hintergrund-Verlauf", "info": "Ersetzt die Hintergrundfarbe, wenn gesetzt." },
-          { "type": "color", "id": "text", "label": "Text", "default": "#22272C" },
-          { "type": "color", "id": "heading", "label": "Überschriften", "default": "#22272C" },
-          { "type": "color", "id": "link", "label": "Links", "default": "#1960A0" },
-          { "type": "color", "id": "button", "label": "Button", "default": "#1960A0" },
-          { "type": "color", "id": "button_label", "label": "Button-Text", "default": "#FFFFFF" },
-          { "type": "color", "id": "button_hover", "label": "Button Hover", "default": "#144F83" },
-          { "type": "color", "id": "secondary_button_label", "label": "Sekundär-Button (Rahmen/Text)", "default": "#1960A0" },
-          { "type": "color", "id": "accent", "label": "Akzent (Icons, Balken, Badges)", "default": "#1960A0" },
-          { "type": "color", "id": "border", "label": "Linien", "default": "#DDE3E9" },
-          { "type": "color", "id": "card", "label": "Kartenhintergrund", "default": "#FFFFFF" }
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Hintergrund",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Hintergrund-Verlauf",
+            "info": "Ersetzt die Hintergrundfarbe, wenn gesetzt."
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#22272C"
+          },
+          {
+            "type": "color",
+            "id": "heading",
+            "label": "Überschriften",
+            "default": "#22272C"
+          },
+          {
+            "type": "color",
+            "id": "link",
+            "label": "Links",
+            "default": "#1960A0"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Button",
+            "default": "#1960A0"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Button-Text",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "button_hover",
+            "label": "Button Hover",
+            "default": "#144F83"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_label",
+            "label": "Sekundär-Button (Rahmen/Text)",
+            "default": "#1960A0"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Akzent (Icons, Balken, Badges)",
+            "default": "#1960A0"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Linien",
+            "default": "#DDE3E9"
+          },
+          {
+            "type": "color",
+            "id": "card",
+            "label": "Kartenhintergrund",
+            "default": "#FFFFFF"
+          }
         ],
         "role": {
-          "background": { "solid": "background", "gradient": "background_gradient" },
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
           "text": "text",
           "primary_button": "button",
           "on_primary_button": "button_label",
@@ -125,40 +366,232 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Voreinstellung wie perlen-reich.de: Überschriften „Abril Fatface“, Fließtext „Nunito Sans“. Alternative wie padel-pulse.de: „Barlow Condensed“ + „DM Sans“. [[PLATZHALTER: Entscheidung Schriften]]"
+        "content": "Voreinstellung: Inter wie auf padelvillage.de. Überschriften fett in Großbuchstaben – passend zum Logo."
       },
-      { "type": "font_picker", "id": "type_header_font", "label": "Überschriften", "default": "abril_fatface_n4" },
-      { "type": "range", "id": "heading_scale", "label": "Größe Überschriften", "min": 80, "max": 140, "step": 5, "unit": "%", "default": 100 },
-      { "type": "select", "id": "heading_case", "label": "Schreibweise Überschriften", "options": [ { "value": "none", "label": "Normal" }, { "value": "uppercase", "label": "Großbuchstaben" } ], "default": "none" },
-      { "type": "font_picker", "id": "type_body_font", "label": "Fließtext & Navigation", "default": "nunito_sans_n4" },
-      { "type": "range", "id": "body_scale", "label": "Größe Fließtext", "min": 90, "max": 120, "step": 5, "unit": "%", "default": 100 }
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Überschriften",
+        "default": "inter_n4"
+      },
+      {
+        "type": "select",
+        "id": "heading_weight",
+        "label": "Stärke Überschriften",
+        "options": [
+          {
+            "value": "600",
+            "label": "Halbfett"
+          },
+          {
+            "value": "700",
+            "label": "Fett"
+          },
+          {
+            "value": "800",
+            "label": "Extrafett"
+          },
+          {
+            "value": "900",
+            "label": "Black"
+          }
+        ],
+        "default": "800"
+      },
+      {
+        "type": "select",
+        "id": "heading_case",
+        "label": "Schreibweise Überschriften",
+        "options": [
+          {
+            "value": "none",
+            "label": "Normal"
+          },
+          {
+            "value": "uppercase",
+            "label": "Großbuchstaben"
+          }
+        ],
+        "default": "uppercase"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Größe Überschriften",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Fließtext & Navigation",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "label": "Größe Fließtext",
+        "min": 90,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
     ]
   },
   {
     "name": "Layout & Buttons",
     "settings": [
-      { "type": "range", "id": "page_width", "label": "Maximale Seitenbreite", "min": 1000, "max": 1600, "step": 20, "unit": "px", "default": 1320 },
-      { "type": "range", "id": "button_radius", "label": "Button-Rundung", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 40 },
-      { "type": "range", "id": "card_radius", "label": "Karten-Rundung", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
-      { "type": "range", "id": "media_radius", "label": "Bild-Rundung", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 }
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Maximale Seitenbreite",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1320
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "Button-Rundung",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Karten-Rundung",
+        "min": 0,
+        "max": 32,
+        "step": 2,
+        "unit": "px",
+        "default": 14
+      },
+      {
+        "type": "range",
+        "id": "media_radius",
+        "label": "Bild-Rundung",
+        "min": 0,
+        "max": 32,
+        "step": 2,
+        "unit": "px",
+        "default": 14
+      }
+    ]
+  },
+  {
+    "name": "Animationen",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Elemente blenden beim Scrollen sanft ein. Im Theme-Editor und bei der Systemeinstellung „Bewegung reduzieren“ bleiben sie aus."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Scroll-Animationen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_image_zoom",
+        "label": "Bilder beim Hover leicht vergrößern",
+        "default": true
+      }
     ]
   },
   {
     "name": "Produktkarten",
     "settings": [
-      { "type": "select", "id": "card_image_ratio", "label": "Bildformat", "options": [ { "value": "adapt", "label": "Wie Bild" }, { "value": "square", "label": "Quadratisch" }, { "value": "portrait", "label": "Hochformat" }, { "value": "landscape", "label": "Querformat" } ], "default": "square" },
-      { "type": "checkbox", "id": "card_show_secondary_image", "label": "Zweites Bild bei Hover", "default": true },
-      { "type": "checkbox", "id": "card_show_from", "label": "„ab“-Preis bei Varianten mit verschiedenen Preisen", "default": true }
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Bildformat",
+        "options": [
+          {
+            "value": "adapt",
+            "label": "Wie Bild"
+          },
+          {
+            "value": "square",
+            "label": "Quadratisch"
+          },
+          {
+            "value": "portrait",
+            "label": "Hochformat"
+          },
+          {
+            "value": "landscape",
+            "label": "Querformat"
+          }
+        ],
+        "default": "square"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "Zweites Bild bei Hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_from",
+        "label": "„ab“-Preis bei Varianten mit verschiedenen Preisen",
+        "default": true
+      }
     ]
   },
   {
     "name": "Warenkorb",
     "settings": [
-      { "type": "select", "id": "cart_type", "label": "Warenkorb-Art", "options": [ { "value": "drawer", "label": "Seitenpanel (Drawer)" }, { "value": "page", "label": "Seite" } ], "default": "drawer" },
-      { "type": "text", "id": "cart_empty_text", "label": "Text leerer Warenkorb", "default": "Dein Warenkorb ist noch leer" },
-      { "type": "text", "id": "cart_empty_button", "label": "Button leerer Warenkorb", "default": "Gutscheine entdecken" },
-      { "type": "url", "id": "cart_empty_link", "label": "Link leerer Warenkorb", "default": "/collections/all" },
-      { "type": "richtext", "id": "cart_note_text", "label": "Hinweis im Warenkorb", "default": "<p>Gutscheine kommen per E-Mail – direkt nach dem Kauf oder zum gewünschten Versanddatum.</p>" }
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Warenkorb-Art",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Seitenpanel (Drawer)"
+          },
+          {
+            "value": "page",
+            "label": "Seite"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_text",
+        "label": "Text leerer Warenkorb",
+        "default": "Dein Warenkorb ist noch leer"
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_button",
+        "label": "Button leerer Warenkorb",
+        "default": "Gutscheine entdecken"
+      },
+      {
+        "type": "url",
+        "id": "cart_empty_link",
+        "label": "Link leerer Warenkorb",
+        "default": "/collections/all"
+      },
+      {
+        "type": "richtext",
+        "id": "cart_note_text",
+        "label": "Hinweis im Warenkorb",
+        "default": "<p>Gutscheine kommen per E-Mail – direkt nach dem Kauf oder zum gewünschten Versanddatum.</p>"
+      }
     ]
   },
   {
@@ -168,15 +601,35 @@
         "type": "paragraph",
         "content": "Google Maps, Instagram und andere externe Inhalte werden erst nach Einwilligung geladen (Klick auf „laden“ oder Marketing-Einwilligung über das Shopify-Cookie-Banner). Cookie-Banner aktivieren: Einstellungen → Datenschutz des Kunden."
       },
-      { "type": "checkbox", "id": "embeds_follow_shopify_consent", "label": "Einbettungen automatisch laden, wenn Marketing-Einwilligung vorliegt", "default": true }
+      {
+        "type": "checkbox",
+        "id": "embeds_follow_shopify_consent",
+        "label": "Einbettungen automatisch laden, wenn Marketing-Einwilligung vorliegt",
+        "default": true
+      }
     ]
   },
   {
     "name": "Suche & SEO",
     "settings": [
-      { "type": "image_picker", "id": "share_image", "label": "Standard-Bild für Social Media", "info": "Leer = mitgeliefertes OG-Bild (1200 × 630)." },
-      { "type": "checkbox", "id": "enable_local_business_schema", "label": "Strukturierte Daten LocalBusiness / SportsActivityLocation ausgeben", "default": true },
-      { "type": "text", "id": "schema_price_range", "label": "Preisspanne (strukturierte Daten, z. B. €€)", "default": "€€" }
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Standard-Bild für Social Media",
+        "info": "Leer = mitgeliefertes OG-Bild (1200 × 630)."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_local_business_schema",
+        "label": "Strukturierte Daten LocalBusiness / SportsActivityLocation ausgeben",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "schema_price_range",
+        "label": "Preisspanne (strukturierte Daten, z. B. €€)",
+        "default": "€€"
+      }
     ]
   },
   {
@@ -186,7 +639,12 @@
         "type": "paragraph",
         "content": "Alle Texte im Format [[PLATZHALTER: …]] werden gelb markiert. Vor dem Livegang ausfüllen und die Markierung ausschalten."
       },
-      { "type": "checkbox", "id": "highlight_placeholders", "label": "Platzhalter im Frontend markieren", "default": true }
+      {
+        "type": "checkbox",
+        "id": "highlight_placeholders",
+        "label": "Platzhalter im Frontend markieren",
+        "default": true
+      }
     ]
   }
 ]

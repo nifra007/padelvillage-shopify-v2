@@ -1,0 +1,43 @@
+{%- comment -%}
+  Laufband (Idee von perlen-reich.de): läuft endlos, stoppt beim Hovern und bei Tastaturfokus,
+  hat einen Pause-Button (WCAG 2.2.2) und steht still bei „Bewegung reduzieren“.
+  Parameter:
+  - items: Blöcke mit settings.text und settings.link
+  - speed: Sekunden für einen Durchlauf (Standard 30)
+  - direction: 'left' | 'right'
+  - size: 'small' | 'medium' | 'large'
+  - label: Name für Screenreader
+  - class: zusätzliche Klassen
+{%- endcomment -%}
+{%- liquid
+  assign dur = speed | default: 30
+  assign dir = direction | default: 'left'
+  assign sz = size | default: 'medium'
+-%}
+{%- if items.size > 0 -%}
+  <div class="marquee marquee--{{ sz }} marquee--{{ dir }}{% if class %} {{ class }}{% endif %}" data-marquee style="--marquee-duration: {{ dur }}s" role="region" aria-label="{{ label | default: 'Laufband' | escape }}">
+    <div class="marquee__viewport">
+      <div class="marquee__track">
+        {%- for copy in (1..2) -%}
+          <ul class="marquee__group" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+            {%- for rep in (1..3) -%}
+              {%- for block in items -%}
+                <li class="marquee__item"{% if copy == 1 and rep == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}"{% if copy == 2 or rep > 1 %} tabindex="-1"{% endif %}>{{ block.settings.text }}</a>
+                  {%- else -%}
+                    <span>{{ block.settings.text }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    </div>
+    <button type="button" class="marquee__toggle" data-marquee-toggle aria-pressed="false">
+      {% render 'icon', name: 'pause', class: 'marquee__icon-pause' %}{% render 'icon', name: 'play', class: 'marquee__icon-play' %}
+      <span class="visually-hidden">{{ 'accessibility.pause_marquee' | t }}</span>
+    </button>
+  </div>
+{%- endif -%}

@@ -4,7 +4,13 @@
   assign body_font_bold = body_font | font_modify: 'weight', 'bold'
   assign body_font_semibold = body_font | font_modify: 'weight', '600'
   assign body_font_italic = body_font | font_modify: 'style', 'italic'
-  assign heading_font_bold = heading_font | font_modify: 'weight', 'bold'
+  assign heading_font_bold = heading_font | font_modify: 'weight', settings.heading_weight
+  if heading_font_bold == blank
+    assign heading_font_bold = heading_font | font_modify: 'weight', 'bolder'
+  endif
+  if heading_font_bold == blank
+    assign heading_font_bold = heading_font
+  endif
 -%}
 <style>
   {{ heading_font | font_face: font_display: 'swap' }}
@@ -27,7 +33,7 @@
 
     --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
     --font-heading-style: {{ heading_font.style }};
-    --font-heading-weight: {{ heading_font.weight }};
+    --font-heading-weight: {{ heading_font_bold.weight | default: settings.heading_weight }};
     --font-heading-case: {{ settings.heading_case }};
     --font-heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
 
@@ -43,6 +49,8 @@
     --radius-media: {{ settings.media_radius }}px;
     --logo-height: {{ settings.logo_height }}px;
     --logo-height-mobile: {{ settings.logo_height_mobile }}px;
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
+    --ease-spring: cubic-bezier(.34, 1.3, .64, 1);
   }
 
   {% for scheme in settings.color_schemes -%}

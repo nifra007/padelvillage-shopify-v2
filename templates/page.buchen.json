@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "page_hero_1": {
+      "type": "page-hero",
+      "settings": {
+        "show_breadcrumbs": true,
+        "parent_title": "",
+        "parent_link": "",
+        "breadcrumb_title": "Buchen",
+        "kicker": "In Kürze verfügbar",
+        "heading": "Online-Buchung noch in Arbeit",
+        "text": "<p>Wir bereiten unser Buchungssystem für die Padel-Courts in Soest vor. Schon bald kannst du deine Plätze hier bequem online buchen!</p>",
+        "button_label": "Kontakt aufnehmen",
+        "button_link": "/pages/kontakt",
+        "button_style": "light",
+        "link_label": "Zurück zur Startseite",
+        "link_url": "/",
+        "show_image_area": false,
+        "image_placeholder": "",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27, 59494 Soest"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single- & 2 Doppel-Courts"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2"
+      ]
+    },
+    "location_2": {
+      "type": "location",
+      "settings": {
+        "eyebrow": "Anfahrt & Standort",
+        "heading": "So findest du uns",
+        "text": "",
+        "hours_note": "",
+        "show_contact": true,
+        "show_map": true,
+        "button_label": "Court buchen",
+        "button_link": "/booking",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "anfahrt"
+      }
+    }
+  },
+  "order": [
+    "page_hero_1",
+    "location_2"
+  ]
+}

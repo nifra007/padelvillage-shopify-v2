@@ -5,11 +5,11 @@
     "gift_tile": {
       "type": "promo-banner",
       "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Gutschein-Motiv Classic Hellblau]]",
+        "image_placeholder": "[[PLATZHALTER: Foto – Gutschein-Motiv]]",
         "eyebrow": "Gutscheine",
-        "heading": "Verschenke Padel",
-        "text": "<p>Digital, sofort per E-Mail – für Freunde, Familie oder dein Team. Wertgutscheine ab 10 € oder eine Stunde auf dem Court.</p>",
-        "button_label": "Gutscheine entdecken",
+        "heading": "Verschenke Padel in Soest",
+        "text": "<p>Ein Gutschein für Padel Village – digital per E-Mail, zum Ausdrucken oder Weiterleiten.</p>",
+        "button_label": "Gutschein verschenken",
         "link": "/collections/gutscheine",
         "hide_on_gift_pages": true,
         "color_scheme": "scheme-3",
@@ -21,44 +21,44 @@
       "settings": {
         "color_scheme": "scheme-5",
         "show_payment_icons": true,
-        "show_localization": true,
-        "copyright": "© 2026 Padel Village"
+        "show_localization": false,
+        "copyright": "© 2026 Padel Village GmbH"
       },
       "blocks": {
         "brand": {
           "type": "brand",
           "settings": {
-            "text": "<p>Indoor-Padel in Soest – 2 Doppel- + 2 Single-Courts, klimatisiert, 24/7 geöffnet. Online buchen, mit Code rein, spielen.</p>"
+            "text": "<p>Indoor-Padel in Soest: 2 Doppel- & 2 Single-Courts, klimatisiert, 24/7 buchbar.</p>"
           }
         },
         "col1": {
           "type": "links",
           "settings": {
-            "heading": "Padel Village",
-            "menu": "footer-padel-village",
-            "fallback_links": "Über uns>/pages/ueber-uns\nStandort & Anfahrt>/pages/padel-village-soest\nJobs [[PLATZHALTER: Stellen?]]>/pages/kontakt\nBlog>/blogs/blog",
+            "heading": "Padel spielen",
+            "menu": "footer-padel-spielen",
             "show_contact": false,
-            "show_cookie_link": false
+            "show_cookie_link": false,
+            "fallback_links": "Padel in Soest>/pages/padel-soest\nPadel spielen in Soest>/pages/padel-spielen-soest\nSingle-Court>/pages/single-court\nPreise>/pages/preise\nCourt buchen>/booking"
           }
         },
         "col2": {
           "type": "links",
           "settings": {
-            "heading": "Hilfe",
-            "menu": "footer-hilfe",
-            "fallback_links": "FAQ>/pages/faq\nSo funktioniert's>/pages/so-funktionierts\nPreise>/pages/preise\nGutscheine einlösen>/pages/faq#gutscheine\nKontakt>/pages/kontakt",
+            "heading": "Die Halle",
+            "menu": "footer-halle",
             "show_contact": true,
-            "show_cookie_link": false
+            "show_cookie_link": false,
+            "fallback_links": "Unsere Padelhalle>/pages/padelhalle-soest\nIndoor Padel>/pages/indoor-padel-soest\nGutscheine>/collections/gutscheine\nKontakt & Anfahrt>/pages/kontakt"
           }
         },
         "col3": {
           "type": "links",
           "settings": {
-            "heading": "Padel rund um Soest",
+            "heading": "Region",
             "menu": "footer-region",
-            "fallback_links": "Padel in Soest>/pages/padel-soest\nPadel im Kreis Soest>/pages/padel-kreis-soest\nPadel in Lippstadt>/pages/padel-lippstadt\nPadel in Werl>/pages/padel-werl",
             "show_contact": false,
-            "show_cookie_link": false
+            "show_cookie_link": false,
+            "fallback_links": "Padel im Kreis Soest>/pages/padel-kreis-soest\nLippstadt>/pages/padel-lippstadt\nWerl>/pages/padel-werl\nBad Sassendorf>/pages/padel-bad-sassendorf\nMöhnesee>/pages/padel-moehnesee\nErwitte>/pages/padel-erwitte\nAnröchte>/pages/padel-anroechte\nWarstein>/pages/padel-warstein"
           }
         },
         "col4": {
@@ -66,9 +66,9 @@
           "settings": {
             "heading": "Rechtliches",
             "menu": "footer-rechtliches",
-            "fallback_links": "Impressum>/pages/impressum\nAGB>/policies/terms-of-service\nDatenschutz>/policies/privacy-policy\nWiderrufsbelehrung>/policies/refund-policy\nHallenordnung>/pages/hallenordnung",
             "show_contact": false,
-            "show_cookie_link": true
+            "show_cookie_link": true,
+            "fallback_links": "Impressum>/pages/impressum\nDatenschutz>/policies/privacy-policy\nAGB>/policies/terms-of-service\nWiderrufsbelehrung>/policies/refund-policy"
           }
         }
       },

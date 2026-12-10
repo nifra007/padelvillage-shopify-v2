@@ -41,70 +41,323 @@
   }
 
   /* ------------------------------------------------------------------
-     Ankündigungsleiste: Rotation
+     Header: Höhe, transparent → weiß, Smart-Sticky
   ------------------------------------------------------------------ */
-  function initRotators() {
-    $$('[data-rotator]').forEach((el) => {
-      if (once(el)) return;
-      const slides = $$('[data-rotator-slide]', el);
-      if (slides.length < 2) return;
-      let i = 0;
-      let timer;
-      const interval = parseInt(el.dataset.interval, 10) || 5000;
-      const show = (n) => {
-        slides[i].hidden = true;
-        slides[i].classList.remove('is-active');
-        i = (n + slides.length) % slides.length;
-        slides[i].hidden = false;
-        slides[i].classList.add('is-active');
-      };
-      const start = () => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        stop();
-        timer = setInterval(() => show(i + 1), interval);
-      };
-      const stop = () => clearInterval(timer);
-      $('[data-rotator-next]', el)?.addEventListener('click', () => { show(i + 1); start(); });
-      $('[data-rotator-prev]', el)?.addEventListener('click', () => { show(i - 1); start(); });
-      el.addEventListener('mouseenter', stop);
-      el.addEventListener('mouseleave', start);
-      el.addEventListener('focusin', stop);
-      el.addEventListener('focusout', start);
-      start();
+  const Header = {
+    el: null,
+    wrapper: null,
+    lastY: 0,
+    hovering: false,
+    init() {
+      const el = $('[data-header]');
+      if (!el) return;
+      this.el = el;
+      this.wrapper = el.closest('.shopify-section') || el.parentElement;
+      const setHeight = () => document.documentElement.style.setProperty('--header-h', `${($('.site-header__bar', el) || el).offsetHeight}px`);
+      setHeight();
+      if (once(el, 'pvHeader')) return;
+      if ('ResizeObserver' in window) new ResizeObserver(setHeight).observe(el);
+      else window.addEventListener('resize', debounce(setHeight, 150));
+      el.addEventListener('mouseenter', () => { this.hovering = true; this.update(); });
+      el.addEventListener('mouseleave', () => { this.hovering = false; this.update(); });
+      el.addEventListener('focusin', () => this.update());
+      el.addEventListener('focusout', () => setTimeout(() => this.update(), 0));
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { this.onScroll(); ticking = false; });
+      }, { passive: true });
+      this.onScroll();
+    },
+    onScroll() {
+      const el = this.el;
+      if (!el) return;
+      const y = window.scrollY;
+      el.classList.toggle('is-scrolled', y > 8);
+      if (el.dataset.sticky === 'smart' && this.wrapper) {
+        const threshold = el.offsetHeight * 2;
+        const busy = el.classList.contains('has-open-mega') || el.contains(document.activeElement);
+        if (y > this.lastY + 4 && y > threshold && !busy) this.wrapper.classList.add('is-hidden');
+        else if (y < this.lastY - 4 || y <= threshold) this.wrapper.classList.remove('is-hidden');
+      }
+      this.lastY = y;
+      this.update();
+    },
+    update() {
+      const el = this.el;
+      if (!el || !el.classList.contains('site-header--transparent')) return;
+      const solid = window.scrollY > 8 || this.hovering || el.classList.contains('has-open-mega')
+        || el.contains(document.activeElement) || !!$('.header-search[open]', el);
+      el.classList.toggle('is-solid', solid);
+    }
+  };
+
+  /* ------------------------------------------------------------------
+     Mega-Menü: Hover mit kurzer Verzögerung, Klick, Tastatur
+  ------------------------------------------------------------------ */
+  function initMegaMenu() {
+    const header = $('[data-header]');
+    if (!header || once(header, 'pvMega')) return;
+    const items = $$('[data-nav-item].nav__item--has-mega', header);
+    if (!items.length) return;
+    const canHover = window.matchMedia('(hover: hover) and (min-width: 1200px)');
+    let openTimer;
+    let closeTimer;
+    const current = () => items.find((i) => i.classList.contains('is-open'));
+    const btnOf = (item) => $('.nav__link[aria-expanded]', item);
+
+    const close = (item, focus = false) => {
+      if (!item) return;
+      item.classList.remove('is-open');
+      btnOf(item)?.setAttribute('aria-expanded', 'false');
+      if (!current()) header.classList.remove('has-open-mega');
+      if (focus) btnOf(item)?.focus();
+      Header.update();
+    };
+    const open = (item) => {
+      items.forEach((i) => { if (i !== item) close(i); });
+      item.classList.add('is-open');
+      btnOf(item)?.setAttribute('aria-expanded', 'true');
+      header.classList.add('has-open-mega');
+      Header.update();
+    };
+
+    items.forEach((item) => {
+      const btn = btnOf(item);
+      item.addEventListener('mouseenter', () => {
+        if (!canHover.matches) return;
+        clearTimeout(closeTimer);
+        clearTimeout(openTimer);
+        openTimer = setTimeout(() => open(item), current() ? 0 : 90);
+      });
+      item.addEventListener('mouseleave', () => {
+        if (!canHover.matches) return;
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(() => close(item), 220);
+      });
+      if (btn) {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          clearTimeout(openTimer);
+          if (item.classList.contains('is-open') && !(canHover.matches && item.matches(':hover'))) close(item);
+          else open(item);
+        });
+      }
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && item.classList.contains('is-open')) { e.stopPropagation(); close(item, true); }
+        if (e.key === 'ArrowDown' && e.target === btn) {
+          e.preventDefault();
+          open(item);
+          $('.mega a', item)?.focus();
+        }
+      });
+      item.addEventListener('focusout', (e) => {
+        if (item.classList.contains('is-open') && e.relatedTarget && !item.contains(e.relatedTarget)) close(item);
+      });
     });
+    $('.site-header__shade', header)?.addEventListener('click', () => close(current()));
+    document.addEventListener('click', (e) => { const c = current(); if (c && !c.contains(e.target)) close(c); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const c = current(); if (c) close(c, true); } });
   }
 
   /* ------------------------------------------------------------------
-     Dropdowns (details/summary): nur eines offen, Escape, Klick außerhalb,
-     Hover auf Desktop
+     Suche im Header (details/summary)
   ------------------------------------------------------------------ */
   function initDropdowns() {
     const dropdowns = $$('[data-dropdown]');
-    const closeAll = (except) => dropdowns.forEach((d) => { if (d !== except) d.open = false; });
-    const canHover = window.matchMedia('(hover: hover) and (min-width: 1100px)');
-
     dropdowns.forEach((d) => {
-      d.addEventListener('toggle', () => { if (d.open) closeAll(d); });
-      if (d.classList.contains('nav-dropdown')) {
-        let leaveTimer;
-        d.addEventListener('mouseenter', () => { if (!canHover.matches) return; clearTimeout(leaveTimer); d.open = true; });
-        d.addEventListener('mouseleave', () => { if (!canHover.matches) return; leaveTimer = setTimeout(() => { d.open = false; }, 150); });
-      }
-      d.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && d.open) {
-          d.open = false;
-          $('summary', d)?.focus();
+      if (once(d, 'pvDropdown')) return;
+      d.addEventListener('toggle', () => {
+        if (d.open) {
+          $$('[data-dropdown]').forEach((o) => { if (o !== d) o.open = false; });
+          $('input[type="search"]', d)?.focus();
         }
+        Header.update();
+      });
+      d.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && d.open) { d.open = false; $('summary', d)?.focus(); }
       });
       d.addEventListener('focusout', (e) => {
         if (d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
       });
     });
+    if (once(document.documentElement, 'pvDropdownDoc')) return;
     document.addEventListener('click', (e) => {
-      dropdowns.forEach((d) => { if (d.open && !d.contains(e.target)) d.open = false; });
+      $$('[data-dropdown][open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
     });
-    // Suchfeld beim Öffnen fokussieren
-    $$('.header-search').forEach((d) => d.addEventListener('toggle', () => { if (d.open) $('input[type="search"]', d)?.focus(); }));
+  }
+
+  /* ------------------------------------------------------------------
+     Mobilmenü: Drilldown-Ebenen
+  ------------------------------------------------------------------ */
+  function initMobileNav() {
+    $$('[data-mnav]').forEach((nav) => {
+      if (once(nav, 'pvMnav')) return;
+      const root = $('.mnav__list--root', nav);
+      // Unterebenen aus der Liste lösen, damit sie beim Verschieben der Liste stehen bleiben
+      $$('[data-mnav-panel]', nav).forEach((p) => nav.appendChild(p));
+      let trigger = null;
+      const closeAll = (focus) => {
+        $$('[data-mnav-panel].is-open', nav).forEach((p) => p.classList.remove('is-open'));
+        $$('[data-mnav-open]', nav).forEach((b) => b.setAttribute('aria-expanded', 'false'));
+        nav.classList.remove('is-sub');
+        if (root) root.inert = false;
+        if (focus && trigger) trigger.focus();
+      };
+      nav.addEventListener('click', (e) => {
+        const opener = e.target.closest('[data-mnav-open]');
+        if (opener) {
+          const panel = document.getElementById(opener.dataset.mnavOpen);
+          if (!panel) return;
+          e.preventDefault();
+          trigger = opener;
+          opener.setAttribute('aria-expanded', 'true');
+          panel.classList.add('is-open');
+          nav.classList.add('is-sub');
+          if (root) root.inert = true;
+          setTimeout(() => $('[data-mnav-back]', panel)?.focus(), 60);
+          return;
+        }
+        if (e.target.closest('[data-mnav-back]')) { e.preventDefault(); closeAll(true); }
+      });
+      nav.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('is-sub')) { e.stopPropagation(); closeAll(true); }
+      });
+      nav.closest('[data-drawer]')?.addEventListener('pv:drawer-close', () => closeAll(false));
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Gutschein-Leiste: ausblendbar (merkt sich die Auswahl)
+  ------------------------------------------------------------------ */
+  function initGiftBar() {
+    $$('[data-gift-bar]').forEach((bar) => {
+      if (once(bar, 'pvGift')) return;
+      const key = `pv-giftbar-${bar.dataset.key || 'x'}`;
+      const wrap = bar.closest('.shopify-section') || bar;
+      if (!bar.hasAttribute('data-dismissible')) return;
+      if (!window.Shopify?.designMode) {
+        try { if (localStorage.getItem(key)) { wrap.hidden = true; return; } } catch (e) { /* ohne Speicher */ }
+      }
+      $('[data-gift-bar-close]', bar)?.addEventListener('click', () => {
+        try { localStorage.setItem(key, '1'); } catch (e) { /* ohne Speicher */ }
+        wrap.hidden = true;
+        $('[data-header] .site-header__logo-link')?.focus();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Hero-Slideshow: Autoplay über die Fortschrittsbalken,
+     Pause per Schalter, Hover oder Fokus
+  ------------------------------------------------------------------ */
+  function initHeroes() {
+    $$('[data-hero]').forEach((hero) => {
+      if (once(hero, 'pvHero')) return;
+      const slides = $$('[data-slide]', hero);
+      const dots = $$('[data-slide-to]', hero);
+      const pauseBtn = $('[data-hero-pause]', hero);
+      let index = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
+
+      const go = (i) => {
+        if (!slides.length) return;
+        index = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => {
+          const active = n === index;
+          s.classList.toggle('is-active', active);
+          s.inert = !active;
+          if (active) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        });
+        dots.forEach((d, n) => {
+          d.classList.toggle('is-active', n === index);
+          if (n === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        });
+      };
+
+      dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.slideTo))));
+
+      // Weiter, sobald der Fortschrittsbalken der aktiven Folie voll ist
+      if (hero.hasAttribute('data-autoplay') && slides.length > 1) {
+        hero.addEventListener('animationend', (e) => {
+          if (e.animationName === 'dot-progress' && e.target.closest('.hero__dot.is-active')) go(index + 1);
+        });
+        const hold = (on) => hero.classList.toggle('is-hold', on);
+        hero.addEventListener('mouseenter', () => hold(true));
+        hero.addEventListener('mouseleave', () => hold(hero.contains(document.activeElement) && hero.matches(':focus-within')));
+        hero.addEventListener('focusin', () => hold(true));
+        hero.addEventListener('focusout', (e) => { if (!e.relatedTarget || !hero.contains(e.relatedTarget)) hold(hero.matches(':hover')); });
+        document.addEventListener('visibilitychange', () => hero.classList.toggle('is-hold', document.hidden || hero.matches(':hover')));
+      }
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          const paused = !hero.classList.contains('is-paused');
+          hero.classList.toggle('is-paused', paused);
+          pauseBtn.setAttribute('aria-pressed', String(paused));
+          const label = $('.visually-hidden', pauseBtn);
+          if (label) label.textContent = paused ? (t('play') || label.textContent) : (t('pause') || label.textContent);
+          $$('[data-marquee]', hero).forEach((m) => m.classList.toggle('is-paused', paused));
+        });
+      }
+
+      // Theme-Editor: ausgewählte Folie zeigen
+      hero.addEventListener('shopify:block:select', (e) => {
+        const n = slides.indexOf(e.target.closest('[data-slide]'));
+        if (n > -1) { go(n); hero.classList.add('is-hold'); }
+      });
+      hero.addEventListener('shopify:block:deselect', () => hero.classList.remove('is-hold'));
+      go(index);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Laufband: Pause-Schalter (Hover/Fokus stoppt per CSS)
+  ------------------------------------------------------------------ */
+  function initMarquees() {
+    $$('[data-marquee-toggle]').forEach((btn) => {
+      if (once(btn, 'pvMarquee')) return;
+      btn.addEventListener('click', () => {
+        const m = btn.closest('[data-marquee]');
+        if (!m) return;
+        const paused = !m.classList.contains('is-paused');
+        m.classList.toggle('is-paused', paused);
+        btn.setAttribute('aria-pressed', String(paused));
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Scroll-Animationen (nur mit html.anim, siehe layout/theme.liquid)
+  ------------------------------------------------------------------ */
+  const ANIM_SELECTOR = [
+    '.section-header', '.image-with-text__media', '.image-with-text__content', '.multicolumn__item', '.content-row',
+    '.link-tile-wrap', '.accordion', '.faq__category', '.location__card', '.location__map', '.cta-box', '.promo-banner',
+    '.product-grid > li', '.carousel__slide', '.rich-text', '.contact-form__intro', '.contact-form form', '.consent-embed',
+    '.page-hero__content > *', '.page-hero__media', '.site-footer__col', '.collection-group__header', '.empty-note'
+  ].join(',');
+  let animObserver = null;
+
+  function initScrollAnimations(root = document) {
+    const html = document.documentElement;
+    if (!html.classList.contains('anim')) return;
+    if (!animObserver) {
+      animObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+        visible.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+        visible.forEach((el, n) => {
+          el.style.setProperty('--anim-delay', `${Math.min(n, 6) * 90}ms`);
+          el.classList.add('is-inview');
+          animObserver.unobserve(el);
+          el.addEventListener('transitionend', () => el.style.removeProperty('--anim-delay'), { once: true });
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }
+    const scope = root.querySelectorAll ? root : document;
+    Array.from(scope.querySelectorAll(ANIM_SELECTOR))
+      .filter((el) => !el.classList.contains('is-inview') && !el.closest('.drawer, .mega, .header-search__panel'))
+      .forEach((el) => animObserver.observe(el));
+    window.__pvAnimReady = true;
   }
 
   /* ------------------------------------------------------------------
@@ -129,6 +382,7 @@
       const drawer = this.active;
       if (!drawer) return;
       drawer.hidden = true;
+      drawer.dispatchEvent(new CustomEvent('pv:drawer-close'));
       document.body.classList.remove('has-drawer');
       $$(`[aria-controls="${drawer.id}"]`).forEach((b) => b.setAttribute('aria-expanded', 'false'));
       this.active = null;
@@ -159,7 +413,7 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', (mq) => {
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', (mq) => {
       if (mq.matches && Drawer.active && Drawer.active.id === 'MobileMenu') Drawer.close();
     });
   }
@@ -429,137 +683,6 @@
   }
 
   /* ------------------------------------------------------------------
-     Termine: Filter + optionale JSON-Datenquelle
-  ------------------------------------------------------------------ */
-  const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-  const WEEKDAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  function eventStatus(ev) {
-    if (ev.status && ev.status !== 'auto') return ev.status;
-    const cap = Number(ev.capacity) || 0;
-    const free = cap - (Number(ev.booked) || 0);
-    if (cap && free <= 0) return 'full';
-    if (cap && free <= 2) return 'few';
-    return 'open';
-  }
-  const STATUS_LABEL = { open: 'Plätze frei', few: 'Wenige Plätze', full: 'Ausgebucht', cancelled: 'Abgesagt' };
-
-  function renderEvents(container, list) {
-    const limit = parseInt(container.dataset.limit, 10) || 20;
-    const group = container.dataset.group === 'true';
-    const registerLabel = container.dataset.registerLabel || t('eventsRegister');
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const items = list
-      .filter((ev) => ev.date && new Date(ev.date) >= today)
-      .sort((a, b) => new Date(a.date) - new Date(b.date))
-      .slice(0, limit);
-    const target = $('[data-events-list]', container);
-    if (!items.length) return; // Leerzustand aus Liquid bleibt stehen
-    let month = '';
-    let html = '';
-    items.forEach((ev) => {
-      const d = new Date(ev.date);
-      const m = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-      if (group && m !== month) { month = m; html += `<h3 class="events__month h5">${m}</h3>`; }
-      const status = eventStatus(ev);
-      const cap = Number(ev.capacity) || 0;
-      const booked = Number(ev.booked) || 0;
-      const pct = cap ? Math.min(100, Math.round((booked / cap) * 100)) : 0;
-      const type = ev.type === 'academy' ? 'academy' : 'event';
-      const bookable = status !== 'full' && status !== 'cancelled';
-      html += `
-        <article class="event-row" data-type="${type}" data-free="${bookable}">
-          <div class="event-row__date"><span class="event-row__wd">${WEEKDAYS[d.getDay()]}</span><span class="event-row__day">${String(d.getDate()).padStart(2, '0')}</span><span class="event-row__mon">${MONTHS[d.getMonth()].slice(0, 3)}</span></div>
-          <div class="event-row__main">
-            <p class="event-row__meta"><span class="chip chip--${type}">${type === 'academy' ? 'Academy' : 'Event'}</span>${ev.time ? `<span>${esc(ev.time)}</span>` : ''}</p>
-            <h4 class="event-row__title">${esc(ev.title)}</h4>
-            ${cap ? `<div class="capacity" role="img" aria-label="${booked} von ${cap} Plätzen belegt"><span class="capacity__bar"><span style="width:${pct}%"></span></span><span class="capacity__text">${booked}/${cap}</span></div>` : ''}
-          </div>
-          <div class="event-row__action">
-            <span class="status status--${status}">${STATUS_LABEL[status] || ''}</span>
-            ${bookable && ev.url ? `<a class="button button--primary button--small" href="${esc(ev.url)}" target="_blank" rel="noopener"><span>${esc(registerLabel)}</span></a>` : ''}
-          </div>
-        </article>`;
-    });
-    target.innerHTML = html;
-  }
-
-  function applyEventFilter(container, filter) {
-    $$('.event-row', container).forEach((row) => {
-      let show = true;
-      if (filter === 'event' || filter === 'academy') show = row.dataset.type === filter;
-      if (filter === 'free') show = row.dataset.free === 'true';
-      row.hidden = !show;
-    });
-    $$('.events__month', container).forEach((h) => {
-      let el = h.nextElementSibling;
-      let any = false;
-      while (el && !el.classList.contains('events__month')) { if (!el.hidden) any = true; el = el.nextElementSibling; }
-      h.hidden = !any;
-    });
-  }
-
-  function initTabs(container, attr, onSelect) {
-    const tabs = $$('[role="tab"]', container);
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((x) => { x.classList.toggle('is-active', x === tab); x.setAttribute('aria-selected', x === tab ? 'true' : 'false'); });
-        onSelect(tab.dataset[attr]);
-      });
-      tab.addEventListener('keydown', (e) => {
-        const i = tabs.indexOf(tab);
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-          n.focus(); n.click();
-        }
-      });
-    });
-  }
-
-  function initEvents() {
-    $$('[data-events]').forEach(async (container) => {
-      if (once(container)) return;
-      let current = 'all';
-      initTabs(container, 'filter', (f) => { current = f; applyEventFilter(container, f); });
-      const src = container.dataset.source;
-      if (src) {
-        try {
-          const res = await fetch(src, { headers: { Accept: 'application/json' } });
-          const data = await res.json();
-          renderEvents(container, Array.isArray(data) ? data : data.events || []);
-          applyEventFilter(container, current);
-        } catch (e) {
-          console.warn('Termine konnten nicht geladen werden', e);
-        }
-      }
-    });
-  }
-
-  function initRanking() {
-    $$('[data-ranking]').forEach((container) => {
-      if (once(container)) return;
-      const src = container.dataset.source;
-      const body = $('[data-ranking-body]', container);
-      const limit = parseInt(container.dataset.limit, 10) || 10;
-      let data = null;
-      const render = (period) => {
-        if (!data || !data.periods || !data.periods[period]) return;
-        body.innerHTML = data.periods[period].slice(0, limit).map((r, i) => `
-          <tr><td><span class="rank rank--${i + 1}">${i + 1}</span></td><td>${esc(r.name)}</td><td class="num">${esc(r.activities)}</td><td class="num"><strong>${esc(r.points)}</strong></td></tr>`).join('');
-      };
-      initTabs(container, 'period', render);
-      if (src) {
-        fetch(src, { headers: { Accept: 'application/json' } })
-          .then((r) => r.json())
-          .then((json) => { data = json; render('month'); })
-          .catch((e) => console.warn('Ranking konnte nicht geladen werden', e));
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------
      Einbettungen erst nach Einwilligung
   ------------------------------------------------------------------ */
   const CONSENT_KEY = 'pv-consent-';
@@ -717,18 +840,23 @@
     return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), wait); };
   }
 
+
   function init() {
     highlightPlaceholders();
-    initRotators();
+    Header.init();
+    initMegaMenu();
     initDropdowns();
+    initMobileNav();
     initDrawers();
+    initGiftBar();
+    initHeroes();
+    initMarquees();
     initCart();
     initProducts();
     initCarousels();
-    initEvents();
-    initRanking();
     initConsentEmbeds();
     initForms();
+    initScrollAnimations();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -737,6 +865,17 @@
   // Theme-Editor: Sektionen neu initialisieren
   document.addEventListener('shopify:section:load', (e) => {
     highlightPlaceholders(e.target);
-    initRotators(); initCarousels(); initEvents(); initRanking(); initConsentEmbeds(); initProducts(); initForms();
+    Header.init();
+    initMegaMenu();
+    initDropdowns();
+    initMobileNav();
+    initGiftBar();
+    initHeroes();
+    initMarquees();
+    initCarousels();
+    initConsentEmbeds();
+    initProducts();
+    initForms();
+    initScrollAnimations(e.target);
   });
 })();

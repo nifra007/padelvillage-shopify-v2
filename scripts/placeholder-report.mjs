@@ -17,8 +17,8 @@ const RX = /\[\[PLATZHALTER:\s*((?:[^\[\]]|\[(?!\[))*?)\]\]/g;
 const OWNER = [
   [/anlegen|importieren|eintragen/i, 'Einrichtung im Admin'],
   [/anfahrt|haltestelle|stellplätze/i, 'Standort & Anfahrt'],
-  [/abend|nachmittag|nebenzeit|zeitfenster|staffel|^x$/i, 'Preise'],
   [/foto|logo|bild|motiv/i, 'Fotos'],
+  [/abend|nachmittag|nebenzeit|zeitfenster|staffel|^x$/i, 'Preise'],
   [/preis|betrag|leih|€|kosten|ab-preis/i, 'Preise'],
   [/hrb|ust|rechtlich|hallenordnung|freigeben|storno|absage|gültigkeit|teileinlösung/i, 'Recht & Regeln'],
   [/buchungssystem|code|tür|licht|datenquelle|api|ranking|einlöse|versand|app|flow|automat/i, 'Technik & Abläufe'],
@@ -87,8 +87,8 @@ md += `Automatisch erzeugt mit \`node scripts/placeholder-report.mjs\` am ${new 
 md += `Alle offenen Angaben stehen im Theme als \`[[PLATZHALTER: …]]\`. Im Shop werden sie gelb markiert, solange unter *Theme-Einstellungen → Platzhalter* „Platzhalter im Frontend markieren“ aktiv ist. Vor dem Livegang die Markierung ausschalten und mit diesem Skript prüfen, dass nichts mehr offen ist.\n\n`;
 md += `**${hits.size} verschiedene Platzhalter** in ${[...hits.values()].reduce((a, m) => a + [...m.values()].reduce((x, y) => x + y, 0), 0)} Fundstellen.\n\n`;
 md += `Zusätzlich zu prüfen (kein Platzhalter-Text, aber zeitabhängig):\n\n`;
-md += `- Regionalseiten und Blogartikel enthalten Formulierungen aus der Vor-Eröffnungsphase (z. B. „entsteht“, „Zur Eröffnung“, „sobald wir eröffnen“). Nach der Eröffnung umformulieren.\n`;
-md += `- Der Artikel „Padel in Soest: Eröffnung“ und der Call-to-Action unter Blogartikeln („Ein festes Eröffnungsdatum geben wir bekannt …“) gehören nach der Eröffnung aktualisiert.\n\n`;
+md += `- Die Seiten von padelvillage.de enthalten Formulierungen aus der Vor-Eröffnungsphase (z. B. „entsteht“, „Zur Eröffnung“, „ab Ende 2026“). Nach der Eröffnung umformulieren.\n`;
+md += `- Die Seite „Buchen“ (/pages/buchen) ist nur ein Hinweis, solange keine Buchungs-URL eingetragen ist.\n\n`;
 for (const g of order) {
   const rows = groups.get(g);
   if (!rows) continue;

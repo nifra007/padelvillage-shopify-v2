@@ -1,0 +1,14 @@
+{%- comment -%}
+  Padel-Court in Draufsicht als Liniengrafik (10 × 20 m, Netz, Aufschlaglinien).
+  Wird dort gezeigt, wo (noch) kein Foto gewählt ist, und zeichnet sich beim Einblenden.
+  Parameter: class
+{%- endcomment -%}
+<svg class="court-art{% if class %} {{ class }}{% endif %}" viewBox="0 0 220 120" fill="none" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+  <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke">
+    <rect class="court-art__line" pathLength="100" x="10" y="10" width="200" height="100" rx="1.5"/>
+    <path class="court-art__line court-art__line--net" pathLength="100" d="M110 4v112"/>
+    <path class="court-art__line" pathLength="100" d="M40.5 10v100M179.5 10v100"/>
+    <path class="court-art__line" pathLength="100" d="M40.5 60h139"/>
+    <circle class="court-art__ball" cx="146" cy="38" r="2.6" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

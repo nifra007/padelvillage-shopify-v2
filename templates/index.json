@@ -1,300 +1,192 @@
 {
   "sections": {
-    "hero_1": {
+    "hero": {
       "type": "hero",
       "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Doppel-Court mit vier Spieler:innen in der Halle Soest]]",
+        "label": "Padel Village Soest",
+        "first_heading_h1": true,
+        "height": "full",
         "overlay": 40,
-        "layout": "overlay",
-        "height": "large",
-        "alignment": "left",
-        "color_scheme": "scheme-4",
-        "eyebrow": "Padel Village Soest",
-        "heading": "[[PLATZHALTER: Claim]]",
-        "is_page_title": true,
-        "text": "<p>Indoor-Padel in Soest – 2 Doppel- + 2 Single-Courts, 24/7</p>",
-        "button_1_label": "Court buchen",
-        "button_1_link": "/booking",
-        "button_1_style": "book",
-        "button_2_label": "Gutschein verschenken",
-        "button_2_link": "/collections/gutscheine",
-        "button_2_style": "secondary"
+        "ken_burns": true,
+        "autoplay": true,
+        "speed": 7,
+        "show_marquee": true,
+        "marquee_label": "Kurzfakten",
+        "marquee_speed": 30
       },
       "blocks": {
-        "fact_1": {
-          "type": "fact",
+        "slide_1": {
+          "type": "slide",
           "settings": {
-            "icon": "court",
-            "text": "2 Doppel-Courts"
+            "image_placeholder": "[[PLATZHALTER: Foto – Doppel-Court in der Halle Soest]]",
+            "eyebrow": "Padel in Soest",
+            "heading": "Padel Village – Indoor-Padel in Soest",
+            "text": "<p>Willkommen bei Padel Village. Unsere moderne Indoor-Halle bietet dir zwei Single-Courts und zwei Doppel-Courts für spannende Duelle bei jedem Wetter. Buche deinen Platz einfach und flexibel online über unsere Buchungsseite.</p>",
+            "alignment": "left",
+            "button_1_label": "Jetzt Padelplatz buchen",
+            "button_1_link": "/booking",
+            "button_1_style": "light",
+            "button_2_label": "Gutschein verschenken",
+            "button_2_link": "/collections/gutscheine"
           }
         },
-        "fact_2": {
-          "type": "fact",
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image_placeholder": "[[PLATZHALTER: Foto – Halle am Abend, beleuchteter Court]]",
+            "eyebrow": "24/7 geöffnet",
+            "heading": "Du entscheidest, wann du spielst",
+            "text": "<p>Die Halle ist rund um die Uhr geöffnet, an allen sieben Tagen der Woche. Du buchst deinen Court online und kommst per Zugangscode direkt hinein.</p>",
+            "alignment": "left",
+            "button_1_label": "Court buchen",
+            "button_1_link": "/booking",
+            "button_1_style": "light",
+            "button_2_label": "So findest du uns",
+            "button_2_link": "/pages/kontakt"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image_placeholder": "[[PLATZHALTER: Foto – Single-Court, Duell 1 gegen 1]]",
+            "eyebrow": "2 Single-Courts",
+            "heading": "Single-Court – Padel 1 gegen 1",
+            "text": "<p>Kein vierter Mitspieler in Sicht? Auf dem Single-Court spielst du Padel zu zweit – im direkten 1-gegen-1 auf einem schmaleren Feld.</p>",
+            "alignment": "left",
+            "button_1_label": "Zur Platzbuchung",
+            "button_1_link": "/booking",
+            "button_1_style": "light",
+            "button_2_label": "Mehr zum Single-Court",
+            "button_2_link": "/pages/single-court"
+          }
+        },
+        "marquee_item_4": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "2 Single-Courts",
+            "link": "/pages/single-court"
+          }
+        },
+        "marquee_item_5": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "2 Doppel-Courts",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "marquee_item_6": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "24/7 geöffnet",
+            "link": ""
+          }
+        },
+        "marquee_item_7": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Klimatisiert",
+            "link": "/pages/indoor-padel-soest"
+          }
+        },
+        "marquee_item_8": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Kostenlos parken",
+            "link": "/pages/kontakt"
+          }
+        },
+        "marquee_item_9": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Schlägerverleih",
+            "link": "/pages/padelhalle-soest"
+          }
+        },
+        "marquee_item_10": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Overweg 27 · Soest",
+            "link": "/pages/kontakt"
+          }
+        },
+        "marquee_item_11": {
+          "type": "marquee_item",
+          "settings": {
+            "text": "Ohne Mitgliedschaft",
+            "link": "/pages/preise"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "marquee_item_4",
+        "marquee_item_5",
+        "marquee_item_6",
+        "marquee_item_7",
+        "marquee_item_8",
+        "marquee_item_9",
+        "marquee_item_10",
+        "marquee_item_11"
+      ]
+    },
+    "image_with_text_2": {
+      "type": "image-with-text",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Hallenübersicht mit allen 4 Courts]]",
+        "image_position": "left",
+        "image_ratio": "portrait",
+        "eyebrow": "Padel in Soest",
+        "heading": "Moderne Platz-Ausstattung",
+        "text": "<p>Mit zwei Single-Courts für intensivstes 1-gegen-1 und zwei Doppel-Courts für die klassische 4er-Runde bieten wir optimale Bedingungen für jedes Spielformat.</p>",
+        "button_1_label": "Unsere Padelhalle",
+        "button_1_link": "/pages/padelhalle-soest",
+        "button_1_style": "primary",
+        "button_2_label": "Padel in Soest",
+        "button_2_link": "/pages/padel-soest",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
           "settings": {
             "icon": "single",
             "text": "2 Single-Courts"
           }
         },
-        "fact_3": {
-          "type": "fact",
-          "settings": {
-            "icon": "climate",
-            "text": "Klimatisiert"
-          }
-        },
-        "fact_4": {
-          "type": "fact",
-          "settings": {
-            "icon": "key",
-            "text": "Online buchen, mit Code rein"
-          }
-        }
-      },
-      "block_order": [
-        "fact_1",
-        "fact_2",
-        "fact_3",
-        "fact_4"
-      ]
-    },
-    "facts_bar_2": {
-      "type": "facts-bar",
-      "settings": {
-        "label": "Kurzfakten",
-        "color_scheme": "scheme-3"
-      },
-      "blocks": {
-        "fact_1": {
-          "type": "fact",
+        "bullet_2": {
+          "type": "bullet",
           "settings": {
             "icon": "court",
-            "text": "4 Courts"
+            "text": "2 Doppel-Courts"
           }
         },
-        "fact_2": {
-          "type": "fact",
-          "settings": {
-            "icon": "clock",
-            "text": "24/7"
-          }
-        },
-        "fact_3": {
-          "type": "fact",
-          "settings": {
-            "icon": "parking",
-            "text": "Parken kostenlos"
-          }
-        },
-        "fact_4": {
-          "type": "fact",
-          "settings": {
-            "icon": "racket",
-            "text": "Leihschläger vor Ort"
-          }
-        }
-      },
-      "block_order": [
-        "fact_1",
-        "fact_2",
-        "fact_3",
-        "fact_4"
-      ]
-    },
-    "image_with_text_3": {
-      "type": "image-with-text",
-      "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Eingang der Halle mit Code-Tastenfeld]]",
-        "image_position": "left",
-        "image_ratio": "landscape",
-        "eyebrow": "Online buchen · Code · los",
-        "heading": "Spontan spielen – rund um die Uhr",
-        "text": "<p>Die Halle ist rund um die Uhr geöffnet, an allen sieben Tagen der Woche. Du buchst deinen Court online und kommst per Zugangscode direkt hinein.</p>",
-        "button_1_label": "So funktioniert's",
-        "button_1_link": "/pages/so-funktionierts",
-        "button_1_style": "primary",
-        "button_2_label": "Öffnungszeiten & Anfahrt",
-        "button_2_link": "/pages/padel-village-soest",
-        "color_scheme": "scheme-1",
-        "padding": "medium",
-        "anchor": ""
-      },
-      "blocks": {
-        "bullet_1": {
+        "bullet_3": {
           "type": "bullet",
           "settings": {
-            "icon": "key",
-            "text": "Zugang zur Halle per Code – direkt nach der Online-Buchung, ohne Personal vor Ort"
+            "icon": "pin",
+            "text": "Soest, Overweg 27"
           }
         },
-        "bullet_2": {
+        "bullet_4": {
           "type": "bullet",
           "settings": {
             "icon": "clock",
-            "text": "Frühe Runde vor der Arbeit oder spätes Match nach Feierabend – beides passt"
-          }
-        },
-        "bullet_3": {
-          "type": "bullet",
-          "settings": {
-            "icon": "calendar",
-            "text": "Auch am Wochenende spontan spielen, statt auf ein Zeitfenster zu warten"
+            "text": "Mo–So: 0:00–24:00 Uhr"
           }
         }
       },
       "block_order": [
         "bullet_1",
         "bullet_2",
-        "bullet_3"
+        "bullet_3",
+        "bullet_4"
       ]
     },
-    "image_with_text_4": {
-      "type": "image-with-text",
-      "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Single-Court mit zwei Spieler:innen]]",
-        "image_position": "right",
-        "image_ratio": "landscape",
-        "eyebrow": "Unser Unterschied",
-        "heading": "Single-Court: Padel 1 gegen 1",
-        "text": "<p>Kein vierter Mitspieler in Sicht? Auf dem Single-Court spielst du Padel zu zweit – im direkten 1-gegen-1 auf einem schmaleren Feld. Bei Padel Village stehen dafür gleich zwei Single-Courts bereit, nicht nur einer.</p>",
-        "button_1_label": "Mehr zum Single-Court",
-        "button_1_link": "/pages/single-court",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-3",
-        "padding": "medium",
-        "anchor": ""
-      },
-      "blocks": {
-        "bullet_1": {
-          "type": "bullet",
-          "settings": {
-            "icon": "single",
-            "text": "Rund 6 × 20 Meter statt 10 × 20 Meter – gleiche Regeln wie im Doppel"
-          }
-        },
-        "bullet_2": {
-          "type": "bullet",
-          "settings": {
-            "icon": "users",
-            "text": "Kein 4. Spieler nötig – zu zweit spontan spielen"
-          }
-        },
-        "bullet_3": {
-          "type": "bullet",
-          "settings": {
-            "icon": "bolt",
-            "text": "Intensiver: jeder Ball gehört dir"
-          }
-        }
-      },
-      "block_order": [
-        "bullet_1",
-        "bullet_2",
-        "bullet_3"
-      ]
-    },
-    "events_list_5": {
-      "type": "events-list",
-      "settings": {
-        "eyebrow": "Termine",
-        "heading": "Nächste Termine",
-        "text": "<p>[[PLATZHALTER: Datenquelle Termine – API/Embed des Buchungssystems]]</p>",
-        "data_source": "",
-        "limit": 4,
-        "show_filters": false,
-        "group_by_month": false,
-        "register_label": "Anmelden",
-        "link_label": "Alle Termine",
-        "link_url": "/pages/termine",
-        "empty_heading": "Neue Termine folgen",
-        "empty_text": "<p>Open Matches, Schnupperkurse und Turniere erscheinen hier, sobald sie feststehen.</p>",
-        "color_scheme": "scheme-1",
-        "padding": "medium"
-      }
-    },
-    "image_with_text_6": {
-      "type": "image-with-text",
-      "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Coach erklärt Gruppe den Aufschlag]]",
-        "image_position": "left",
-        "image_ratio": "landscape",
-        "eyebrow": "Academy",
-        "heading": "Padel lernen in der Village Academy",
-        "text": "<p>Noch nie gespielt? Padel ist der ideale Einstiegssport. Die Regeln sind schnell erklärt, die ersten Ballwechsel gelingen fast von allein. Wer strukturiert lernen möchte, startet mit einem Schnupper- oder Anfängerkurs bei unseren Coaches.</p><p>[[PLATZHALTER: Kursangebot und Start der Academy]]</p>",
-        "button_1_label": "Kurs finden",
-        "button_1_link": "/pages/academy",
-        "button_1_style": "primary",
-        "button_2_label": "Training anfragen",
-        "button_2_link": "/pages/training",
-        "color_scheme": "scheme-2",
-        "padding": "medium",
-        "anchor": ""
-      },
-      "blocks": {
-        "bullet_1": {
-          "type": "bullet",
-          "settings": {
-            "icon": "smile",
-            "text": "Schnupperkurs für Einsteiger:innen"
-          }
-        },
-        "bullet_2": {
-          "type": "bullet",
-          "settings": {
-            "icon": "kids",
-            "text": "Kinder- und Jugendtraining"
-          }
-        },
-        "bullet_3": {
-          "type": "bullet",
-          "settings": {
-            "icon": "target",
-            "text": "Training für Fortgeschrittene"
-          }
-        }
-      },
-      "block_order": [
-        "bullet_1",
-        "bullet_2",
-        "bullet_3"
-      ]
-    },
-    "featured_collection_7": {
-      "type": "featured-collection",
-      "settings": {
-        "eyebrow": "Events",
-        "heading": "Erlebe unvergessliche Momente",
-        "text": "<p>Geburtstag, Teamevent oder Junggesellenabschied – wir machen euren Anlass zum Match.</p>",
-        "collection_handle": "events",
-        "limit": 8,
-        "layout": "carousel",
-        "columns": 4,
-        "link_label": "Alle Events",
-        "link_url": "/collections/events",
-        "color_scheme": "scheme-1",
-        "padding": "medium",
-        "empty_text": "[[PLATZHALTER: Event-Produkte in der Kollektion „events“ anlegen]]"
-      }
-    },
-    "featured_collection_8": {
-      "type": "featured-collection",
-      "settings": {
-        "eyebrow": "Gutscheine",
-        "heading": "Das perfekte Geschenk",
-        "text": "<p>Digital, sofort per E-Mail – zum Ausdrucken oder direkt an die beschenkte Person.</p>",
-        "collection_handle": "gutscheine",
-        "limit": 4,
-        "layout": "grid",
-        "columns": 4,
-        "link_label": "Alle Gutscheine",
-        "link_url": "/collections/gutscheine",
-        "color_scheme": "scheme-3",
-        "padding": "medium",
-        "empty_text": "[[PLATZHALTER: Gutschein-Produkte in der Kollektion „gutscheine“ anlegen]]"
-      }
-    },
-    "multicolumn_9": {
+    "multicolumn_3": {
       "type": "multicolumn",
       "settings": {
         "eyebrow": "Vorteile & Ausstattung",
@@ -312,7 +204,7 @@
         "button_label": "",
         "button_link": "",
         "button_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding": "medium",
         "anchor": ""
       },
@@ -323,7 +215,7 @@
             "icon": "court",
             "image_placeholder": "",
             "badge": "",
-            "title": "Flexible Court-Wahl",
+            "title": "Flexible Court-Auswahl",
             "text": "<p>Mit 2 Single-Courts (1-gegen-1) und 2 Doppel-Courts (2-gegen-2) steht das passende Format für dein Match bereit.</p>",
             "price": "",
             "link_label": "",
@@ -405,159 +297,304 @@
         "column_6"
       ]
     },
-    "ranking_10": {
-      "type": "ranking",
+    "image_with_text_4": {
+      "type": "image-with-text",
       "settings": {
-        "eyebrow": "Community",
-        "heading": "Top 5 im Village",
-        "data_source": "",
-        "show_tabs": false,
-        "limit": 5,
-        "empty_text": "[[PLATZHALTER: Ranking-Daten]]",
-        "link_label": "",
-        "link_url": "",
-        "color_scheme": "scheme-2",
-        "padding": "medium",
-        "note": "<p>Angezeigt werden Vorname und Initial. Du möchtest nicht im Ranking erscheinen? Schreib uns an <a href=\"mailto:info@padelvillage.de\">info@padelvillage.de</a>.</p>"
-      }
-    },
-    "reviews_11": {
-      "type": "reviews",
-      "settings": {
-        "heading": "Das sagen unsere Spieler:innen",
-        "empty_text": "[[PLATZHALTER: echte Google-Bewertungen]]",
-        "link_label": "",
-        "color_scheme": "scheme-1",
-        "padding": "medium"
-      }
-    },
-    "multicolumn_12": {
-      "type": "multicolumn",
-      "settings": {
-        "eyebrow": "Business",
-        "heading": "Padel fürs Business",
-        "text": "",
-        "header_alignment": "left",
-        "link_label": "",
-        "link_url": "",
-        "columns_desktop": 2,
-        "style": "cards",
-        "alignment": "left",
-        "numbered": false,
-        "show_images": false,
+        "image_placeholder": "[[PLATZHALTER: Foto – Eingang der Halle mit Code-Zugang]]",
+        "image_position": "right",
         "image_ratio": "landscape",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "primary",
-        "color_scheme": "scheme-2",
+        "eyebrow": "Rund um die Uhr",
+        "heading": "24/7 geöffnet – du entscheidest, wann du spielst",
+        "text": "<p>Die Halle ist rund um die Uhr geöffnet, an allen sieben Tagen der Woche. Du buchst deinen Court online und kommst per Zugangscode direkt hinein.</p>",
+        "button_1_label": "Court buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "Preise",
+        "button_2_link": "/pages/preise",
+        "color_scheme": "scheme-1",
         "padding": "medium",
         "anchor": ""
       },
       "blocks": {
-        "column_1": {
-          "type": "column",
+        "bullet_1": {
+          "type": "bullet",
           "settings": {
-            "icon": "briefcase",
-            "image_placeholder": "",
-            "badge": "",
-            "title": "Firmenevents & Teambuilding",
-            "text": "<p>Gemeinsam spielen, lachen, gewinnen – Padel bringt Teams zusammen, egal auf welchem Level.</p>",
-            "price": "",
-            "link_label": "Firmenevent ansehen",
-            "link": "/products/event-firmenevent"
+            "icon": "key",
+            "text": "Zugang zur Halle per Code – direkt nach der Online-Buchung, ohne Personal vor Ort"
           }
         },
-        "column_2": {
-          "type": "column",
+        "bullet_2": {
+          "type": "bullet",
           "settings": {
-            "icon": "handshake",
-            "image_placeholder": "",
-            "badge": "",
-            "title": "Partner werden",
-            "text": "<p>Sponsoring, Kooperation oder Firmenfitness – lass uns gemeinsam etwas aufbauen.</p>",
-            "price": "",
-            "link_label": "Zu Business",
-            "link": "/pages/business"
+            "icon": "clock",
+            "text": "Frühe Runde vor der Arbeit oder spätes Match nach Feierabend – beides passt"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "icon": "calendar",
+            "text": "Auch am Wochenende jederzeit ein Court frei, statt auf ein Zeitfenster zu warten"
           }
         }
       },
       "block_order": [
-        "column_1",
-        "column_2"
+        "bullet_1",
+        "bullet_2",
+        "bullet_3"
       ]
     },
-    "newsletter_13": {
-      "type": "newsletter",
+    "marquee_5": {
+      "type": "marquee",
       "settings": {
-        "color_scheme": "scheme-3",
+        "label": "Padel in Soest und der Region",
+        "speed": 40,
+        "direction": "left",
+        "size": "large",
+        "tilt": true,
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "Padel in Soest",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "Indoor-Padel",
+            "link": "/pages/indoor-padel-soest"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "Single-Court",
+            "link": "/pages/single-court"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "Kreis Soest",
+            "link": "/pages/padel-kreis-soest"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "text": "Lippstadt",
+            "link": "/pages/padel-lippstadt"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "text": "Werl",
+            "link": "/pages/padel-werl"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ]
+    },
+    "embed_6": {
+      "type": "embed",
+      "settings": {
+        "eyebrow": "Instagram",
+        "heading": "Einblicke",
+        "text": "",
+        "service_id": "instagram",
+        "service_name": "Instagram (Elfsight)",
+        "src": "",
+        "html": "<script src=\"https://elfsightcdn.com/platform.js\" async></script>\n<div class=\"elfsight-app-95366c2c-3b88-4dae-87ea-d7a2253885ca\" data-elfsight-app-lazy></div>",
+        "consent_text": "Beim Laden werden Daten wie deine IP-Adresse an Elfsight und Instagram (Meta) übertragen, auch in Länder außerhalb der EU. Deine Auswahl wird in deinem Browser gespeichert und lässt sich in der Datenschutzerklärung jederzeit widerrufen.",
+        "ratio": "auto",
+        "narrow": false,
+        "empty_text": "",
+        "link_label": "@padelvillagesoest",
+        "link_url": "https://www.instagram.com/padelvillagesoest/",
+        "color_scheme": "scheme-1",
         "padding": "medium"
       }
     },
-    "community_14": {
-      "type": "community",
+    "location_7": {
+      "type": "location",
       "settings": {
-        "color_scheme": "scheme-1",
-        "padding": "small"
+        "eyebrow": "Anfahrt & Standort",
+        "heading": "So findest du uns",
+        "text": "<p>Unsere Anlage liegt gut erreichbar in Soest. Kommt vorbei – wir freuen uns auf euch!</p>",
+        "hours_note": "",
+        "show_contact": true,
+        "show_map": true,
+        "button_label": "Court buchen",
+        "button_link": "/booking",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": "anfahrt"
       }
     },
-    "collection_tiles_15": {
-      "type": "collection-tiles",
+    "link_tiles_8": {
+      "type": "link-tiles",
       "settings": {
-        "heading": "Entdecke mehr",
-        "color_scheme": "scheme-1",
-        "padding": "medium"
+        "kicker": "Mehr erfahren",
+        "heading": "Padel in Soest und der Region",
+        "text": "<p>Alles Wichtige rund um unsere Indoor-Halle – von der Ausstattung bis zur Anfahrt aus dem Kreis Soest.</p>",
+        "columns": "4",
+        "anchor": "",
+        "padding": "medium",
+        "color_scheme": "scheme-1"
       },
       "blocks": {
         "tile_1": {
           "type": "tile",
           "settings": {
-            "collection_handle": "gutscheine",
-            "title": "Gutscheine",
-            "link": "/collections/gutscheine",
-            "image_placeholder": "[[PLATZHALTER: Foto – Gutschein-Motive]]"
+            "top": "Überblick",
+            "title": "Padel in Soest",
+            "text": "Vier Courts, Ablauf und Standort – der Überblick für Soest.",
+            "link": "/pages/padel-soest"
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
-            "collection_handle": "events",
-            "title": "Events",
-            "link": "/collections/events",
-            "image_placeholder": "[[PLATZHALTER: Foto – Gruppe beim Event]]"
+            "top": "Die Halle",
+            "title": "Unsere Padelhalle in Soest",
+            "text": "Ausstattung, Klimatisierung, Umkleiden und Verleih.",
+            "link": "/pages/padelhalle-soest"
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
-            "collection_handle": "",
-            "title": "[[PLATZHALTER: Merch/Bälle, falls Shop-Artikel geplant]]",
-            "link": "/collections/all",
-            "image_placeholder": "[[PLATZHALTER: Foto – Merch / Bälle]]"
+            "top": "Indoor",
+            "title": "Indoor Padel bei jedem Wetter",
+            "text": "Warum du bei uns 365 Tage im Jahr spielen kannst.",
+            "link": "/pages/indoor-padel-soest"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "top": "Einstieg",
+            "title": "Padel spielen in Soest",
+            "text": "In drei Schritten auf den Court – auch ohne Erfahrung.",
+            "link": "/pages/padel-spielen-soest"
+          }
+        },
+        "tile_5": {
+          "type": "tile",
+          "settings": {
+            "top": "1 gegen 1",
+            "title": "Single-Court – Padel 1 gegen 1",
+            "text": "2 Single-Courts für ein Duell zu zweit, ganz ohne vierten Mitspieler.",
+            "link": "/pages/single-court"
+          }
+        },
+        "tile_6": {
+          "type": "tile",
+          "settings": {
+            "top": "Preise",
+            "title": "Preise",
+            "text": "Preis pro Court statt pro Person – Details folgen.",
+            "link": "/pages/preise"
+          }
+        },
+        "tile_7": {
+          "type": "tile",
+          "settings": {
+            "top": "Region",
+            "title": "Padel im Kreis Soest",
+            "text": "Zentral für Lippstadt, Werl und die ganze Region.",
+            "link": "/pages/padel-kreis-soest"
+          }
+        },
+        "tile_8": {
+          "type": "tile",
+          "settings": {
+            "top": "Kontakt",
+            "title": "Fragen? Schreib uns",
+            "text": "Wir melden uns zurück – auch vor der Eröffnung.",
+            "link": "/pages/kontakt"
           }
         }
       },
       "block_order": [
         "tile_1",
         "tile_2",
-        "tile_3"
+        "tile_3",
+        "tile_4",
+        "tile_5",
+        "tile_6",
+        "tile_7",
+        "tile_8"
+      ]
+    },
+    "cta_box_9": {
+      "type": "cta-box",
+      "settings": {
+        "kicker": "Padel Village Soest",
+        "heading": "Bereit für dein nächstes Match?",
+        "text": "<p>Sichere dir jetzt deinen Wunschtermin online und starte direkt durch.</p>",
+        "button_label": "Jetzt Padelplatz buchen",
+        "button_link": "/booking",
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
+        "padding": "medium",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Doppel-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27 · Soest"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
       ]
     }
   },
   "order": [
-    "hero_1",
-    "facts_bar_2",
-    "image_with_text_3",
+    "hero",
+    "image_with_text_2",
+    "multicolumn_3",
     "image_with_text_4",
-    "events_list_5",
-    "image_with_text_6",
-    "featured_collection_7",
-    "featured_collection_8",
-    "multicolumn_9",
-    "ranking_10",
-    "reviews_11",
-    "multicolumn_12",
-    "newsletter_13",
-    "community_14",
-    "collection_tiles_15"
+    "marquee_5",
+    "embed_6",
+    "location_7",
+    "link_tiles_8",
+    "cta_box_9"
   ]
 }

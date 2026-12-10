@@ -16,8 +16,6 @@
               {%- case item.object_type -%}
                 {%- when 'product' -%}
                   {% render 'product-card', product: item %}
-                {%- when 'article' -%}
-                  {% render 'article-card', article: item %}
                 {%- else -%}
                   <a class="search-result__page" href="{{ item.url }}">
                     <span class="eyebrow">{{ 'search.page' | t }}</span>

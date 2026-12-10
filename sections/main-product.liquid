@@ -132,7 +132,7 @@
               {%- endunless -%}
 
               {%- if block.settings.show_inquiry or inquiry_only -%}
-                {%- assign inquiry_url = block.settings.inquiry_url | default: '/pages/events-turniere' -%}
+                {%- assign inquiry_url = block.settings.inquiry_url | default: '/pages/kontakt' -%}
                 {%- assign occasion = product.metafields.custom.inquiry_occasion | default: product.title -%}
                 <a href="{{ inquiry_url }}?anlass={{ occasion | url_encode }}#anfrage" class="button {% if inquiry_only %}button--primary{% else %}button--secondary{% endif %} button--large product__inquiry">
                   {% render 'icon', name: 'mail' %}<span>{{ block.settings.inquiry_label }}</span>
@@ -326,7 +326,7 @@
           "type": "text",
           "id": "inquiry_url",
           "label": "Seite mit Anfrageformular",
-          "default": "/pages/events-turniere"
+          "default": "/pages/kontakt"
         }
       ]
     },

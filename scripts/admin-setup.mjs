@@ -7,21 +7,21 @@
  *
  * Legt an, was noch fehlt (vorhandene Einträge werden nicht überschrieben):
  *   1. Seiten aus content/pages.json (Handle, Titel, Vorlage, SEO-Titel/-Beschreibung)
- *   2. Blog „blog“ und die 8 Artikel aus content/blog/articles.json
- *   3. Menüs aus content/menus.json (bestehende Menüs nur mit --replace-menus)
- *   4. URL-Weiterleitungen aus content/redirects.csv
- *   5. Produktvorlagen: gift-card / gutschein / event für die Produkte aus content/products.csv
- *      (die Produkte selbst per CSV-Import im Admin anlegen, siehe docs/ADMIN-SETUP.md)
+ *   2. Menüs aus content/menus.json (bestehende Menüs nur mit --replace-menus)
+ *   3. URL-Weiterleitungen aus content/redirects.csv
+ *   4. Kollektion „gutscheine“ mit Vorlage collection.gutscheine
+ *   5. Produktvorlage product.gift-card für den Gutschein aus content/products.csv und Aufnahme in die Kollektion
+ *      (das Produkt selbst per CSV-Import im Admin anlegen, siehe docs/ADMIN-SETUP.md)
  *
  * Voraussetzungen:
  *   - Node.js 18+ (fetch)
  *   - Eigene App im Shopify-Admin mit Admin-API-Token und den Berechtigungen
- *     write_online_store_pages, write_content, write_online_store_navigation, write_products
+ *     write_online_store_pages, write_online_store_navigation, write_products
  *
  * Aufruf:
  *   SHOPIFY_STORE=dein-shop.myshopify.com SHOPIFY_ADMIN_TOKEN=shpat_… node scripts/admin-setup.mjs
  *   … --apply                 wirklich schreiben
- *   … --only=pages,redirects  nur bestimmte Schritte (pages, blog, menus, redirects, templates)
+ *   … --only=pages,redirects  nur bestimmte Schritte (pages, menus, redirects, collection, templates)
  *   … --replace-menus         bestehende Menüs mit gleichem Handle ersetzen
  */
 import { readFileSync } from 'node:fs';
@@ -106,45 +106,11 @@ async function pages() {
   }
 }
 
-// 2. Blog & Artikel ------------------------------------------------------------------
-async function blog() {
-  console.log('\n2. Blog & Artikel');
-  let blog = (await gql('{ blogs(first: 50) { nodes { id handle } } }')).blogs.nodes.find((b) => b.handle === 'blog');
-  if (!blog) {
-    log('  + Blog „blog“');
-    if (!APPLY) blog = { id: null };
-    else {
-      const r = await gql(`mutation($blog: BlogCreateInput!) { blogCreate(blog: $blog) { blog { id handle } userErrors { field message } } }`, { blog: { title: 'Padel Blog', handle: 'blog' } });
-      checkErrors(r, 'Blog');
-      blog = r.blogCreate.blog;
-    }
-  }
-  const existing = new Set();
-  if (blog?.id) {
-    const r = await gql(`query($id: ID!) { blog(id: $id) { articles(first: 250) { nodes { handle } } } }`, { id: blog.id });
-    r.blog.articles.nodes.forEach((a) => existing.add(a.handle));
-  }
-  for (const a of json('content/blog/articles.json')) {
-    if (existing.has(a.handle)) { console.log(`  – ${a.handle} existiert bereits`); continue; }
-    log(`  + ${a.handle} (${a.author}, ${a.published_at})`);
-    if (!APPLY) continue;
-    const body = readFileSync(join(ROOT, 'content', 'blog', a.body_file), 'utf8');
-    const r = await gql(
-      `mutation($article: ArticleCreateInput!) { articleCreate(article: $article) { article { id } userErrors { field message } } }`,
-      { article: {
-        blogId: blog.id, title: a.title, handle: a.handle, body, summary: `<p>${a.excerpt}</p>`, author: { name: a.author },
-        tags: a.tags || [], isPublished: true, publishDate: new Date(a.published_at).toISOString(), metafields: seoMetafields(a.seo_title, a.seo_description),
-      } },
-    );
-    checkErrors(r, a.handle);
-  }
-}
-
-// 3. Menüs ------------------------------------------------------------------------------
+// 2. Menüs ------------------------------------------------------------------------------
 const toItem = (it) => ({ title: it.title, type: 'HTTP', url: it.url, items: (it.items || []).map(toItem) });
 
 async function menus() {
-  console.log('\n3. Menüs');
+  console.log('\n2. Menüs');
   const existing = Object.fromEntries((await gql('{ menus(first: 50) { nodes { id handle } } }')).menus.nodes.map((m) => [m.handle, m.id]));
   for (const [handle, menu] of Object.entries(json('content/menus.json'))) {
     const items = menu.items.map(toItem);
@@ -167,9 +133,9 @@ async function menus() {
   }
 }
 
-// 4. Weiterleitungen -------------------------------------------------------------------------
+// 3. Weiterleitungen -------------------------------------------------------------------------
 async function redirects() {
-  console.log('\n4. URL-Weiterleitungen');
+  console.log('\n3. URL-Weiterleitungen');
   const existing = new Set((await gql('{ urlRedirects(first: 250) { nodes { path } } }')).urlRedirects.nodes.map((n) => n.path));
   for (const r of parseCsv(readFileSync(join(ROOT, 'content', 'redirects.csv'), 'utf8'))) {
     const path = r['Redirect from'], target = r['Redirect to'];
@@ -183,12 +149,36 @@ async function redirects() {
   }
 }
 
-// 5. Produktvorlagen ------------------------------------------------------------------------------
+// 4. Kollektion „gutscheine“ -------------------------------------------------------------------
+const GIFT_COLLECTION = 'gutscheine';
+async function giftCollection() {
+  console.log('\n4. Kollektion „gutscheine“');
+  const found = (await gql(`query($h: String!) { collectionByIdentifier(identifier: { handle: $h }) { id templateSuffix } }`, { h: GIFT_COLLECTION })).collectionByIdentifier;
+  if (found && found.templateSuffix === GIFT_COLLECTION) { console.log('  – existiert bereits mit Vorlage collection.gutscheine'); return found.id; }
+  if (found) {
+    log('  ~ Vorlage collection.gutscheine zuweisen');
+    if (APPLY) checkErrors(await gql(
+      `mutation($c: CollectionInput!) { collectionUpdate(input: $c) { collection { id } userErrors { field message } } }`,
+      { c: { id: found.id, templateSuffix: GIFT_COLLECTION } },
+    ), GIFT_COLLECTION);
+    return found.id;
+  }
+  log('  + Kollektion „Gutscheine“ (Handle gutscheine)');
+  if (!APPLY) return null;
+  const r = await gql(
+    `mutation($c: CollectionInput!) { collectionCreate(input: $c) { collection { id } userErrors { field message } } }`,
+    { c: { title: 'Gutscheine', handle: GIFT_COLLECTION, templateSuffix: GIFT_COLLECTION, seo: { title: 'Padel Gutschein Soest | Padel Village', description: 'Padel in Soest verschenken: Gutscheine von Padel Village per E-Mail – zum Ausdrucken oder Weiterleiten.' } } },
+  );
+  checkErrors(r, GIFT_COLLECTION);
+  return r.collectionCreate.collection?.id || null;
+}
+
+// 5. Produktvorlage ------------------------------------------------------------------------------
 async function templates() {
-  console.log('\n5. Produktvorlagen');
+  console.log('\n5. Produktvorlage');
   const rows = parseCsv(readFileSync(join(ROOT, 'content', 'products.csv'), 'utf8')).filter((r) => r.Title);
   for (const r of rows) {
-    const suffix = r['Gift Card'] === 'TRUE' ? 'gift-card' : r.Type === 'Event' ? 'event' : r.Type === 'Erlebnis-Gutschein' ? 'gutschein' : '';
+    const suffix = r['Gift Card'] === 'TRUE' ? 'gift-card' : '';
     if (!suffix) continue;
     const found = (await gql(`query($h: String!) { productByIdentifier(identifier: { handle: $h }) { id templateSuffix } }`, { h: r.Handle })).productByIdentifier;
     if (!found) { console.log(`  – ${r.Handle} nicht gefunden (erst CSV importieren)`); continue; }
@@ -200,14 +190,27 @@ async function templates() {
       { p: { id: found.id, templateSuffix: suffix } },
     ), r.Handle);
   }
+  const coll = (await gql(`query($h: String!) { collectionByIdentifier(identifier: { handle: $h }) { id } }`, { h: GIFT_COLLECTION })).collectionByIdentifier;
+  for (const r of rows.filter((x) => x['Gift Card'] === 'TRUE')) {
+    if (!coll) { console.log('  – Kollektion „gutscheine“ fehlt (Schritt collection ausführen)'); break; }
+    const found = (await gql(`query($h: String!, $c: ID!) { productByIdentifier(identifier: { handle: $h }) { id inCollection(id: $c) } }`, { h: r.Handle, c: coll.id })).productByIdentifier;
+    if (!found) continue;
+    if (found.inCollection) { console.log(`  – ${r.Handle} ist bereits in „gutscheine“`); continue; }
+    log(`  + ${r.Handle} → Kollektion „gutscheine“`);
+    if (!APPLY) continue;
+    checkErrors(await gql(
+      `mutation($id: ID!, $ids: [ID!]!) { collectionAddProducts(id: $id, productIds: $ids) { collection { id } userErrors { field message } } }`,
+      { id: coll.id, ids: [found.id] },
+    ), `${r.Handle} in gutscheine`);
+  }
 }
 
 try {
   console.log(`Shop: ${STORE} · API ${VERSION} · ${APPLY ? 'SCHREIBT ÄNDERUNGEN' : 'Probelauf (nichts wird geändert, mit --apply ausführen)'}`);
   if (step('pages')) await pages();
-  if (step('blog')) await blog();
   if (step('menus')) await menus();
   if (step('redirects')) await redirects();
+  if (step('collection')) await giftCollection();
   if (step('templates')) await templates();
   console.log('\nFertig.');
 } catch (e) {

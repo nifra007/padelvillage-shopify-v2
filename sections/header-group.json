@@ -2,53 +2,37 @@
   "type": "header",
   "name": "Header",
   "sections": {
-    "announcement": {
-      "type": "announcement-bar",
+    "gift_bar": {
+      "type": "gift-bar",
       "settings": {
-        "color_scheme": "scheme-4",
-        "interval": 5
-      },
-      "blocks": {
-        "a1": {
-          "type": "announcement",
-          "settings": {
-            "text": "Gutscheine online kaufen – sofort per E-Mail",
-            "link": "/collections/gutscheine"
-          }
-        },
-        "a2": {
-          "type": "announcement",
-          "settings": {
-            "text": "24/7 geöffnet – online buchen, mit Code rein",
-            "link": "/pages/so-funktionierts"
-          }
-        },
-        "a3": {
-          "type": "announcement",
-          "settings": {
-            "text": "[[PLATZHALTER: aktuelle Aktion]]",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3"
-      ]
+        "icon": "gift",
+        "title": "Padel verschenken?",
+        "text": "Gutscheine digital per E-Mail – zum Ausdrucken oder Weiterleiten",
+        "button_label": "Gutschein kaufen",
+        "link": "/collections/gutscheine",
+        "hide_after": "",
+        "dismissible": true,
+        "hide_on_gift_pages": true,
+        "color_scheme": "scheme-5"
+      }
     },
     "header": {
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "sticky": true,
+        "transparent_home": true,
+        "sticky": "smart",
         "book_label": "Court buchen",
-        "color_scheme": "scheme-1"
+        "mega_promo": true,
+        "promo_heading": "Padel verschenken",
+        "promo_text": "Ein Gutschein für Padel Village – digital per E-Mail, zum Ausdrucken oder Weiterleiten.",
+        "promo_label": "Gutschein verschenken",
+        "promo_link": "/collections/gutscheine"
       }
     }
   },
   "order": [
-    "announcement",
+    "gift_bar",
     "header"
   ]
 }

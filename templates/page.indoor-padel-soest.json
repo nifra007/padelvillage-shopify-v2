@@ -1,44 +1,40 @@
 {
   "sections": {
-    "hero_1": {
-      "type": "hero",
+    "page_hero_1": {
+      "type": "page-hero",
       "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Indoor-Court bei LED-Licht]]",
-        "overlay": 40,
-        "layout": "overlay",
-        "height": "medium",
-        "alignment": "left",
-        "color_scheme": "scheme-4",
-        "eyebrow": "Indoor Padel Soest",
+        "show_breadcrumbs": true,
+        "parent_title": "",
+        "parent_link": "",
+        "breadcrumb_title": "Indoor Padel",
+        "kicker": "Indoor Padel Soest",
         "heading": "Indoor Padel in Soest – bei jedem Wetter, das ganze Jahr",
-        "is_page_title": true,
         "text": "<p>Der große Vorteil von Indoor-Padel: Du bist nie vom Wetter abhängig. Bei Padel Village in Soest spielst du auf klimatisierten Indoor-Courts – ob es draußen regnet, stürmt oder friert. So bleibt dein Match immer planbar.</p>",
-        "button_1_label": "Indoor Padel Court buchen",
-        "button_1_link": "/booking",
-        "button_1_style": "book",
-        "button_2_label": "So funktioniert's",
-        "button_2_link": "/pages/so-funktionierts",
-        "button_2_style": "secondary"
+        "button_label": "Indoor Padel Court buchen",
+        "button_link": "/booking",
+        "button_style": "light",
+        "link_label": "Kontakt & Anfahrt",
+        "link_url": "/pages/kontakt",
+        "show_image_area": false,
+        "image_placeholder": "",
+        "color_scheme": "scheme-4"
       },
       "blocks": {
         "fact_1": {
           "type": "fact",
           "settings": {
-            "icon": "climate",
             "text": "365 Tage bespielbar"
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "icon": "climate",
             "text": "Klimatisiert"
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "icon": "check",
             "text": "Rund um die Uhr geöffnet"
           }
         }
@@ -49,45 +45,50 @@
         "fact_3"
       ]
     },
-    "rich_text_2": {
-      "type": "rich-text",
+    "content_rows_2": {
+      "type": "content-rows",
       "settings": {
-        "eyebrow": "",
-        "heading": "Perfekte Bedingungen, 365 Tage im Jahr",
-        "is_page_title": false,
-        "text": "<p>Indoor bedeutet konstantes Licht, trockener Belag und Windstille. Der Ball springt vorhersehbar, die Bandenwände reagieren gleichmäßig, und du kannst dich voll auf dein Spiel konzentrieren. Gerade in der langen kalten Jahreszeit von Herbst bis Frühjahr ist eine Indoor-Halle in Soest Gold wert.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-1",
+        "kicker": "",
+        "heading": "",
+        "text": "",
+        "layout": "split",
+        "numbered": false,
+        "anchor": "",
         "padding": "medium",
-        "anchor": ""
-      }
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "Perfekte Bedingungen, 365 Tage im Jahr",
+            "text": "<p>Indoor bedeutet konstantes Licht, trockener Belag und Windstille. Der Ball springt vorhersehbar, die Bandenwände reagieren gleichmäßig, und du kannst dich voll auf dein Spiel konzentrieren. Gerade in der langen kalten Jahreszeit von Herbst bis Frühjahr ist eine Indoor-Halle in Soest Gold wert.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "Ideal für Feierabend und Wochenende",
+            "text": "<p>Weil unsere Halle rund um die Uhr geöffnet ist, findest du auch nach der Arbeit oder früh am Morgen einen freien Court. Kein Warten auf Sonnenschein – du spielst, wann es dir passt.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ]
     },
-    "rich_text_3": {
-      "type": "rich-text",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Ideal für Feierabend und Wochenende",
-        "is_page_title": false,
-        "text": "<p>Weil unsere Halle rund um die Uhr geöffnet ist, findest du auch nach der Arbeit oder früh am Morgen einen freien Court. Kein Warten auf Sonnenschein – du spielst, wann es dir passt.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-2",
-        "padding": "medium",
-        "anchor": ""
-      }
-    },
-    "multicolumn_4": {
+    "multicolumn_3": {
       "type": "multicolumn",
       "settings": {
         "eyebrow": "",
@@ -105,7 +106,7 @@
         "button_label": "",
         "button_link": "",
         "button_style": "primary",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding": "medium",
         "anchor": ""
       },
@@ -142,10 +143,10 @@
         "column_2"
       ]
     },
-    "faq_5": {
+    "faq_4": {
       "type": "faq",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Fragen & Antworten",
         "heading": "Häufige Fragen zu Indoor Padel in Soest",
         "text": "",
         "layout": "side",
@@ -153,7 +154,7 @@
         "schema_markup": true,
         "color_scheme": "scheme-1",
         "padding": "medium",
-        "anchor": ""
+        "anchor": "faq"
       },
       "blocks": {
         "question_1": {
@@ -176,111 +177,115 @@
         "question_2"
       ]
     },
-    "multicolumn_6": {
-      "type": "multicolumn",
+    "link_tiles_5": {
+      "type": "link-tiles",
       "settings": {
-        "eyebrow": "",
+        "kicker": "Weiterlesen",
         "heading": "Weiterlesen",
         "text": "",
-        "header_alignment": "left",
-        "link_label": "",
-        "link_url": "",
-        "columns_desktop": 2,
-        "style": "outline",
-        "alignment": "left",
-        "numbered": false,
-        "show_images": false,
-        "image_ratio": "landscape",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "primary",
-        "color_scheme": "scheme-1",
-        "padding": "small",
-        "anchor": ""
+        "columns": "4",
+        "anchor": "",
+        "padding": "medium",
+        "color_scheme": "scheme-2"
       },
       "blocks": {
-        "column_1": {
-          "type": "column",
+        "tile_1": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Padel spielen in Soest",
-            "text": "<p>In drei Schritten auf den Court – auch ohne Erfahrung.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "In drei Schritten auf den Court – auch ohne Erfahrung.",
             "link": "/pages/padel-spielen-soest"
           }
         },
-        "column_2": {
-          "type": "column",
+        "tile_2": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Unsere Padelhalle",
-            "text": "<p>Ausstattung und Komfort im Detail.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Ausstattung und Komfort im Detail.",
             "link": "/pages/padelhalle-soest"
           }
         },
-        "column_3": {
-          "type": "column",
+        "tile_3": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Padel in Soest",
-            "text": "<p>Überblick über Courts, Ablauf und Standort.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Überblick über Courts, Ablauf und Standort.",
             "link": "/pages/padel-soest"
           }
         },
-        "column_4": {
-          "type": "column",
+        "tile_4": {
+          "type": "tile",
           "settings": {
-            "icon": "none",
-            "image_placeholder": "",
-            "badge": "",
+            "top": "",
             "title": "Padel im Kreis Soest",
-            "text": "<p>Für die ganze Region gut erreichbar.</p>",
-            "price": "",
-            "link_label": "Mehr erfahren",
+            "text": "Für die ganze Region gut erreichbar.",
             "link": "/pages/padel-kreis-soest"
           }
         }
       },
       "block_order": [
-        "column_1",
-        "column_2",
-        "column_3",
-        "column_4"
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4"
       ]
     },
-    "cta_box_7": {
+    "cta_box_6": {
       "type": "cta-box",
       "settings": {
-        "eyebrow": "",
+        "kicker": "Padel Village Soest",
         "heading": "Wetterunabhängig spielen – das ganze Jahr",
-        "text": "<p>Indoor-Padel in Soest ab [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]]: klimatisiert, hell und jederzeit planbar.</p>",
+        "text": "<p>Indoor-Padel in Soest ab Ende 2026: klimatisiert, hell und jederzeit planbar.</p>",
         "button_label": "Indoor Court sichern",
         "button_link": "/booking",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-4",
-        "padding": "medium"
-      }
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
+        "padding": "medium",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Doppel-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27 · Soest"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
     }
   },
   "order": [
-    "hero_1",
-    "rich_text_2",
-    "rich_text_3",
-    "multicolumn_4",
-    "faq_5",
-    "multicolumn_6",
-    "cta_box_7"
+    "page_hero_1",
+    "content_rows_2",
+    "multicolumn_3",
+    "faq_4",
+    "link_tiles_5",
+    "cta_box_6"
   ]
 }

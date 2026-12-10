@@ -1,130 +1,154 @@
+{%- comment -%}
+  Header im Stil von perlen-reich.de: Menü links (Großbuchstaben, Mega-Menü beim Hovern),
+  Logo mittig, Suche/Konto/Warenkorb und „Court buchen“ rechts.
+  Auf der Startseite liegt er transparent über dem Hero und wird beim Hovern, Öffnen eines
+  Menüs oder Scrollen weiß. Beim Runterscrollen blendet er sich aus, beim Hochscrollen wieder ein.
+{%- endcomment -%}
 {%- liquid
-  assign menu = section.settings.menu
+  assign s = section.settings
+  assign menu = s.menu
   assign has_menu = false
   if menu != blank and menu.links.size > 0
     assign has_menu = true
   endif
-  assign booking_label = section.settings.book_label | default: settings.booking_label
+  assign booking_label = s.book_label | default: settings.booking_label
+  assign transparent = false
+  if s.transparent_home and request.page_type == 'index'
+    assign transparent = true
+  endif
+
+  capture fallback_data
+    echo "Padel spielen|/pages/padel-spielen-soest|Padel spielen in Soest>/pages/padel-spielen-soest;Single-Court>/pages/single-court;Preise>/pages/preise;Court buchen>/booking"
+    echo "~Die Halle|/pages/padelhalle-soest|Unsere Padelhalle>/pages/padelhalle-soest;Indoor Padel>/pages/indoor-padel-soest;Padel in Soest>/pages/padel-soest;Kontakt & Anfahrt>/pages/kontakt"
+    echo "~Region|/pages/padel-kreis-soest|Padel im Kreis Soest>/pages/padel-kreis-soest;Lippstadt>/pages/padel-lippstadt;Werl>/pages/padel-werl;Bad Sassendorf>/pages/padel-bad-sassendorf;Möhnesee>/pages/padel-moehnesee;Erwitte>/pages/padel-erwitte;Anröchte>/pages/padel-anroechte;Warstein>/pages/padel-warstein"
+    echo "~Gutscheine|/collections/gutscheine|"
+    echo "~Kontakt|/pages/kontakt|"
+  endcapture
+  assign fallback_items = fallback_data | split: '~'
 -%}
-<header class="site-header color-{{ section.settings.color_scheme }}{% if section.settings.sticky %} site-header--sticky{% endif %}" data-header {{ section.shopify_attributes }}>
-  <div class="page-width site-header__inner">
-    <button type="button" class="site-header__icon site-header__burger" aria-controls="MobileMenu" aria-expanded="false" data-drawer-open="MobileMenu">
-      {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
-    </button>
+<header class="site-header{% if transparent %} site-header--transparent{% endif %}{% if s.sticky != 'none' %} site-header--sticky-{{ s.sticky }}{% endif %}" data-header data-sticky="{{ s.sticky }}" {{ section.shopify_attributes }}>
+  <div class="site-header__bar">
+    <div class="page-width site-header__inner">
+      <div class="site-header__left">
+        <button type="button" class="site-header__icon site-header__burger" aria-controls="MobileMenu" aria-expanded="false" data-drawer-open="MobileMenu">
+          {% render 'icon', name: 'menu' %}<span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
+        </button>
+        <nav class="nav" aria-label="{{ 'sections.header.main_navigation' | t }}">
+          <ul class="nav__list" role="list">
+            {%- if has_menu -%}
+              {%- for link in menu.links -%}
+                {%- liquid
+                  assign show_promo = false
+                  if s.mega_promo and link.links.size > 0
+                    assign show_promo = true
+                  endif
+                  assign link_active = link.active
+                  if link.child_active
+                    assign link_active = true
+                  endif
+                -%}
+                {% render 'nav-item', title: link.title, url: link.url, active: link_active, children: link.links, variant: 'desktop', index: forloop.index, promo: show_promo, promo_heading: s.promo_heading, promo_text: s.promo_text, promo_link: s.promo_link, promo_label: s.promo_label, promo_image: s.promo_image %}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for item in fallback_items -%}
+                {%- liquid
+                  assign parts = item | strip | split: '|'
+                  assign kids = parts[2] | split: ';'
+                  assign is_active = false
+                  if request.path == parts[1]
+                    assign is_active = true
+                  endif
+                  for k in kids
+                    assign k_url = k | split: '>' | last
+                    if k_url == request.path
+                      assign is_active = true
+                    endif
+                  endfor
+                  assign show_promo = false
+                  if s.mega_promo and kids.size > 0
+                    assign show_promo = true
+                  endif
+                -%}
+                {% render 'nav-item', title: parts[0], url: parts[1], active: is_active, children: kids, variant: 'desktop', index: forloop.index, promo: show_promo, promo_heading: s.promo_heading, promo_text: s.promo_text, promo_link: s.promo_link, promo_label: s.promo_label, promo_image: s.promo_image %}
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </nav>
+      </div>
 
-    {%- if request.page_type == 'index' -%}<h1 class="site-header__logo">{%- else -%}<div class="site-header__logo">{%- endif -%}
-      <a href="{{ routes.root_url }}" class="site-header__logo-link">
-        {% render 'logo', class: 'site-header__logo-img' %}
-        <span class="visually-hidden">{{ shop.name }}</span>
-      </a>
-    {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
-
-    <nav class="site-nav" aria-label="{{ 'sections.header.main_navigation' | t }}">
-      <ul class="site-nav__list" role="list">
-        {%- if has_menu -%}
-          {%- for link in menu.links -%}
-            <li class="site-nav__item">
-              {%- if link.links.size > 0 -%}
-                <details class="nav-dropdown" data-dropdown>
-                  <summary class="site-nav__link{% if link.child_active or link.active %} is-active{% endif %}">
-                    <span>{{ link.title }}</span>{% render 'icon', name: 'chevron-down' %}
-                  </summary>
-                  <ul class="nav-dropdown__list" role="list">
-                    {%- for child in link.links -%}
-                      <li>
-                        {%- if child.url == '/booking' -%}
-                          {% render 'button', label: child.title, url: '/booking', style: 'link', class: 'nav-dropdown__link' %}
-                        {%- else -%}
-                          <a class="nav-dropdown__link{% if child.active %} is-active{% endif %}" href="{{ child.url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a>
-                        {%- endif -%}
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                </details>
-              {%- else -%}
-                <a class="site-nav__link{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        {%- else -%}
-          {% render 'fallback-menu', variant: 'desktop' %}
-        {%- endif -%}
-      </ul>
-    </nav>
-
-    <div class="site-header__actions">
-      <details class="header-search" data-dropdown>
-        <summary class="site-header__icon" aria-label="{{ 'sections.header.search' | t }}">{% render 'icon', name: 'search' %}</summary>
-        <div class="header-search__panel">
-          <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
-            <label class="visually-hidden" for="HeaderSearch-{{ section.id }}">{{ 'sections.header.search' | t }}</label>
-            <input id="HeaderSearch-{{ section.id }}" type="search" name="q" placeholder="{{ 'sections.header.search_placeholder' | t }}" autocomplete="off">
-            <input type="hidden" name="options[prefix]" value="last">
-            <button type="submit" class="button button--small">{{ 'sections.header.search' | t }}</button>
-          </form>
-        </div>
-      </details>
-
-      {%- if shop.customer_accounts_enabled -%}
-        <a href="{{ routes.account_url }}" class="site-header__icon site-header__account">
-          {% render 'icon', name: 'account' %}
-          <span class="visually-hidden">{% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.log_in' | t }}{% endif %}</span>
+      <div class="site-header__logo">
+        <a href="{{ routes.root_url }}" class="site-header__logo-link">
+          {% render 'logo', class: 'site-header__logo-img site-header__logo-img--default' %}
+          {%- if transparent -%}{% render 'logo', inverse: true, class: 'site-header__logo-img site-header__logo-img--inverse' %}{%- endif -%}
+          <span class="visually-hidden">{{ shop.name }}</span>
         </a>
-      {%- endif -%}
+      </div>
 
-      <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" id="cart-icon-bubble" data-cart-toggle>
-        {% render 'icon', name: 'cart' %}
-        <span class="visually-hidden">{{ 'cart.title' | t }}</span>
-        <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
-        <span class="visually-hidden" data-cart-count-label>{{ 'cart.item_count' | t: count: cart.item_count }}</span>
-      </a>
+      <div class="site-header__actions">
+        <details class="header-search" data-dropdown>
+          <summary class="site-header__icon" aria-label="{{ 'sections.header.search' | t }}">{% render 'icon', name: 'search' %}</summary>
+          <div class="header-search__panel">
+            <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+              <label class="visually-hidden" for="HeaderSearch-{{ section.id }}">{{ 'sections.header.search' | t }}</label>
+              <input id="HeaderSearch-{{ section.id }}" type="search" name="q" placeholder="{{ 'sections.header.search_placeholder' | t }}" autocomplete="off">
+              <input type="hidden" name="options[prefix]" value="last">
+              <button type="submit" class="button button--small">{{ 'sections.header.search' | t }}</button>
+            </form>
+          </div>
+        </details>
 
-      {% render 'button', label: booking_label, booking: true, style: 'book', class: 'site-header__book' %}
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="site-header__icon site-header__account">
+            {% render 'icon', name: 'account' %}
+            <span class="visually-hidden">{% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.log_in' | t }}{% endif %}</span>
+          </a>
+        {%- endif -%}
+
+        <a href="{{ routes.cart_url }}" class="site-header__icon site-header__cart" id="cart-icon-bubble" data-cart-toggle>
+          {% render 'icon', name: 'cart' %}
+          <span class="visually-hidden">{{ 'cart.title' | t }}</span>
+          <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
+          <span class="visually-hidden" data-cart-count-label>{{ 'cart.item_count' | t: count: cart.item_count }}</span>
+        </a>
+
+        {% render 'button', label: booking_label, booking: true, style: 'book', class: 'site-header__book', size: 'small' %}
+      </div>
     </div>
   </div>
+  <div class="site-header__shade" aria-hidden="true"></div>
 </header>
 
-{%- comment -%} Mobiles Menü {%- endcomment -%}
+{%- comment -%} Mobiles Menü: Drilldown wie bei perlen-reich.de {%- endcomment -%}
 <div class="drawer drawer--left" id="MobileMenu" data-drawer hidden>
   <div class="drawer__overlay" data-drawer-close></div>
-  <div class="drawer__panel color-{{ section.settings.color_scheme }}" role="dialog" aria-modal="true" aria-label="{{ 'sections.header.menu' | t }}" tabindex="-1">
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'sections.header.menu' | t }}" tabindex="-1">
     <div class="drawer__header">
-      <span class="drawer__title">{{ 'sections.header.menu' | t }}</span>
+      <a href="{{ routes.root_url }}" class="drawer__logo">{% render 'logo', class: 'drawer__logo-img' %}<span class="visually-hidden">{{ shop.name }}</span></a>
       <button type="button" class="site-header__icon" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
     </div>
-    <nav class="mobile-nav" aria-label="{{ 'sections.header.main_navigation' | t }}">
-      <ul role="list">
+    <nav class="mnav" aria-label="{{ 'sections.header.main_navigation' | t }}" data-mnav>
+      <ul class="mnav__list mnav__list--root" role="list">
         {%- if has_menu -%}
           {%- for link in menu.links -%}
-            <li>
-              {%- if link.links.size > 0 -%}
-                <details class="mobile-nav__group">
-                  <summary>{{ link.title }}{% render 'icon', name: 'chevron-down' %}</summary>
-                  <ul role="list">
-                    {%- for child in link.links -%}
-                      <li>
-                        {%- if child.url == '/booking' -%}
-                          {% render 'button', label: child.title, url: '/booking', style: 'link' %}
-                        {%- else -%}
-                          <a href="{{ child.url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a>
-                        {%- endif -%}
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                </details>
-              {%- else -%}
-                <a class="mobile-nav__link" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
-              {%- endif -%}
-            </li>
+            {% render 'nav-item', title: link.title, url: link.url, active: link.active, children: link.links, variant: 'mobile', index: forloop.index %}
           {%- endfor -%}
         {%- else -%}
-          {% render 'fallback-menu', variant: 'mobile' %}
+          {%- for item in fallback_items -%}
+            {%- liquid
+              assign parts = item | strip | split: '|'
+              assign kids = parts[2] | split: ';'
+            -%}
+            {% render 'nav-item', title: parts[0], url: parts[1], active: false, children: kids, variant: 'mobile', index: forloop.index %}
+          {%- endfor -%}
         {%- endif -%}
       </ul>
     </nav>
     <div class="drawer__footer">
       {% render 'button', label: booking_label, booking: true, style: 'book', class: 'button--full' %}
-      <p class="mobile-nav__contact">
+      {%- if s.promo_link != blank -%}
+        <a class="button button--secondary button--full mnav__gift" href="{{ s.promo_link }}">{% render 'icon', name: 'gift' %}<span>{{ s.promo_label }}</span></a>
+      {%- endif -%}
+      <p class="mnav__contact">
         <a href="tel:{{ settings.phone_link }}">{% render 'icon', name: 'phone' %}{{ settings.phone }}</a>
         <a href="mailto:{{ settings.email }}">{% render 'icon', name: 'mail' %}{{ settings.email }}</a>
       </p>
@@ -137,10 +161,25 @@
   "name": "Header",
   "class": "section-header-wrapper",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Hauptmenü", "default": "main-menu", "info": "Solange das Menü leer ist, wird die Standard-Navigation aus dem Konzept angezeigt." },
-    { "type": "checkbox", "id": "sticky", "label": "Header beim Scrollen fixieren", "default": true },
-    { "type": "text", "id": "book_label", "label": "Beschriftung Buchen-Button", "default": "Court buchen", "info": "Ziel: Buchungssystem-URL aus Theme-Einstellungen → Padel Village – Fakten." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" }
+    { "type": "link_list", "id": "menu", "label": "Hauptmenü", "default": "main-menu", "info": "Solange das Menü leer ist, zeigt der Header die eingebaute Standard-Navigation. Menüpunkte mit Unterpunkten öffnen beim Hovern ein Mega-Menü; Unter-Unterpunkte werden zu Spalten." },
+    { "type": "checkbox", "id": "transparent_home", "label": "Transparent über dem Hero (Startseite)", "default": true },
+    {
+      "type": "select", "id": "sticky", "label": "Beim Scrollen",
+      "options": [
+        { "value": "smart", "label": "Beim Hochscrollen einblenden" },
+        { "value": "always", "label": "Immer sichtbar" },
+        { "value": "none", "label": "Nicht fixieren" }
+      ],
+      "default": "smart"
+    },
+    { "type": "text", "id": "book_label", "label": "Beschriftung Buchen-Button", "default": "Court buchen", "info": "Ziel: Buchungs-URL aus Theme-Einstellungen → Padel Village – Fakten." },
+    { "type": "header", "content": "Gutschein im Mega-Menü" },
+    { "type": "checkbox", "id": "mega_promo", "label": "Gutschein-Kachel in aufgeklappten Menüs zeigen", "default": true },
+    { "type": "image_picker", "id": "promo_image", "label": "Bild" },
+    { "type": "text", "id": "promo_heading", "label": "Überschrift", "default": "Padel verschenken" },
+    { "type": "text", "id": "promo_text", "label": "Text", "default": "Gutschein für Padel Village – digital per E-Mail." },
+    { "type": "text", "id": "promo_label", "label": "Link-Text", "default": "Gutschein verschenken" },
+    { "type": "url", "id": "promo_link", "label": "Link", "default": "/collections/all", "info": "Empfohlen: /collections/gutscheine" }
   ],
   "enabled_on": { "groups": ["header"] }
 }

@@ -7,7 +7,7 @@
   - booking (bool): Link immer auf das Buchungssystem
   - class (string): zusätzliche Klassen
   - size: 'small' | 'large'
-  Solange die Buchungs-URL fehlt, zeigen Buchen-Buttons auf /pages/so-funktionierts und werden als Platzhalter markiert.
+  Solange die Buchungs-URL fehlt, zeigen Buchen-Buttons auf /pages/buchen und werden als Platzhalter markiert.
 {%- endcomment -%}
 {%- liquid
   assign href = url
@@ -21,7 +21,7 @@
     if settings.booking_url != blank
       assign href = settings.booking_url
     else
-      assign href = '/pages/so-funktionierts'
+      assign href = '/pages/buchen'
       assign missing_booking = true
     endif
   endif

@@ -4,18 +4,52 @@
     "close": "Close",
     "new_window": "(opens in a new window)",
     "next": "Next",
-    "previous": "Previous"
+    "previous": "Previous",
+    "pause": "Pause",
+    "play": "Play",
+    "pause_animation": "Pause animation",
+    "pause_marquee": "Pause ticker"
   },
   "general": {
-    "pagination": { "label": "Pagination", "previous": "Previous page", "next": "Next page", "page": "Page {{ number }}" }
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}"
+    }
   },
   "sections": {
-    "announcement": { "label": "Announcements", "previous": "Previous announcement", "next": "Next announcement" },
-    "header": { "menu": "Menu", "main_navigation": "Main navigation", "search": "Search", "search_placeholder": "What are you looking for?" },
-    "footer": { "cookie_settings": "Cookie settings", "payment": "Payment methods" },
-    "faq": { "categories": "FAQ categories" },
-    "location": { "address": "Location", "hours": "Opening hours", "contact": "Contact", "route": "Get directions (Google Maps)" },
-    "reviews": { "rating": "{{ rating }} out of 5 stars" }
+    "header": {
+      "menu": "Menu",
+      "main_navigation": "Main navigation",
+      "search": "Search",
+      "search_placeholder": "What are you looking for?",
+      "back": "Back",
+      "view_all": "View all"
+    },
+    "footer": {
+      "cookie_settings": "Cookie settings",
+      "payment": "Payment methods"
+    },
+    "faq": {
+      "categories": "FAQ categories"
+    },
+    "location": {
+      "address": "Location",
+      "hours": "Opening hours",
+      "contact": "Contact",
+      "route": "Get directions (Google Maps)"
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Home"
+    },
+    "hero": {
+      "carousel": "Carousel",
+      "slide": "Slide",
+      "choose_slide": "Choose slide",
+      "go_to_slide": "Go to slide {{ number }}"
+    }
   },
   "products": {
     "product": {
@@ -79,7 +113,10 @@
     "note": "Order note",
     "added": "Added to cart",
     "error": "Something went wrong. Please try again.",
-    "item_count": { "one": "{{ count }} item", "other": "{{ count }} items" }
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
   },
   "collections": {
     "filter": "Filter:",
@@ -88,38 +125,19 @@
     "apply": "Apply",
     "clear": "Clear filters",
     "sort_by": "Sort by",
-    "product_count": { "one": "{{ count }} product", "other": "{{ count }} products" }
-  },
-  "blogs": {
-    "all": "All",
-    "categories": "Categories",
-    "empty": "The first articles are coming soon.",
-    "article": { "back": "Back to blog", "read_more": "Read more", "reading_time": "{{ minutes }} min read", "about_author": "About the author" }
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
   },
   "search": {
     "title": "Search",
     "page": "Page",
-    "results_count": { "one": "{{ count }} result for “{{ terms }}”", "other": "{{ count }} results for “{{ terms }}”" }
+    "results_count": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    }
   },
-  "events": {
-    "filter_label": "Filter dates",
-    "filter_all": "All",
-    "filter_events": "Events",
-    "filter_academy": "Academy",
-    "filter_free": "Spots available",
-    "type_event": "Event",
-    "type_academy": "Academy",
-    "status_open": "Spots available",
-    "status_few": "Few spots left",
-    "status_full": "Fully booked",
-    "status_cancelled": "Cancelled",
-    "capacity_label": "{{ booked }} of {{ capacity }} spots taken",
-    "empty": "New dates coming soon",
-    "register": "Sign up",
-    "full": "Fully booked",
-    "spots_left": "{{ count }} spots left"
-  },
-  "ranking": { "period_label": "Period", "month": "Month", "season": "Season", "all_time": "All time", "rank": "Rank", "name": "Name", "activities": "Activities", "points": "Points" },
   "consent": {
     "heading": "Load {{ service }}?",
     "text": "Loading transfers data such as your IP address to {{ service }}, including to countries outside the EU.",
@@ -138,20 +156,72 @@
       "summary": "Please check the highlighted fields."
     }
   },
-  "newsletter": { "email_label": "Your email address" },
-  "localization": { "language_label": "Language", "country_label": "Country/region", "update": "Update" },
-  "password": { "login": "Enter using password", "password": "Password", "enter": "Enter" },
+  "localization": {
+    "language_label": "Language",
+    "country_label": "Country/region",
+    "update": "Update"
+  },
+  "password": {
+    "login": "Enter using password",
+    "password": "Password",
+    "enter": "Enter"
+  },
   "customer": {
     "log_in": "Log in",
     "log_out": "Log out",
-    "account": { "title": "My account", "welcome": "Hi {{ name }}!", "details": "Account details" },
-    "login": { "title": "Log in", "email": "Email", "password": "Password", "submit": "Log in", "forgot": "Forgot your password?", "guest": "Continue as guest", "guest_continue": "Continue as guest" },
-    "recover": { "title": "Reset your password", "submit": "Send link", "success": "We've sent you an email with a link." },
-    "register": { "title": "Create account", "first_name": "First name", "last_name": "Last name", "submit": "Create account" },
-    "activate": { "title": "Activate account", "confirm": "Confirm password", "submit": "Activate account", "decline": "Decline invitation" },
-    "reset": { "title": "Set a new password", "submit": "Save password" },
-    "orders": { "title": "Orders", "order": "Order", "date": "Date", "status": "Payment status", "total": "Total", "none": "You haven't placed any orders yet." },
-    "order": { "title": "Order {{ name }}", "date": "Placed on {{ date }}", "cancelled": "Cancelled on {{ date }}", "product": "Product", "quantity": "Quantity", "subtotal": "Subtotal", "total": "Total", "billing_address": "Billing address" },
+    "account": {
+      "title": "My account",
+      "welcome": "Hi {{ name }}!",
+      "details": "Account details"
+    },
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "guest": "Continue as guest",
+      "guest_continue": "Continue as guest"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "submit": "Send link",
+      "success": "We've sent you an email with a link."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "submit": "Create account"
+    },
+    "activate": {
+      "title": "Activate account",
+      "confirm": "Confirm password",
+      "submit": "Activate account",
+      "decline": "Decline invitation"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "submit": "Save password"
+    },
+    "orders": {
+      "title": "Orders",
+      "order": "Order",
+      "date": "Date",
+      "status": "Payment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date": "Placed on {{ date }}",
+      "cancelled": "Cancelled on {{ date }}",
+      "product": "Product",
+      "quantity": "Quantity",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "billing_address": "Billing address"
+    },
     "addresses": {
       "title": "Addresses",
       "view": "View addresses ({{ count }})",

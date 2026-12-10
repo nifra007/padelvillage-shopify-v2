@@ -1,0 +1,169 @@
+{%- comment -%}
+  Ein Hauptmenüpunkt – für das Shopify-Menü und die eingebaute Ersatz-Navigation.
+  Parameter:
+  - title, url, active (bool)
+  - children: Array aus Menü-Links (link.links) ODER Strings „Titel>URL“ (Ersatz-Navigation)
+  - variant: 'desktop' (Mega-Menü) | 'mobile' (Drilldown)
+  - index: laufende Nummer (für IDs)
+  - promo: true, wenn im Mega-Menü die Gutschein-Kachel erscheinen soll
+  - promo_heading, promo_text, promo_link, promo_label, promo_image
+{%- endcomment -%}
+{%- liquid
+  assign has_children = false
+  if children.size > 0
+    assign has_children = true
+  endif
+  assign is_gift = false
+  if url contains 'gutschein'
+    assign is_gift = true
+  endif
+  assign has_overview = true
+  if url == blank or url == '#'
+    assign has_overview = false
+  endif
+  assign child_count = children.size
+  assign has_columns = false
+  for c in children
+    if c.links.size > 0
+      assign has_columns = true
+      break
+    endif
+  endfor
+  assign list_cols = 1
+  if child_count > 5
+    assign list_cols = 2
+  endif
+-%}
+
+{%- if variant == 'desktop' -%}
+  <li class="nav__item{% if has_children %} nav__item--has-mega{% endif %}"{% if has_children %} data-nav-item{% endif %}>
+    {%- if has_children -%}
+      <button type="button" class="nav__link{% if active %} is-active{% endif %}" aria-expanded="false" aria-controls="Mega-{{ index }}">
+        <span class="nav__label">{{ title }}</span>{% render 'icon', name: 'chevron-down', class: 'nav__chevron' %}
+      </button>
+      <div class="mega" id="Mega-{{ index }}" data-mega>
+        <div class="page-width mega__inner{% if promo %} mega__inner--promo{% endif %}">
+          <div class="mega__main">
+            {%- if has_overview -%}
+              <a class="mega__overview" href="{{ url }}"><span>{{ title }}</span>{% render 'icon', name: 'arrow-right' %}</a>
+            {%- else -%}
+              <p class="mega__overview mega__overview--static">{{ title }}</p>
+            {%- endif -%}
+            {%- if has_columns -%}
+              <div class="mega__columns">
+                {%- for child in children -%}
+                  <div class="mega__column" style="--i: {{ forloop.index0 }}">
+                    <a class="mega__column-title" href="{{ child.url }}">{{ child.title }}</a>
+                    {%- if child.links.size > 0 -%}
+                      <ul class="mega__list" role="list">
+                        {%- for grand in child.links -%}
+                          <li><a class="mega__link{% if grand.active %} is-active{% endif %}" href="{{ grand.url }}"{% if grand.active %} aria-current="page"{% endif %}>{{ grand.title }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- else -%}
+              <ul class="mega__list mega__list--cols-{{ list_cols }}" role="list">
+                {%- for child in children -%}
+                  {%- liquid
+                    if child.title
+                      assign c_title = child.title
+                      assign c_url = child.url
+                      assign c_active = child.active
+                    else
+                      assign c_parts = child | split: '>'
+                      assign c_title = c_parts[0]
+                      assign c_url = c_parts[1]
+                      assign c_active = false
+                      if c_url == request.path
+                        assign c_active = true
+                      endif
+                    endif
+                  -%}
+                  <li style="--i: {{ forloop.index0 }}">
+                    {%- if c_url == '/booking' -%}
+                      {% render 'button', label: c_title, url: '/booking', style: 'link', class: 'mega__link mega__link--book' %}
+                    {%- else -%}
+                      <a class="mega__link{% if c_active %} is-active{% endif %}" href="{{ c_url }}"{% if c_active %} aria-current="page"{% endif %}>{{ c_title }}</a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+          {%- if promo -%}
+            <a class="mega__promo" href="{{ promo_link }}">
+              <span class="mega__promo-media">
+                {%- if promo_image != blank -%}
+                  {{ promo_image | image_url: width: 640 | image_tag: loading: 'lazy', sizes: '320px', widths: '320, 480, 640', alt: '' }}
+                {%- else -%}
+                  {% render 'icon', name: 'gift', class: 'mega__promo-icon' %}
+                {%- endif -%}
+              </span>
+              <span class="mega__promo-body">
+                <span class="mega__promo-heading">{{ promo_heading }}</span>
+                {%- if promo_text != blank -%}<span class="mega__promo-text">{{ promo_text }}</span>{%- endif -%}
+                <span class="link-arrow"><span>{{ promo_label }}</span>{% render 'icon', name: 'arrow-right' %}</span>
+              </span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <a class="nav__link{% if active %} is-active{% endif %}{% if is_gift %} nav__link--gift{% endif %}" href="{{ url }}"{% if active %} aria-current="page"{% endif %}>
+        {%- if is_gift -%}{% render 'icon', name: 'gift', class: 'nav__gift-icon' %}{%- endif -%}
+        <span class="nav__label">{{ title }}</span>
+      </a>
+    {%- endif -%}
+  </li>
+
+{%- else -%}
+  <li class="mnav__item">
+    {%- if has_children -%}
+      <button type="button" class="mnav__link" data-mnav-open="MNav-{{ index }}" aria-expanded="false" aria-controls="MNav-{{ index }}">
+        <span>{{ title }}</span>{% render 'icon', name: 'chevron-right' %}
+      </button>
+      <div class="mnav__panel" id="MNav-{{ index }}" data-mnav-panel>
+        <button type="button" class="mnav__back" data-mnav-back>{% render 'icon', name: 'chevron-left' %}<span>{{ 'sections.header.back' | t }}</span></button>
+        <p class="mnav__panel-title">{{ title }}</p>
+        <ul class="mnav__list" role="list">
+          {%- for child in children -%}
+            {%- liquid
+              if child.title
+                assign c_title = child.title
+                assign c_url = child.url
+              else
+                assign c_parts = child | split: '>'
+                assign c_title = c_parts[0]
+                assign c_url = c_parts[1]
+              endif
+            -%}
+            <li class="mnav__item">
+              {%- if c_url == '/booking' -%}
+                {% render 'button', label: c_title, url: '/booking', style: 'link', class: 'mnav__link' %}
+              {%- else -%}
+                <a class="mnav__link" href="{{ c_url }}"{% if c_url == request.path %} aria-current="page"{% endif %}>{{ c_title }}</a>
+              {%- endif -%}
+              {%- if child.links.size > 0 -%}
+                <ul class="mnav__sublist" role="list">
+                  {%- for grand in child.links -%}
+                    <li><a href="{{ grand.url }}"{% if grand.active %} aria-current="page"{% endif %}>{{ grand.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+          {%- if has_overview -%}
+            <li class="mnav__item"><a class="mnav__link mnav__link--overview" href="{{ url }}">{{ 'sections.header.view_all' | t }}</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+    {%- else -%}
+      <a class="mnav__link{% if is_gift %} mnav__link--gift{% endif %}" href="{{ url }}"{% if active %} aria-current="page"{% endif %}>
+        <span>{{ title }}</span>{%- if is_gift -%}{% render 'icon', name: 'gift' %}{%- endif -%}
+      </a>
+    {%- endif -%}
+  </li>
+{%- endif -%}

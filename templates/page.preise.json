@@ -1,44 +1,40 @@
 {
   "sections": {
-    "hero_1": {
-      "type": "hero",
+    "page_hero_1": {
+      "type": "page-hero",
       "settings": {
-        "image_placeholder": "[[PLATZHALTER: Foto – Gruppe teilt sich einen Doppel-Court]]",
-        "overlay": 40,
-        "layout": "overlay",
-        "height": "medium",
-        "alignment": "left",
-        "color_scheme": "scheme-4",
-        "eyebrow": "Padel Preise Soest",
+        "show_breadcrumbs": true,
+        "parent_title": "",
+        "parent_link": "",
+        "breadcrumb_title": "Preise",
+        "kicker": "Padel Preise Soest",
         "heading": "Padel Preise in Soest – transparent und fair",
-        "is_page_title": true,
         "text": "<p>Bei Padel Village zahlst du pro Court und Zeitfenster – nicht pro Person. So bleibt Padel für die ganze Gruppe erschwinglich. In den Nebenzeiten spielst du günstiger als zu den beliebten Abend- und Wochenend-Slots.</p>",
-        "button_1_label": "Zur Platzbuchung",
-        "button_1_link": "/booking",
-        "button_1_style": "book",
-        "button_2_label": "",
-        "button_2_link": "",
-        "button_2_style": "secondary"
+        "button_label": "Zur Platzbuchung",
+        "button_link": "/booking",
+        "button_style": "light",
+        "link_label": "Kontakt & Anfahrt",
+        "link_url": "/pages/kontakt",
+        "show_image_area": false,
+        "image_placeholder": "",
+        "color_scheme": "scheme-4"
       },
       "blocks": {
         "fact_1": {
           "type": "fact",
           "settings": {
-            "icon": "court",
             "text": "Preis pro Court"
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "icon": "check",
             "text": "Günstigere Nebenzeiten"
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "icon": "check",
             "text": "Ohne Mitgliedschaft"
           }
         }
@@ -49,111 +45,12 @@
         "fact_3"
       ]
     },
-    "rich_text_2": {
-      "type": "rich-text",
-      "settings": {
-        "eyebrow": "So rechnen wir ab",
-        "heading": "Pro Court, nicht pro Person",
-        "is_page_title": false,
-        "text": "<p>Ihr bucht den Platz gemeinsam und teilt euch die Kosten. Aufgeteilt auf vier Spieler kostet eine Doppel-Runde damit oft weniger als ein Kinobesuch – ohne Mitgliedschaft und ohne Jahresbeitrag.</p><p>In den Nebenzeiten – vor allem vormittags und am frühen Nachmittag – spielst du günstiger als zu den beliebten Abend- und Wochenend-Slots.</p>",
-        "alignment": "left",
-        "width": "narrow",
-        "button_1_label": "",
-        "button_1_link": "",
-        "button_1_style": "primary",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-3",
-        "padding": "medium",
-        "anchor": ""
-      }
-    },
-    "price_table_3": {
-      "type": "price-table",
-      "settings": {
-        "eyebrow": "Preisliste",
-        "heading": "Court-Preise im Überblick",
-        "text": "<p>Preise pro Court und Zeitfenster. [[PLATZHALTER: Preisliste Doppel- und Single-Court nach Zeitfenstern]]</p>",
-        "col_slot": "Zeitfenster",
-        "col_double": "Doppel-Court (2 gegen 2)",
-        "col_single": "Single-Court (1 gegen 1)",
-        "example": "<p><strong>Rechenbeispiel:</strong> Doppel-Court [[PLATZHALTER: Preis]] € ÷ 4 Personen = [[PLATZHALTER: Betrag]] € pro Person · Single-Court [[PLATZHALTER: Preis]] € ÷ 2 Personen = [[PLATZHALTER: Betrag]] € pro Person.</p>",
-        "footnote": "Preisstand: [[PLATZHALTER: Datum]]",
-        "color_scheme": "scheme-1",
-        "padding": "medium",
-        "anchor": "preisliste"
-      },
-      "blocks": {
-        "row_1": {
-          "type": "row",
-          "settings": {
-            "group": "Montag – Freitag",
-            "slot": "[[PLATZHALTER: Nebenzeit, z. B. vormittags]]",
-            "price_double": "[[PLATZHALTER: Preis Doppel]]",
-            "price_single": "[[PLATZHALTER: Preis Single]]"
-          }
-        },
-        "row_2": {
-          "type": "row",
-          "settings": {
-            "group": "Montag – Freitag",
-            "slot": "[[PLATZHALTER: früher Nachmittag]]",
-            "price_double": "[[PLATZHALTER: Preis Doppel]]",
-            "price_single": "[[PLATZHALTER: Preis Single]]"
-          }
-        },
-        "row_3": {
-          "type": "row",
-          "settings": {
-            "group": "Montag – Freitag",
-            "slot": "[[PLATZHALTER: Abend]]",
-            "price_double": "[[PLATZHALTER: Preis Doppel]]",
-            "price_single": "[[PLATZHALTER: Preis Single]]"
-          }
-        },
-        "row_4": {
-          "type": "row",
-          "settings": {
-            "group": "Samstag – Sonntag",
-            "slot": "[[PLATZHALTER: Nebenzeit, z. B. vormittags]]",
-            "price_double": "[[PLATZHALTER: Preis Doppel]]",
-            "price_single": "[[PLATZHALTER: Preis Single]]"
-          }
-        },
-        "row_5": {
-          "type": "row",
-          "settings": {
-            "group": "Samstag – Sonntag",
-            "slot": "[[PLATZHALTER: früher Nachmittag]]",
-            "price_double": "[[PLATZHALTER: Preis Doppel]]",
-            "price_single": "[[PLATZHALTER: Preis Single]]"
-          }
-        },
-        "row_6": {
-          "type": "row",
-          "settings": {
-            "group": "Samstag – Sonntag",
-            "slot": "[[PLATZHALTER: Abend]]",
-            "price_double": "[[PLATZHALTER: Preis Doppel]]",
-            "price_single": "[[PLATZHALTER: Preis Single]]"
-          }
-        }
-      },
-      "block_order": [
-        "row_1",
-        "row_2",
-        "row_3",
-        "row_4",
-        "row_5",
-        "row_6"
-      ]
-    },
-    "multicolumn_4": {
+    "multicolumn_2": {
       "type": "multicolumn",
       "settings": {
         "eyebrow": "",
-        "heading": "Leihen & Extras",
-        "text": "",
+        "heading": "Court-Preise im Überblick",
+        "text": "<p>Coming soon</p><p>Unsere finale Preisliste steht noch nicht fest – wir veröffentlichen sie hier rechtzeitig vor der Eröffnung Ende 2026. Fest steht schon jetzt: Du zahlst pro Court statt pro Person, und die Nebenzeiten werden günstiger als die Abend- und Wochenend-Slots.</p>",
         "header_alignment": "left",
         "link_label": "",
         "link_url": "",
@@ -166,7 +63,7 @@
         "button_label": "",
         "button_link": "",
         "button_style": "primary",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "padding": "medium",
         "anchor": ""
       },
@@ -174,12 +71,12 @@
         "column_1": {
           "type": "column",
           "settings": {
-            "icon": "racket",
+            "icon": "court",
             "image_placeholder": "",
             "badge": "",
-            "title": "Leihschläger",
-            "text": "<p>Ohne eigene Ausrüstung spielen: kleiner Aufpreis pro Leihschläger.</p>",
-            "price": "[[PLATZHALTER: Preis]]",
+            "title": "Doppel-Court",
+            "text": "<p>2 gegen 2 – der Klassiker</p>",
+            "price": "",
             "link_label": "",
             "link": ""
           }
@@ -187,12 +84,12 @@
         "column_2": {
           "type": "column",
           "settings": {
-            "icon": "ball",
+            "icon": "single",
             "image_placeholder": "",
             "badge": "",
-            "title": "Bälle",
-            "text": "<p>Bälle bekommst du ebenfalls vor Ort.</p>",
-            "price": "[[PLATZHALTER: Preis]]",
+            "title": "Single-Court",
+            "text": "<p>1 gegen 1 – schnell und intensiv</p>",
+            "price": "",
             "link_label": "",
             "link": ""
           }
@@ -200,12 +97,12 @@
         "column_3": {
           "type": "column",
           "settings": {
-            "icon": "check",
+            "icon": "racket",
             "image_placeholder": "",
             "badge": "",
-            "title": "Mitgliedschaft",
-            "text": "<p>Aktuell keine Mitgliedschaft nötig – kein Jahresbeitrag.</p>",
-            "price": "0 €",
+            "title": "Schläger- & Ballverleih",
+            "text": "<p>Ohne eigene Ausrüstung spielen</p>",
+            "price": "",
             "link_label": "",
             "link": ""
           }
@@ -217,10 +114,53 @@
         "column_3"
       ]
     },
-    "faq_5": {
+    "content_rows_3": {
+      "type": "content-rows",
+      "settings": {
+        "kicker": "",
+        "heading": "",
+        "text": "",
+        "layout": "split",
+        "numbered": false,
+        "anchor": "",
+        "padding": "medium",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "24/7 geöffnet – du entscheidest, wann du spielst",
+            "text": "<p>Die Halle ist rund um die Uhr geöffnet, an allen sieben Tagen der Woche. Du buchst deinen Court online und kommst per Zugangscode direkt hinein.</p><ul><li>Zugang zur Halle per Code – direkt nach der Online-Buchung, ohne Personal vor Ort</li><li>Frühe Runde vor der Arbeit oder spätes Match nach Feierabend – beides passt</li><li>Auch am Wochenende jederzeit ein Court frei, statt auf ein Zeitfenster zu warten</li></ul>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "kicker": "",
+            "heading": "Warum der Preis pro Court fair ist",
+            "text": "<p>Ihr bucht den Platz gemeinsam und teilt euch die Kosten. Aufgeteilt auf vier Spieler kostet eine Doppel-Runde damit oft weniger als ein Kinobesuch – ohne Mitgliedschaft und ohne Jahresbeitrag.</p>",
+            "image_placeholder": "",
+            "link_label": "",
+            "link": "",
+            "link_style": "link"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2"
+      ]
+    },
+    "faq_4": {
       "type": "faq",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Fragen & Antworten",
         "heading": "Häufige Fragen zu den Preisen",
         "text": "",
         "layout": "side",
@@ -228,7 +168,7 @@
         "schema_markup": true,
         "color_scheme": "scheme-1",
         "padding": "medium",
-        "anchor": ""
+        "anchor": "faq"
       },
       "blocks": {
         "question_1": {
@@ -251,35 +191,111 @@
             "question": "Was kostet der Schlägerverleih?",
             "answer": "<p>Leihschläger gibt es zu einem kleinen Aufpreis pro Schläger. Die genauen Beträge veröffentlichen wir vor der Eröffnung.</p>"
           }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Wie funktioniert der 24/7-Zugang?",
+            "answer": "<p>Du buchst deinen Court online und bekommst einen Zugangscode für die Halle. Damit kommst du zu jeder Tages- und Nachtzeit hinein – ganz ohne Personal vor Ort.</p>"
+          }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
-        "question_3"
+        "question_3",
+        "question_4"
+      ]
+    },
+    "link_tiles_5": {
+      "type": "link-tiles",
+      "settings": {
+        "kicker": "Weiterlesen",
+        "heading": "Passend dazu",
+        "text": "",
+        "columns": "2",
+        "anchor": "",
+        "padding": "medium",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "top": "",
+            "title": "Padel in Soest",
+            "text": "Courts, Ablauf und Standort im Überblick.",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "top": "",
+            "title": "Unsere Padelhalle",
+            "text": "Was dich in der Halle erwartet.",
+            "link": "/pages/padelhalle-soest"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2"
       ]
     },
     "cta_box_6": {
       "type": "cta-box",
       "settings": {
-        "eyebrow": "Bereit für dein nächstes Match?",
-        "heading": "4 Courts · 24/7 · ab {preis} €/h · Parken kostenlos",
-        "text": "",
-        "button_label": "Court buchen",
+        "kicker": "Padel Village Soest",
+        "heading": "Sobald die Preise stehen, findest du sie hier",
+        "text": "<p>Folge uns auf Instagram oder schreib uns – wir informieren rechtzeitig vor der Eröffnung.</p>",
+        "button_label": "Zur Platzbuchung",
         "button_link": "/booking",
-        "button_2_label": "",
-        "button_2_link": "",
-        "color_scheme": "scheme-4",
-        "padding": "medium"
-      }
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
+        "padding": "medium",
+        "color_scheme": "scheme-4"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "text": "2 Doppel-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "text": "Overweg 27 · Soest"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
     }
   },
   "order": [
-    "hero_1",
-    "rich_text_2",
-    "price_table_3",
-    "multicolumn_4",
-    "faq_5",
+    "page_hero_1",
+    "multicolumn_2",
+    "content_rows_3",
+    "faq_4",
+    "link_tiles_5",
     "cta_box_6"
   ]
 }

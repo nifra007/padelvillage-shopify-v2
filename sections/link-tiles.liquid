@@ -1,0 +1,52 @@
+{%- comment -%}
+  Querverweis-Kacheln (Idee von padel-pulse.de): kleine Zeile oben, Titel, Kurztext, Pfeil.
+  Die ganze Kachel ist klickbar.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }} section--pad-{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} {{ section.shopify_attributes }}>
+  <div class="page-width">
+    {% render 'section-header', eyebrow: s.kicker, heading: s.heading, text: s.text %}
+    <ul class="link-tiles link-tiles--{{ s.columns }}" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="link-tile-wrap" {{ block.shopify_attributes }}>
+          <a class="link-tile" href="{{ b.link }}">
+            {%- if b.top != blank -%}<span class="link-tile__top">{{ b.top }}</span>{%- endif -%}
+            <span class="link-tile__title">{{ b.title }}</span>
+            {%- if b.text != blank -%}<span class="link-tile__text">{{ b.text }}</span>{%- endif -%}
+            <span class="link-tile__arrow" aria-hidden="true">{% render 'icon', name: 'arrow-right' %}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Querverweise",
+  "class": "section-link-tiles",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker" },
+    { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Das könnte dich auch interessieren" },
+    { "type": "richtext", "id": "text", "label": "Einleitung" },
+    { "type": "select", "id": "columns", "label": "Spalten (Desktop)", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ], "default": "3" },
+    { "type": "text", "id": "anchor", "label": "Sprungmarke (ID)" },
+    { "type": "select", "id": "padding", "label": "Abstand", "options": [ { "value": "small", "label": "Klein" }, { "value": "medium", "label": "Mittel" }, { "value": "large", "label": "Groß" } ], "default": "medium" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Kachel",
+      "settings": [
+        { "type": "text", "id": "top", "label": "Kleine Zeile oben", "info": "z. B. „1 gegen 1“ oder „Region“" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Single-Court" },
+        { "type": "text", "id": "text", "label": "Kurztext" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Querverweise", "blocks": [ { "type": "tile" }, { "type": "tile" }, { "type": "tile" } ] } ]
+}
+{% endschema %}

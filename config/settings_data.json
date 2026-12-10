@@ -1,13 +1,13 @@
 {
   "current": {
-    "pv_blue": "#1960A0",
-    "pv_blue_dark": "#144F83",
+    "pv_blue": "#144F86",
+    "pv_blue_dark": "#0F3A5F",
     "pv_blue_light": "#E3ECF4",
     "neutral_white": "#FFFFFF",
     "neutral_offwhite": "#F6F5F1",
-    "neutral_anthracite": "#22272C",
-    "type_header_font": "abril_fatface_n4",
-    "type_body_font": "nunito_sans_n4",
+    "neutral_anthracite": "#1B2430",
+    "type_header_font": "inter_n4",
+    "type_body_font": "inter_n4",
     "highlight_placeholders": true,
     "cart_type": "drawer",
     "color_schemes": {
@@ -15,31 +15,31 @@
         "settings": {
           "background": "#FFFFFF",
           "background_gradient": "",
-          "text": "#22272C",
-          "heading": "#22272C",
-          "link": "#1960A0",
-          "button": "#1960A0",
+          "text": "#1B2430",
+          "heading": "#0F3A5F",
+          "link": "#144F86",
+          "button": "#144F86",
           "button_label": "#FFFFFF",
-          "button_hover": "#144F83",
-          "secondary_button_label": "#1960A0",
-          "accent": "#1960A0",
-          "border": "#DDE3E9",
+          "button_hover": "#0F3A5F",
+          "secondary_button_label": "#144F86",
+          "accent": "#144F86",
+          "border": "#DCE3EA",
           "card": "#FFFFFF"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#F6F5F1",
+          "background": "#F5F7FA",
           "background_gradient": "",
-          "text": "#22272C",
-          "heading": "#22272C",
-          "link": "#1960A0",
-          "button": "#1960A0",
+          "text": "#1B2430",
+          "heading": "#0F3A5F",
+          "link": "#144F86",
+          "button": "#144F86",
           "button_label": "#FFFFFF",
-          "button_hover": "#144F83",
-          "secondary_button_label": "#1960A0",
-          "accent": "#1960A0",
-          "border": "#E2E0D8",
+          "button_hover": "#0F3A5F",
+          "secondary_button_label": "#144F86",
+          "accent": "#144F86",
+          "border": "#DCE3EA",
           "card": "#FFFFFF"
         }
       },
@@ -47,53 +47,154 @@
         "settings": {
           "background": "#E3ECF4",
           "background_gradient": "",
-          "text": "#22272C",
-          "heading": "#144F83",
-          "link": "#144F83",
-          "button": "#1960A0",
+          "text": "#1B2430",
+          "heading": "#0F3A5F",
+          "link": "#0F3A5F",
+          "button": "#144F86",
           "button_label": "#FFFFFF",
-          "button_hover": "#144F83",
-          "secondary_button_label": "#144F83",
-          "accent": "#1960A0",
-          "border": "#C6D6E6",
+          "button_hover": "#0F3A5F",
+          "secondary_button_label": "#0F3A5F",
+          "accent": "#144F86",
+          "border": "#C4D4E4",
           "card": "#FFFFFF"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#1960A0",
+          "background": "#144F86",
           "background_gradient": "",
           "text": "#FFFFFF",
           "heading": "#FFFFFF",
           "link": "#FFFFFF",
           "button": "#FFFFFF",
-          "button_label": "#144F83",
+          "button_label": "#0F3A5F",
           "button_hover": "#E3ECF4",
           "secondary_button_label": "#FFFFFF",
           "accent": "#FFFFFF",
-          "border": "#4A82B5",
-          "card": "#144F83"
+          "border": "#3D6E9E",
+          "card": "#0F3A5F"
         }
       },
       "scheme-5": {
         "settings": {
-          "background": "#22272C",
+          "background": "#0F3A5F",
           "background_gradient": "",
-          "text": "#E9ECEF",
+          "text": "#E3ECF4",
           "heading": "#FFFFFF",
           "link": "#FFFFFF",
           "button": "#FFFFFF",
-          "button_label": "#22272C",
+          "button_label": "#0F3A5F",
           "button_hover": "#E3ECF4",
           "secondary_button_label": "#FFFFFF",
-          "accent": "#8DB6DC",
-          "border": "#3A4148",
-          "card": "#2C3238"
+          "accent": "#9EC0E0",
+          "border": "#2C5379",
+          "card": "#164670"
         }
       }
-    }
+    },
+    "heading_weight": "800",
+    "heading_case": "uppercase",
+    "logo_height": 56,
+    "logo_height_mobile": 44
   },
   "presets": {
-    "Padel Village": {}
+    "Padel Village": {
+      "pv_blue": "#144F86",
+      "pv_blue_dark": "#0F3A5F",
+      "pv_blue_light": "#E3ECF4",
+      "neutral_white": "#FFFFFF",
+      "neutral_offwhite": "#F6F5F1",
+      "neutral_anthracite": "#1B2430",
+      "type_header_font": "inter_n4",
+      "type_body_font": "inter_n4",
+      "highlight_placeholders": true,
+      "cart_type": "drawer",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#1B2430",
+            "heading": "#0F3A5F",
+            "link": "#144F86",
+            "button": "#144F86",
+            "button_label": "#FFFFFF",
+            "button_hover": "#0F3A5F",
+            "secondary_button_label": "#144F86",
+            "accent": "#144F86",
+            "border": "#DCE3EA",
+            "card": "#FFFFFF"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#F5F7FA",
+            "background_gradient": "",
+            "text": "#1B2430",
+            "heading": "#0F3A5F",
+            "link": "#144F86",
+            "button": "#144F86",
+            "button_label": "#FFFFFF",
+            "button_hover": "#0F3A5F",
+            "secondary_button_label": "#144F86",
+            "accent": "#144F86",
+            "border": "#DCE3EA",
+            "card": "#FFFFFF"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#E3ECF4",
+            "background_gradient": "",
+            "text": "#1B2430",
+            "heading": "#0F3A5F",
+            "link": "#0F3A5F",
+            "button": "#144F86",
+            "button_label": "#FFFFFF",
+            "button_hover": "#0F3A5F",
+            "secondary_button_label": "#0F3A5F",
+            "accent": "#144F86",
+            "border": "#C4D4E4",
+            "card": "#FFFFFF"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#144F86",
+            "background_gradient": "",
+            "text": "#FFFFFF",
+            "heading": "#FFFFFF",
+            "link": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#0F3A5F",
+            "button_hover": "#E3ECF4",
+            "secondary_button_label": "#FFFFFF",
+            "accent": "#FFFFFF",
+            "border": "#3D6E9E",
+            "card": "#0F3A5F"
+          }
+        },
+        "scheme-5": {
+          "settings": {
+            "background": "#0F3A5F",
+            "background_gradient": "",
+            "text": "#E3ECF4",
+            "heading": "#FFFFFF",
+            "link": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#0F3A5F",
+            "button_hover": "#E3ECF4",
+            "secondary_button_label": "#FFFFFF",
+            "accent": "#9EC0E0",
+            "border": "#2C5379",
+            "card": "#164670"
+          }
+        }
+      },
+      "heading_weight": "800",
+      "heading_case": "uppercase",
+      "logo_height": 56,
+      "logo_height_mobile": 44
+    }
   }
 }
