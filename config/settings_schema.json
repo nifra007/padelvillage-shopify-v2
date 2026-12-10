@@ -19,8 +19,7 @@
         "type": "text",
         "id": "booking_url",
         "label": "Buchungssystem-URL",
-        "info": "[[PLATZHALTER: Name und URL des Buchungssystems]] – solange leer, führen alle „Court buchen“-Buttons auf /pages/so-funktionierts.",
-        "default": ""
+        "info": "[[PLATZHALTER: Name und URL des Buchungssystems]] – solange leer, führen alle „Court buchen“-Buttons auf /pages/so-funktionierts."
       },
       { "type": "text", "id": "booking_system_name", "label": "Name des Buchungssystems", "default": "[[PLATZHALTER: Name des Buchungssystems]]" },
       { "type": "text", "id": "booking_label", "label": "Beschriftung Buchen-Button", "default": "Court buchen" },
@@ -37,12 +36,12 @@
       { "type": "text", "id": "opening_hours", "label": "Öffnungszeiten", "default": "24/7 · Mo–So 0–24 Uhr" },
       { "type": "text", "id": "status_text", "label": "Status / Eröffnung", "default": "[[PLATZHALTER: eröffnet am … / Eröffnung am …]]" },
       { "type": "text", "id": "price_from", "label": "„ab“-Preis pro Stunde (nur Zahl)", "default": "[[PLATZHALTER: ab-Preis €/h]]" },
-      { "type": "text", "id": "geo_lat", "label": "Breitengrad (strukturierte Daten)", "default": "" },
-      { "type": "text", "id": "geo_lng", "label": "Längengrad (strukturierte Daten)", "default": "" },
+      { "type": "text", "id": "geo_lat", "label": "Breitengrad (strukturierte Daten)" },
+      { "type": "text", "id": "geo_lng", "label": "Längengrad (strukturierte Daten)" },
       { "type": "header", "content": "Social & Community" },
       { "type": "text", "id": "instagram_url", "label": "Instagram-URL", "default": "https://www.instagram.com/padelvillagesoest/" },
       { "type": "text", "id": "instagram_handle", "label": "Instagram-Name", "default": "@padelvillagesoest" },
-      { "type": "text", "id": "whatsapp_url", "label": "WhatsApp-Community-Link", "info": "[[PLATZHALTER: WhatsApp-Community-Link]] – leer lassen, dann wird Instagram verlinkt.", "default": "" }
+      { "type": "text", "id": "whatsapp_url", "label": "WhatsApp-Community-Link", "info": "[[PLATZHALTER: WhatsApp-Community-Link]] – leer lassen, dann wird Instagram verlinkt." }
     ]
   },
   {
