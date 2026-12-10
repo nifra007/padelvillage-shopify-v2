@@ -1,0 +1,26 @@
+<section class="section section--pad-medium" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    <h1 class="h1">{{ section.settings.heading }}</h1>
+    <ul class="grid grid--3-cols collection-tiles" role="list">
+      {%- for collection in collections -%}
+        {%- if collection.handle != 'frontpage' and collection.products_count > 0 -%}
+          <li class="collection-tile">
+            <a href="{{ collection.url }}" class="collection-tile__link">
+              {%- assign tile_ph = '[[PLATZHALTER: Foto – ' | append: collection.title | append: ']]' -%}
+              {% render 'media', image: collection.featured_image, ratio: 'portrait', placeholder: tile_ph, sizes: '(min-width: 990px) 33vw, 100vw' %}
+              <span class="collection-tile__label"><span class="h4">{{ collection.title }}</span>{% render 'icon', name: 'arrow-right' %}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kollektionsliste",
+  "class": "section-main-list-collections",
+  "settings": [ { "type": "text", "id": "heading", "label": "Überschrift", "default": "Alle Kollektionen" } ]
+}
+{% endschema %}

@@ -1,0 +1,308 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Einsteiger:innen beim ersten Match]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel spielen Soest",
+        "heading": "Padel spielen in Soest – ohne Umwege loslegen",
+        "is_page_title": true,
+        "text": "<p>Du willst in Soest Padel spielen, weißt aber nicht, wie du anfangen sollst? Es ist einfacher, als du denkst. Bei Padel Village brauchst du weder Verein noch Vorkenntnisse noch eigene Ausrüstung.</p>",
+        "button_1_label": "Court buchen und spielen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Ohne Vorkenntnisse"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "racket",
+            "text": "Ohne eigene Ausrüstung"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Ohne Verein"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "In drei Schritten auf den Court",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": true,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Mitspieler finden",
+            "text": "<p>Am schönsten ist Padel zu viert – dank unserer zwei Single-Courts geht es aber auch zu zweit.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Court buchen",
+            "text": "<p>Zeit aussuchen, reservieren, fertig. Zur Eröffnung läuft das komplett online.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Vorbeikommen",
+            "text": "<p>Schläger und Bälle leihst du vor Ort – dann kann's direkt losgehen.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Keine Erfahrung? Kein Problem",
+        "is_page_title": false,
+        "text": "<p>Padel ist der wohl einsteigerfreundlichste Rückschlagsport. Der Court ist kleiner als beim Tennis, der Schläger leichter und die Wände helfen dir, den Ball im Spiel zu halten. Die meisten Anfänger erleben schon in den ersten Minuten echte Ballwechsel. Wenn du strukturiert starten willst, empfehlen wir einen Schnupperkurs – die Kurse starten mit der Eröffnung.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Mit wem kann ich spielen?",
+        "is_page_title": false,
+        "text": "<p>Bring Freunde, Familie oder Kollegen mit – oder finde über unsere Open Matches und Events neue Mitspieler in der Region. Padel ist ein sozialer Sport: Hier lernt man schnell Leute kennen.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen zum Padel-Einstieg",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich Padel ohne Erfahrung spielen?",
+            "answer": "<p>Absolut. Padel ist leicht zu lernen – die ersten Ballwechsel gelingen den meisten schon in den ersten Minuten.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Was ziehe ich an?",
+            "answer": "<p>Bequeme Sportkleidung und saubere Hallenschuhe reichen völlig.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Wo finde ich Mitspieler?",
+            "answer": "<p>Über unsere Open Matches und Events – oder du bringst einfach Freunde, Familie oder Kollegen mit.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "multicolumn_6": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Passend zum Einstieg",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Courts, Ablauf und Standort im Überblick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Indoor Padel in Soest",
+            "text": "<p>Warum Indoor gerade für Einsteiger angenehmer ist.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/indoor-padel-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Unsere Padelhalle",
+            "text": "<p>Ausstattung, Umkleiden und Verleih.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padelhalle-soest"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Fragen? Schreib uns",
+            "text": "<p>Wir melden uns zurück – auch vor der Eröffnung.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/kontakt"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_7": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Dein erstes Padel-Match in Soest",
+        "text": "<p>Keine Vorkenntnisse nötig, Ausrüstung bekommst du vor Ort. Wir freuen uns auf dich.</p>",
+        "button_label": "Jetzt Court sichern",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "multicolumn_2",
+    "rich_text_3",
+    "rich_text_4",
+    "faq_5",
+    "multicolumn_6",
+    "cta_box_7"
+  ]
+}

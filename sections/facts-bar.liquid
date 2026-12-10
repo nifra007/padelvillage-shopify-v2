@@ -1,0 +1,249 @@
+<section class="facts-bar color-{{ section.settings.color_scheme }}" aria-label="{{ section.settings.label | escape }}" {{ section.shopify_attributes }}>
+  <ul class="page-width facts-bar__list" role="list">
+    {%- for block in section.blocks -%}
+      <li class="facts-bar__item" {{ block.shopify_attributes }}>
+        {% render 'icon', name: block.settings.icon %}
+        <span>{{ block.settings.text }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Kurzfakten-Leiste",
+  "class": "section-facts-bar",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Beschriftung für Screenreader",
+      "default": "Kurzfakten"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fakt",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "check",
+              "label": "Haken"
+            },
+            {
+              "value": "court",
+              "label": "Court"
+            },
+            {
+              "value": "single",
+              "label": "Single-Court"
+            },
+            {
+              "value": "clock",
+              "label": "Uhr"
+            },
+            {
+              "value": "calendar",
+              "label": "Kalender"
+            },
+            {
+              "value": "parking",
+              "label": "Parken"
+            },
+            {
+              "value": "racket",
+              "label": "Schläger"
+            },
+            {
+              "value": "ball",
+              "label": "Ball"
+            },
+            {
+              "value": "users",
+              "label": "Gruppe"
+            },
+            {
+              "value": "user",
+              "label": "Person"
+            },
+            {
+              "value": "climate",
+              "label": "Klima"
+            },
+            {
+              "value": "light",
+              "label": "Licht"
+            },
+            {
+              "value": "shower",
+              "label": "Dusche"
+            },
+            {
+              "value": "key",
+              "label": "Code/Schlüssel"
+            },
+            {
+              "value": "door",
+              "label": "Tür"
+            },
+            {
+              "value": "pin",
+              "label": "Standort"
+            },
+            {
+              "value": "car",
+              "label": "Auto"
+            },
+            {
+              "value": "train",
+              "label": "Bahn"
+            },
+            {
+              "value": "bike",
+              "label": "Fahrrad"
+            },
+            {
+              "value": "euro",
+              "label": "Preis"
+            },
+            {
+              "value": "kids",
+              "label": "Kinder"
+            },
+            {
+              "value": "trophy",
+              "label": "Pokal"
+            },
+            {
+              "value": "star",
+              "label": "Stern"
+            },
+            {
+              "value": "heart",
+              "label": "Herz"
+            },
+            {
+              "value": "bolt",
+              "label": "Blitz"
+            },
+            {
+              "value": "target",
+              "label": "Ziel"
+            },
+            {
+              "value": "smile",
+              "label": "Smiley"
+            },
+            {
+              "value": "gift",
+              "label": "Geschenk"
+            },
+            {
+              "value": "briefcase",
+              "label": "Business"
+            },
+            {
+              "value": "handshake",
+              "label": "Partner"
+            },
+            {
+              "value": "sparkle",
+              "label": "Highlight"
+            },
+            {
+              "value": "shield",
+              "label": "Schutz"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "mail",
+              "label": "E-Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            },
+            {
+              "value": "globe",
+              "label": "Web"
+            },
+            {
+              "value": "map",
+              "label": "Karte"
+            },
+            {
+              "value": "lock",
+              "label": "Schloss"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "4 Courts"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kurzfakten-Leiste",
+      "blocks": [
+        {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Courts"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "icon": "clock",
+            "text": "24/7"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "icon": "parking",
+            "text": "Parken kostenlos"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "icon": "racket",
+            "text": "Leihschläger vor Ort"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

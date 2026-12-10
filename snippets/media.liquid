@@ -1,0 +1,42 @@
+{%- comment -%}
+  Responsives Bild mit srcset + Lazy Loading. Ohne Bild: Platzhalterfläche mit Motivbeschreibung.
+  Parameter:
+  - image: Bildobjekt (image_picker / product media)
+  - alt: Alternativtext (Standard: image.alt)
+  - placeholder: Motivbeschreibung, z. B. "[[PLATZHALTER: Foto – Doppel-Court mit vier Spielern]]"
+  - sizes: sizes-Attribut (Standard 100vw)
+  - ratio: 'adapt' | 'square' | 'portrait' | 'landscape' | 'wide' (Standard adapt)
+  - eager: true → kein Lazy Loading (z. B. Hero)
+  - class
+{%- endcomment -%}
+{%- liquid
+  assign media_ratio = ratio | default: 'adapt'
+  assign img_sizes = sizes | default: '100vw'
+-%}
+<div class="media media--{{ media_ratio }}{% if class %} {{ class }}{% endif %}{% if image == blank %} media--empty{% endif %}"
+  {%- if image != blank and media_ratio == 'adapt' %} style="--ratio: {{ image.aspect_ratio | default: 1.5 }}"{% endif -%}>
+  {%- if image != blank -%}
+    {%- liquid
+      assign alt_text = alt | default: image.alt | escape
+      if eager
+        assign loading = 'eager'
+        assign fetchpriority = 'high'
+      else
+        assign loading = 'lazy'
+        assign fetchpriority = 'auto'
+      endif
+    -%}
+    {{ image | image_url: width: 2400 | image_tag:
+        widths: '375, 550, 750, 1000, 1200, 1500, 1800, 2400',
+        sizes: img_sizes,
+        loading: loading,
+        fetchpriority: fetchpriority,
+        alt: alt_text
+    }}
+  {%- else -%}
+    <div class="media__placeholder" role="img" aria-label="{{ placeholder | default: 'Bild folgt' | escape }}">
+      {% render 'icon', name: 'image' %}
+      <span>{{ placeholder | default: '[[PLATZHALTER: Foto]]' }}</span>
+    </div>
+  {%- endif -%}
+</div>

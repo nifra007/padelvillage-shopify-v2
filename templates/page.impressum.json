@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "rich_text_1": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Rechtliche Informationen",
+        "heading": "Impressum",
+        "is_page_title": true,
+        "text": "<p><strong>Angaben gemäß § 5 DDG</strong></p><p>Padel Village GmbH<br>Overweg 27<br>59494 Soest</p><p><strong>Vertreten durch</strong><br>Adriano Hüwel, Hannes Terholsen und Andre Michael Herbert (Geschäftsführer)</p><p><strong>Kontakt</strong><br>Telefon: <a href=\"tel:+4915772939680\">+49 1577 2939680</a><br>E-Mail: <a href=\"mailto:info@padelvillage.de\">info@padelvillage.de</a></p><p><strong>Registereintrag</strong><br>Eintragung im Handelsregister<br>Registergericht: Amtsgericht Arnsberg<br>Registernummer: HRB [[PLATZHALTER: HRB-Nummer]]</p><p><strong>Umsatzsteuer-ID</strong><br>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [[PLATZHALTER: USt-IdNr.]]</p><p>[[PLATZHALTER: rechtlich geprüfte Ergänzungen, z. B. Verantwortlich nach § 18 Abs. 2 MStV, Verbraucherstreitbeilegung]]</p><p><strong>Gestaltung und Umsetzung</strong><br>Fraune Digital – <a href=\"https://www.fraune-digital.de\">www.fraune-digital.de</a></p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    }
+  },
+  "order": [
+    "rich_text_1"
+  ]
+}

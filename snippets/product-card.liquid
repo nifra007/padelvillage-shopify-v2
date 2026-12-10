@@ -1,0 +1,43 @@
+{%- comment -%}
+  Produktkarte (Raster und Karussell). Parameter: product, sizes (optional), heading_tag (optional, Standard h3)
+{%- endcomment -%}
+{%- liquid
+  assign tag = heading_tag | default: 'h3'
+  assign card_sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 80vw'
+  assign second = nil
+  if settings.card_show_secondary_image and product.media.size > 1
+    assign second = product.media[1]
+  endif
+  assign is_event = false
+  if product.tags contains 'Event'
+    assign is_event = true
+  endif
+-%}
+<article class="product-card{% if second %} product-card--has-second{% endif %}">
+  <a href="{{ product.url }}" class="product-card__link" aria-label="{{ product.title | escape }}">
+    <div class="product-card__media">
+      {%- if product.featured_media -%}
+        {%- assign card_alt = product.featured_media.alt | default: product.title -%}
+        {% render 'media', image: product.featured_media, ratio: settings.card_image_ratio, sizes: card_sizes, alt: card_alt %}
+        {%- if second -%}
+          {% render 'media', image: second, ratio: settings.card_image_ratio, sizes: card_sizes, class: 'product-card__second' %}
+        {%- endif -%}
+      {%- else -%}
+        {%- assign card_ph = '[[PLATZHALTER: Produktbild – ' | append: product.title | append: ']]' -%}
+        {% render 'media', ratio: 'square', placeholder: card_ph %}
+      {%- endif -%}
+      {%- if product.available == false -%}
+        <span class="badge badge--muted">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif product.gift_card? -%}
+        <span class="badge">{% render 'icon', name: 'mail' %}{{ 'products.product.digital' | t }}</span>
+      {%- endif -%}
+    </div>
+  </a>
+  <div class="product-card__info">
+    <{{ tag }} class="product-card__title h5"><a href="{{ product.url }}">{{ product.title }}</a></{{ tag }}>
+    {% render 'price', product: product %}
+    {%- if is_event and product.metafields.custom.short_info != blank -%}
+      <p class="product-card__meta">{{ product.metafields.custom.short_info }}</p>
+    {%- endif -%}
+  </div>
+</article>

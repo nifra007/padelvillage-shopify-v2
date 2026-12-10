@@ -1,0 +1,371 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Hallenübersicht]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Besuche uns",
+        "heading": "Die Halle",
+        "is_page_title": true,
+        "text": "<p>Vier vollverglaste Courts, klimatisiert, LED-Licht – und alles, was du vor und nach dem Match brauchst.</p>",
+        "button_1_label": "Court buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "",
+        "button_2_link": "",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "climate",
+            "text": "Klimatisiert"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "shower",
+            "text": "Umkleiden & Duschen"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "Ausstattung",
+        "heading": "Ausstattung, die den Unterschied macht",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "single",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "4 vollverglaste Courts",
+            "text": "<p>Zwei Doppel- und zwei Single-Courts mit professionellem Belag.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "climate",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Klimatisierte Halle",
+            "text": "<p>Konstante Bedingungen zu jeder Jahreszeit – kein Hitzestau, keine Eiseskälte.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "light",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Moderne LED-Beleuchtung",
+            "text": "<p>Gleichmäßiges Licht ohne Schatten und ohne Blendung.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "shower",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Umkleiden & Duschen",
+            "text": "<p>Komfort vor und nach dem Match – direkt in der Halle.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_5": {
+          "type": "column",
+          "settings": {
+            "icon": "racket",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Schläger- & Ballverleih",
+            "text": "<p>Ohne eigene Ausrüstung starten: Leihschläger gibt es vor Ort.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_6": {
+          "type": "column",
+          "settings": {
+            "icon": "parking",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Kostenlose Parkplätze",
+            "text": "<p>Unmittelbar an der Halle – kein Parkplatzstress vor dem Spiel.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4",
+        "column_5",
+        "column_6"
+      ]
+    },
+    "multicolumn_3": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Einblicke",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "plain",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": true,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Foto – Doppel-Court]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Foto – Single-Court]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Foto – Umkleiden]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Foto – Eingang mit Code-Zugang]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_5": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Foto – Leihschläger]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_6": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Foto – Parkplatz]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4",
+        "column_5",
+        "column_6"
+      ]
+    },
+    "multicolumn_4": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Single- oder Doppel-Court?",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "court",
+            "image_placeholder": "",
+            "badge": "2 gegen 2",
+            "title": "Doppel-Court",
+            "text": "<p>10 × 20 Meter – das klassische Padel-Erlebnis für vier Spieler:innen.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "single",
+            "image_placeholder": "",
+            "badge": "1 gegen 1",
+            "title": "Single-Court",
+            "text": "<p>Ca. 6 × 20 Meter, gleiche Regeln wie im Doppel, kein 4. Spieler nötig.</p>",
+            "price": "",
+            "link_label": "Mehr zum Single-Court",
+            "link": "/pages/single-court"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    },
+    "rich_text_5": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Damit sich alle wohlfühlen",
+        "is_page_title": false,
+        "text": "<p>Saubere Hallenschuhe, kein Glas auf den Courts, Rücksicht auf die nächste Buchung: Unsere Hallenordnung fasst zusammen, worauf es ankommt.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "Zur Hallenordnung",
+        "button_1_link": "/pages/hallenordnung",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "cta_box_6": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "Bereit für dein nächstes Match?",
+        "heading": "4 Courts · 24/7 · ab {preis} €/h · Parken kostenlos",
+        "text": "",
+        "button_label": "Court buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "multicolumn_2",
+    "multicolumn_3",
+    "multicolumn_4",
+    "rich_text_5",
+    "cta_box_6"
+  ]
+}

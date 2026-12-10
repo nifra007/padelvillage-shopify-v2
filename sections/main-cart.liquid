@@ -1,0 +1,37 @@
+<section class="section section--pad-medium" data-cart-page {{ section.shopify_attributes }}>
+  <div class="page-width page-width--narrow">
+    <h1 class="h1">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty">
+        {% render 'icon', name: 'cart', class: 'cart-empty__icon' %}
+        <p class="cart-empty__text h4">{{ settings.cart_empty_text }}</p>
+        {% render 'button', label: settings.cart_empty_button, url: settings.cart_empty_link %}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-page">
+        {% render 'cart-items', context: 'page' %}
+        {%- if section.settings.show_note -%}
+          <div class="field field--full">
+            <label for="CartNote">{{ 'cart.note' | t }}</label>
+            <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+        <div class="cart-summary">
+          <p class="cart-summary__total"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.total_price | money_with_currency }}</strong></p>
+          <p class="cart-summary__taxes">{{ 'cart.taxes_note' | t }}</p>
+          {%- if settings.cart_note_text != blank -%}<div class="cart-summary__note rte">{{ settings.cart_note_text }}</div>{%- endif -%}
+          <button type="submit" name="checkout" class="button button--primary button--full button--large">{% render 'icon', name: 'lock' %}<span>{{ 'cart.checkout' | t }}</span></button>
+          {%- if additional_checkout_buttons -%}<div class="cart-summary__dynamic">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Warenkorb",
+  "class": "section-main-cart",
+  "settings": [ { "type": "checkbox", "id": "show_note", "label": "Feld für Anmerkungen", "default": false } ]
+}
+{% endschema %}

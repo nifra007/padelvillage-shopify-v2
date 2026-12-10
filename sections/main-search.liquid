@@ -1,0 +1,39 @@
+<section class="section section--pad-medium" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    <h1 class="h1">{{ 'search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form search-form--large">
+      <label class="visually-hidden" for="SearchPage">{{ 'sections.header.search' | t }}</label>
+      <input id="SearchPage" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'sections.header.search_placeholder' | t }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="button button--primary">{% render 'icon', name: 'search' %}<span>{{ 'sections.header.search' | t }}</span></button>
+    </form>
+    {%- if search.performed -%}
+      <p class="search__count" role="status">{{ 'search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+      {%- paginate search.results by 24 -%}
+        <ul class="search-results" role="list">
+          {%- for item in search.results -%}
+            <li class="search-result">
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {% render 'product-card', product: item %}
+                {%- when 'article' -%}
+                  {% render 'article-card', article: item %}
+                {%- else -%}
+                  <a class="search-result__page" href="{{ item.url }}">
+                    <span class="eyebrow">{{ 'search.page' | t }}</span>
+                    <span class="h5">{{ item.title }}</span>
+                    <span>{{ item.content | strip_html | truncatewords: 24 }}</span>
+                  </a>
+              {%- endcase -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Suche", "class": "section-main-search", "settings": [] }
+{% endschema %}

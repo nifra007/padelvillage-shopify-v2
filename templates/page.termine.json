@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "rich_text_1": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Events",
+        "heading": "Termine",
+        "is_page_title": true,
+        "text": "<p>Open Matches, Kurse, Events und Turniere im Padel Village. Wähl einen Termin und melde dich direkt an.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "events_list_2": {
+      "type": "events-list",
+      "settings": {
+        "heading": "",
+        "text": "<p>[[PLATZHALTER: Datenquelle Termine – API/Embed des Buchungssystems]]</p>",
+        "data_source": "",
+        "limit": 50,
+        "show_filters": true,
+        "group_by_month": true,
+        "register_label": "Anmelden",
+        "link_label": "",
+        "link_url": "",
+        "empty_heading": "Neue Termine folgen",
+        "empty_text": "<p>Folge uns auf Instagram, dann verpasst du keinen Termin.</p>",
+        "color_scheme": "scheme-1",
+        "padding": "medium"
+      }
+    },
+    "community_3": {
+      "type": "community",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "padding": "small"
+      }
+    },
+    "cta_box_4": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "Bereit für dein nächstes Match?",
+        "heading": "4 Courts · 24/7 · ab {preis} €/h · Parken kostenlos",
+        "text": "",
+        "button_label": "Court buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "rich_text_1",
+    "events_list_2",
+    "community_3",
+    "cta_box_4"
+  ]
+}

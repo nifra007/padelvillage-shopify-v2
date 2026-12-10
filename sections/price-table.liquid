@@ -1,0 +1,94 @@
+{%- comment -%}
+  Preistabellen je Tagesgruppe (z. B. Mo–Fr / Sa–So) mit Spalten Doppel-Court und Single-Court.
+  Zeilen-Blöcke: Gruppe, Zeitfenster, Preis Doppel, Preis Single. Darunter Rechenbeispiel pro Person.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign rows = section.blocks | where: 'type', 'row'
+  assign group_list = ''
+  for block in rows
+    assign g = block.settings.group | strip
+    assign needle = '|' | append: g | append: '|'
+    assign hay = '|' | append: group_list | append: '|'
+    unless hay contains needle
+      if group_list == ''
+        assign group_list = g
+      else
+        assign group_list = group_list | append: '|' | append: g
+      endif
+    endunless
+  endfor
+  assign groups = group_list | split: '|'
+-%}
+<section class="section color-{{ s.color_scheme }} section--pad-{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} {{ section.shopify_attributes }}>
+  <div class="page-width">
+    {% render 'section-header', eyebrow: s.eyebrow, heading: s.heading, text: s.text %}
+    <div class="price-tables grid grid--{{ groups.size | at_least: 1 | at_most: 2 }}-cols">
+      {%- for group in groups -%}
+        <div class="price-table">
+          <h3 class="h4 price-table__title">{{ group }}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{{ s.col_slot }}</th>
+                  <th scope="col" class="num">{{ s.col_double }}</th>
+                  <th scope="col" class="num">{{ s.col_single }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for block in rows -%}
+                  {%- assign bg = block.settings.group | strip -%}
+                  {%- if bg == group -%}
+                    <tr {{ block.shopify_attributes }}>
+                      <th scope="row">{{ block.settings.slot }}</th>
+                      <td class="num">{{ block.settings.price_double }}</td>
+                      <td class="num">{{ block.settings.price_single }}</td>
+                    </tr>
+                  {%- endif -%}
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.example != blank -%}
+      <div class="note-box price-tables__example">{% render 'icon', name: 'euro' %}<div class="rte">{{ s.example }}</div></div>
+    {%- endif -%}
+    {%- if s.footnote != blank -%}<p class="price-tables__footnote">{{ s.footnote }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Preistabelle",
+  "class": "section-price-table",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Court-Preise im Überblick" },
+    { "type": "richtext", "id": "text", "label": "Einleitung" },
+    { "type": "text", "id": "col_slot", "label": "Spalte Zeitfenster", "default": "Zeitfenster" },
+    { "type": "text", "id": "col_double", "label": "Spalte Doppel", "default": "Doppel-Court" },
+    { "type": "text", "id": "col_single", "label": "Spalte Single", "default": "Single-Court" },
+    { "type": "richtext", "id": "example", "label": "Rechenbeispiel pro Person" },
+    { "type": "text", "id": "footnote", "label": "Fußnote (z. B. Preisstand)", "default": "Preisstand: [[PLATZHALTER: Datum]]" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "select", "id": "padding", "label": "Abstand", "options": [ { "value": "small", "label": "Klein" }, { "value": "medium", "label": "Mittel" }, { "value": "large", "label": "Groß" } ], "default": "medium" },
+    { "type": "text", "id": "anchor", "label": "Anker-ID" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Preiszeile",
+      "settings": [
+        { "type": "text", "id": "group", "label": "Tagesgruppe", "default": "Montag – Freitag" },
+        { "type": "text", "id": "slot", "label": "Zeitfenster", "default": "[[PLATZHALTER: Zeitfenster]]" },
+        { "type": "text", "id": "price_double", "label": "Preis Doppel-Court", "default": "[[PLATZHALTER: Preis]]" },
+        { "type": "text", "id": "price_single", "label": "Preis Single-Court", "default": "[[PLATZHALTER: Preis]]" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Preistabelle", "blocks": [ { "type": "row" }, { "type": "row" } ] } ]
+}
+{% endschema %}

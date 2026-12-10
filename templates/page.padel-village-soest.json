@@ -1,0 +1,355 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Halle von außen]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "large",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Besuche uns",
+        "heading": "Dein Padel Village in Soest",
+        "is_page_title": true,
+        "text": "<p>Indoor-Padel am Overweg 27: 2 Doppel- und 2 Single-Courts, klimatisiert, rund um die Uhr geöffnet.</p>",
+        "button_1_label": "Court buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "Anfahrt",
+        "button_2_link": "#anfahrt",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "pin",
+            "text": "Overweg 27, 59494 Soest"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "clock",
+            "text": "24/7 geöffnet"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "parking",
+            "text": "Parken kostenlos"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Die Halle",
+        "heading": "Willkommen in der Halle",
+        "is_page_title": false,
+        "text": "<p>Unsere moderne Indoor-Halle in Soest bietet dir vier vollverglaste Courts mit professionellem Belag: zwei Doppel-Courts für die klassische 4er-Runde und zwei Single-Courts für intensives 1-gegen-1.</p><p>Die Halle ist klimatisiert und mit LED-Licht ausgestattet. Umkleiden und Duschen, Leihschläger und Bälle sowie kostenlose Parkplätze direkt an der Halle machen dir den Besuch leicht.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "multicolumn_3": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "Erlebnisse",
+        "heading": "Events bei uns",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 4,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "gift",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Geburtstag",
+            "text": "<p>Feiert euren Tag auf dem Court.</p>",
+            "price": "",
+            "link_label": "Ansehen",
+            "link": "/products/event-geburtstag"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "briefcase",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Firmenevent",
+            "text": "<p>Teambuilding, das wirklich verbindet.</p>",
+            "price": "",
+            "link_label": "Ansehen",
+            "link": "/products/event-firmenevent"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "users",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Gruppenevent / JGA",
+            "text": "<p>Für Freundeskreise, Vereine und Junggesellenabschiede.</p>",
+            "price": "",
+            "link_label": "Ansehen",
+            "link": "/products/event-gruppenevent-jga"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "kids",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Kindergeburtstag",
+            "text": "<p>Padel-Party für die Kleinen.</p>",
+            "price": "",
+            "link_label": "Ansehen",
+            "link": "/products/event-kindergeburtstag"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "image_with_text_4": {
+      "type": "image-with-text",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Innenansicht Halle]]",
+        "image_position": "right",
+        "image_ratio": "landscape",
+        "eyebrow": "",
+        "heading": "Gebaut für jedes Wetter",
+        "text": "<p>Konstantes Licht, trockener Belag, angenehme Temperatur: In der klimatisierten Halle spielst du 365 Tage im Jahr unter den gleichen Bedingungen – früh morgens, spät abends, im Hochsommer wie im Winter.</p>",
+        "button_1_label": "Mehr zur Halle",
+        "button_1_link": "/pages/die-halle",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
+          "settings": {
+            "icon": "court",
+            "text": "4 vollverglaste Courts"
+          }
+        },
+        "bullet_2": {
+          "type": "bullet",
+          "settings": {
+            "icon": "climate",
+            "text": "Klimatisiert"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "icon": "light",
+            "text": "LED-Beleuchtung"
+          }
+        },
+        "bullet_4": {
+          "type": "bullet",
+          "settings": {
+            "icon": "shower",
+            "text": "Umkleiden & Duschen"
+          }
+        }
+      },
+      "block_order": [
+        "bullet_1",
+        "bullet_2",
+        "bullet_3",
+        "bullet_4"
+      ]
+    },
+    "multicolumn_5": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Single- oder Doppel-Court?",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "court",
+            "image_placeholder": "",
+            "badge": "2 gegen 2",
+            "title": "Doppel-Court",
+            "text": "<p>Das klassische Padel-Erlebnis für vier Spieler:innen auf 10 × 20 Metern.</p>",
+            "price": "ab [[PLATZHALTER: Preis]] €",
+            "link_label": "Preise ansehen",
+            "link": "/pages/preise"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "single",
+            "image_placeholder": "",
+            "badge": "1 gegen 1",
+            "title": "Single-Court",
+            "text": "<p>Schmaler, schneller, intensiver: ca. 6 × 20 Meter, kein 4. Spieler nötig.</p>",
+            "price": "ab [[PLATZHALTER: Preis]] €",
+            "link_label": "Mehr zum Single-Court",
+            "link": "/pages/single-court"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    },
+    "featured_collection_6": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Events & Kurse",
+        "heading": "Erlebe unvergessliche Momente",
+        "text": "",
+        "collection_handle": "events",
+        "limit": 8,
+        "layout": "carousel",
+        "columns": 4,
+        "link_label": "Alle Events",
+        "link_url": "/collections/events",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "empty_text": "[[PLATZHALTER: Event-Produkte anlegen]]"
+      }
+    },
+    "location_7": {
+      "type": "location",
+      "settings": {
+        "eyebrow": "Anfahrt & Standort",
+        "heading": "So findest du uns",
+        "text": "",
+        "show_contact": true,
+        "show_map": true,
+        "button_label": "Court buchen",
+        "button_link": "/booking",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "anfahrt",
+        "hours_note": "<p>Rund um die Uhr geöffnet – Mo–So 0–24 Uhr. Buchung vorab online, mit deinem Zugangscode kommst du rein.</p>"
+      },
+      "blocks": {
+        "route_1": {
+          "type": "route",
+          "settings": {
+            "icon": "car",
+            "title": "Mit dem Auto",
+            "text": "<p>[[PLATZHALTER: Anfahrt mit dem Auto, z. B. über A44 / B1]]</p>"
+          }
+        },
+        "route_2": {
+          "type": "route",
+          "settings": {
+            "icon": "train",
+            "title": "Mit Bahn & Bus",
+            "text": "<p>[[PLATZHALTER: Anfahrt mit Bahn/Bus, nächste Haltestelle]]</p>"
+          }
+        },
+        "route_3": {
+          "type": "route",
+          "settings": {
+            "icon": "bike",
+            "title": "Mit dem Fahrrad",
+            "text": "<p>[[PLATZHALTER: Anfahrt mit dem Fahrrad, Fahrradstellplätze?]]</p>"
+          }
+        },
+        "route_4": {
+          "type": "route",
+          "settings": {
+            "icon": "parking",
+            "title": "Parken",
+            "text": "<p>Kostenlose Parkplätze direkt an der Halle.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "route_1",
+        "route_2",
+        "route_3",
+        "route_4"
+      ]
+    },
+    "newsletter_8": {
+      "type": "newsletter",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "multicolumn_3",
+    "image_with_text_4",
+    "multicolumn_5",
+    "featured_collection_6",
+    "location_7",
+    "newsletter_8"
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Halle Padel Village Soest]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Möhnesee",
+        "heading": "Padel am Möhnesee – Indoor spielen in Soest",
+        "is_page_title": true,
+        "text": "<p>Der Möhnesee ist das Wassersport- und Naherholungszentrum der Region – Padel Village in Soest wird die passende Indoor-Ergänzung dazu. Vier Courts, ganzjährig bespielbar, in rund 12–15 Minuten erreichbar.</p>",
+        "button_1_label": "Court in Soest buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "ca. 12–15 Min. über die B229"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Indoor-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "climate",
+            "text": "Wetterunabhängige Alternative"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Vom Möhnesee direkt nach Norden nach Soest",
+        "is_page_title": false,
+        "text": "<p>Über die B229 bist du in etwa 12–15 Minuten (rund 10–12 km) bei uns am Overweg 27, 59494 Soest. Die Strecke führt direkt nach Norden – ideal für einen Ausflug nach dem Tag am See oder als spontane Ergänzung zum Wochenendprogramm.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Die Indoor-Ergänzung zur Naherholung am See",
+        "is_page_title": false,
+        "text": "<p>Der Möhnesee ist als Wassersport- und Ausflugsziel weit über die Region hinaus bekannt – bei Regen, im Herbst oder im Winter fällt das Programm am See jedoch oft aus. Padel Village bietet Wochenendausflüglern, Urlauberinnen und Einheimischen dann eine wetterunabhängige Alternative: vier klimatisierte Indoor-Courts, ganzjährig geöffnet.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Ganzjährig, wetterunabhängig",
+        "is_page_title": false,
+        "text": "<p>In unserer <a href=\"/pages/indoor-padel-soest\">klimatisierten Indoor-Halle</a> spielst du unabhängig von Regen, Kälte oder Hitze. Schläger und Bälle leihst du bei Bedarf direkt vor Ort.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen vom Möhnesee",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Wie weit ist Padel Village vom Möhnesee entfernt?",
+            "answer": "<p>Rund 12–15 Minuten mit dem Auto (ca. 10–12 km) über die B229 direkt nach Norden nach Soest.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Was mache ich bei Regen am Möhnesee?",
+            "answer": "<p>Padel Village bietet dir die klimatisierte Indoor-Alternative direkt in der Nähe – auch wenn Wassersport und Outdoor-Aktivitäten am See ausfallen.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ]
+    },
+    "multicolumn_6": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Mehr erfahren",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel im Kreis Soest",
+            "text": "<p>Die zentrale Halle für die ganze Region.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-kreis-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Courts, Ablauf und Standort im Überblick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Indoor Padel Soest",
+            "text": "<p>Ganzjährig spielen, unabhängig vom Wetter.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/indoor-padel-soest"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel für Bad Sassendorf",
+            "text": "<p>Nur wenige Minuten von Soest entfernt.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-bad-sassendorf"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_7": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Vom Möhnesee direkt auf den Padel Court",
+        "text": "<p>Vier Indoor-Courts in Soest, ganzjährig bespielbar – ab [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]].</p>",
+        "button_label": "Jetzt Court in Soest buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "rich_text_3",
+    "rich_text_4",
+    "faq_5",
+    "multicolumn_6",
+    "cta_box_7"
+  ]
+}

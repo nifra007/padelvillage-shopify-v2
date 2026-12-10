@@ -1,0 +1,46 @@
+{%- comment -%}
+  Formularfeld. Parameter: id (Präfix), name (Feldname, wird zu contact[name]), label, type (text|email|tel|number|date|textarea|select|checkbox),
+  required (bool), options (kommagetrennt, bei select), autocomplete, value, help, full (bool, volle Breite)
+{%- endcomment -%}
+{%- liquid
+  assign field_id = id | append: '-' | append: name | handle
+  case name
+    when 'email'
+      assign field_name = 'contact[email]'
+    when 'body'
+      assign field_name = 'contact[body]'
+    else
+      assign field_name = 'contact[' | append: name | append: ']'
+  endcase
+  assign field_type = type | default: 'text'
+-%}
+<div class="field{% if full or field_type == 'textarea' or field_type == 'checkbox' %} field--full{% endif %} field--{{ field_type }}" data-field>
+  {%- if field_type == 'checkbox' -%}
+    <label class="field__check" for="{{ field_id }}">
+      <input type="checkbox" id="{{ field_id }}" name="{{ field_name }}" value="{{ value | default: 'ja' }}"{% if required %} required aria-required="true"{% endif %}>
+      <span>{{ label }}{% if required %} <span aria-hidden="true">*</span>{% endif %}</span>
+    </label>
+  {%- else -%}
+    <label for="{{ field_id }}">{{ label }}{% if required %} <span aria-hidden="true">*</span>{% else %} <span class="field__optional">({{ 'forms.optional' | t }})</span>{% endif %}</label>
+    {%- case field_type -%}
+      {%- when 'textarea' -%}
+        <textarea id="{{ field_id }}" name="{{ field_name }}" rows="5"{% if required %} required aria-required="true"{% endif %}>{{ value }}</textarea>
+      {%- when 'select' -%}
+        {%- assign opts = options | split: ',' -%}
+        <select id="{{ field_id }}" name="{{ field_name }}"{% if required %} required aria-required="true"{% endif %} data-prefill="{{ name | handle }}">
+          <option value="">{{ 'forms.choose' | t }}</option>
+          {%- for o in opts -%}
+            {%- assign o = o | strip -%}
+            <option value="{{ o | escape }}"{% if o == value %} selected{% endif %}>{{ o }}</option>
+          {%- endfor -%}
+        </select>
+      {%- else -%}
+        <input type="{{ field_type }}" id="{{ field_id }}" name="{{ field_name }}" value="{{ value | escape }}"
+          {%- if autocomplete %} autocomplete="{{ autocomplete }}"{% endif -%}
+          {%- if field_type == 'number' %} min="1" inputmode="numeric"{% endif -%}
+          {%- if required %} required aria-required="true"{% endif %} data-prefill="{{ name | handle }}">
+    {%- endcase -%}
+  {%- endif -%}
+  {%- if help != blank -%}<p class="field__help">{{ help }}</p>{%- endif -%}
+  <p class="field__error" id="{{ field_id }}-error" hidden></p>
+</div>

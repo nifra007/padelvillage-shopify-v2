@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "media_ratio": "square",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "eyebrow_1": {
+          "type": "eyebrow",
+          "settings": {
+            "text": ""
+          }
+        },
+        "title_2": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_3": {
+          "type": "price",
+          "settings": {
+            "show_from_hint": false
+          }
+        },
+        "variant_picker_4": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "gift_card_recipient_5": {
+          "type": "gift_card_recipient",
+          "settings": {}
+        },
+        "buy_buttons_6": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_inquiry": false,
+            "inquiry_label": "Event anfragen",
+            "inquiry_url": "/pages/events-turniere"
+          }
+        },
+        "description_7": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "eyebrow_1",
+        "title_2",
+        "price_3",
+        "variant_picker_4",
+        "gift_card_recipient_5",
+        "buy_buttons_6",
+        "description_7"
+      ]
+    },
+    "featured_collection_2": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Das könnte dir auch gefallen",
+        "text": "",
+        "collection_handle": "gutscheine",
+        "limit": 8,
+        "layout": "carousel",
+        "columns": 4,
+        "link_label": "Alle Gutscheine",
+        "link_url": "/collections/gutscheine",
+        "color_scheme": "scheme-1",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "featured_collection_2"
+  ]
+}

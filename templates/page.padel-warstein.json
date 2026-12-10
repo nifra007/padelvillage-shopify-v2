@@ -1,0 +1,250 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Halle Padel Village Soest]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Warstein",
+        "heading": "Padel in Warstein – Indoor spielen in Soest",
+        "is_page_title": true,
+        "text": "<p>Warstein bildet das Tor zum Sauerland und Südwestfalen. Über die B55 und B229 bist du in rund 25–30 Minuten bei Padel Village in Soest – vier moderne Indoor-Courts, ganzjährig bespielbar.</p>",
+        "button_1_label": "Court in Soest buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "ca. 25–30 Min. über B55/B229"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Indoor-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "users",
+            "text": "Ideal für Firmen & Teams"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Von Warstein über Belecke nach Soest",
+        "is_page_title": false,
+        "text": "<p>Über die B55 nach Belecke und weiter über die B229 nordwärts bist du in etwa 25–30 Minuten (rund 28 km) bei uns am Overweg 27, 59494 Soest.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Anlaufpunkt für Sportler und Firmen aus dem Sauerland",
+        "is_page_title": false,
+        "text": "<p>Warstein steht mit starkem Mittelstand – von der Brauerei bis zur Industrie – für die Region Südwestfalen. Wer im bergigen Umland vor Ort keine überdachte Racket-Alternative hat, findet in Padel Village in Soest eine gut erreichbare Indoor-Halle: ob für den Feierabend, als Teamevent oder für das Firmen-Match nach der Arbeit.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Ganzjährig, wetterunabhängig",
+        "is_page_title": false,
+        "text": "<p>In unserer <a href=\"/pages/indoor-padel-soest\">klimatisierten Indoor-Halle</a> spielst du unabhängig von Regen, Kälte oder Hitze. Schläger und Bälle leihst du bei Bedarf direkt vor Ort.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen aus Warstein",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Wie weit ist Padel Village von Warstein entfernt?",
+            "answer": "<p>Rund 25–30 Minuten mit dem Auto (ca. 28 km) über die B55 nach Belecke und weiter über die B229 nordwärts nach Soest.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Lohnt sich die Fahrt für ein Firmenevent?",
+            "answer": "<p>Ja – gerade für Teams und Betriebe aus dem bergigen Umland, die vor Ort keine überdachte Racket-Alternative haben, ist die Halle in Soest gut über B55/B229 erreichbar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ]
+    },
+    "multicolumn_6": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Mehr erfahren",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel im Kreis Soest",
+            "text": "<p>Die zentrale Halle für die ganze Region.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-kreis-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Courts, Ablauf und Standort im Überblick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Unsere Padelhalle",
+            "text": "<p>Ausstattung, Umkleiden und Verleih.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padelhalle-soest"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel für Anröchte",
+            "text": "<p>Ebenfalls im südlichen Kreis Soest.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-anroechte"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_7": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Aus Warstein auf den Padel Court in Soest",
+        "text": "<p>Vier Indoor-Courts in Soest, ganzjährig bespielbar – ab [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]].</p>",
+        "button_label": "Jetzt Court in Soest buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "rich_text_3",
+    "rich_text_4",
+    "faq_5",
+    "multicolumn_6",
+    "cta_box_7"
+  ]
+}

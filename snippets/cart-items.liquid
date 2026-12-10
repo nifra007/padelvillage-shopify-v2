@@ -1,0 +1,44 @@
+{%- comment -%} Warenkorbpositionen (Drawer und Seite). Parameter: context ('drawer' | 'page') {%- endcomment -%}
+<ul class="cart-items" role="list">
+  {%- for item in cart.items -%}
+    <li class="cart-item" data-line="{{ forloop.index }}">
+      <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}
+          {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120, 240', sizes: '120px' }}
+        {%- else -%}
+          <span class="cart-item__noimg">{% render 'icon', name: 'gift' %}</span>
+        {%- endif -%}
+      </a>
+      <div class="cart-item__details">
+        <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+        {%- unless item.product.has_only_default_variant -%}
+          <p class="cart-item__variant">{{ item.variant.title }}</p>
+        {%- endunless -%}
+        {%- if item.properties.size > 0 -%}
+          <dl class="cart-item__props">
+            {%- for p in item.properties -%}
+              {%- assign first_char = p.first | slice: 0 -%}
+              {%- if p.last != blank and first_char != '_' -%}
+                <div><dt>{{ p.first }}:</dt> <dd>{{ p.last }}</dd></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+        <div class="cart-item__row">
+          <div class="qty" data-qty>
+            <button type="button" class="qty__btn" data-cart-change data-line="{{ forloop.index }}" data-quantity="{{ item.quantity | minus: 1 }}" aria-label="{{ 'cart.decrease' | t: product: item.product.title }}">{% render 'icon', name: 'minus' %}</button>
+            <span class="qty__value" aria-label="{{ 'cart.quantity' | t }}">{{ item.quantity }}</span>
+            <button type="button" class="qty__btn" data-cart-change data-line="{{ forloop.index }}" data-quantity="{{ item.quantity | plus: 1 }}" aria-label="{{ 'cart.increase' | t: product: item.product.title }}">{% render 'icon', name: 'plus' %}</button>
+          </div>
+          <div class="cart-item__price">
+            {%- if item.original_line_price != item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+            <span>{{ item.final_line_price | money }}</span>
+          </div>
+        </div>
+        <button type="button" class="link-button cart-item__remove" data-cart-change data-line="{{ forloop.index }}" data-quantity="0">
+          {% render 'icon', name: 'trash' %}{{ 'cart.remove' | t }}
+        </button>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

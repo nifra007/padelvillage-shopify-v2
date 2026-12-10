@@ -1,0 +1,22 @@
+<section class="section section--pad-large" {{ section.shopify_attributes }}>
+  <div class="page-width page-width--narrow rich-text rich-text--center">
+    <p class="eyebrow">404</p>
+    <h1 class="h1">{{ section.settings.heading }}</h1>
+    <div class="rte">{{ section.settings.text }}</div>
+    <div class="button-row button-row--center">
+      {% render 'button', label: 'Zur Startseite', url: routes.root_url %}
+      {% render 'button', label: 'Gutscheine entdecken', url: '/collections/gutscheine', style: 'secondary' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "class": "section-main-404",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Ball im Aus" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Diese Seite gibt es nicht (mehr). Vielleicht findest du über das Menü, was du suchst.</p>" }
+  ]
+}
+{% endschema %}

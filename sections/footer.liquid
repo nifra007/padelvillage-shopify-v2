@@ -1,0 +1,144 @@
+<footer class="site-footer color-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    <div class="site-footer__grid">
+      {%- for block in section.blocks -%}
+        <div class="site-footer__col site-footer__col--{{ block.type }}" {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'brand' -%}
+              <a href="{{ routes.root_url }}" class="site-footer__logo">{% render 'logo', inverse: true, class: 'site-footer__logo-img' %}</a>
+              {%- if block.settings.text != blank -%}<div class="rte site-footer__text">{{ block.settings.text }}</div>{%- endif -%}
+              {%- if settings.instagram_url != blank -%}
+                <a class="site-footer__social" href="{{ settings.instagram_url }}" target="_blank" rel="noopener">
+                  {% render 'icon', name: 'instagram' %}<span>{{ settings.instagram_handle }}</span><span class="visually-hidden"> {{ 'accessibility.new_window' | t }}</span>
+                </a>
+              {%- endif -%}
+
+            {%- when 'links' -%}
+              {%- if block.settings.heading != blank -%}<h2 class="site-footer__heading">{{ block.settings.heading }}</h2>{%- endif -%}
+              <ul class="site-footer__links" role="list">
+                {%- if block.settings.menu != blank and block.settings.menu.links.size > 0 -%}
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- assign lines = block.settings.fallback_links | newline_to_br | split: '<br />' -%}
+                  {%- for line in lines -%}
+                    {%- assign l = line | strip | split: '>' -%}
+                    {%- if l.size > 1 -%}
+                      {%- if l[1] == '#cookie-settings' -%}
+                        <li><button type="button" class="link-button" data-cookie-settings>{{ l[0] }}</button></li>
+                      {%- else -%}
+                        <li><a href="{{ l[1] }}">{{ l[0] }}</a></li>
+                      {%- endif -%}
+                    {%- elsif l.size == 1 and l[0] != blank -%}
+                      <li>{{ l[0] }}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+                {%- if block.settings.show_contact -%}
+                  <li><a href="tel:{{ settings.phone_link }}">{% render 'icon', name: 'phone' %}{{ settings.phone }}</a></li>
+                  <li><a href="mailto:{{ settings.email }}">{% render 'icon', name: 'mail' %}{{ settings.email }}</a></li>
+                {%- endif -%}
+                {%- if block.settings.show_cookie_link -%}
+                  <li><button type="button" class="link-button" data-cookie-settings>{{ 'sections.footer.cookie_settings' | t }}</button></li>
+                {%- endif -%}
+              </ul>
+
+            {%- when 'text' -%}
+              {%- if block.settings.heading != blank -%}<h2 class="site-footer__heading">{{ block.settings.heading }}</h2>{%- endif -%}
+              <div class="rte site-footer__text">{{ block.settings.text }}</div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="site-footer__address">
+        {% render 'icon', name: 'pin' %}
+        <span>{{ settings.company_name }} · {{ settings.street }}, {{ settings.zip }} {{ settings.city }} · {{ settings.opening_hours }}</span>
+      </div>
+
+      {%- if section.settings.show_localization -%}
+        {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+          {%- form 'localization', class: 'localization-form' -%}
+            {%- if localization.available_languages.size > 1 -%}
+              <div class="localization-form__field">
+                <label for="FooterLanguage">{% render 'icon', name: 'globe' %}<span class="visually-hidden">{{ 'localization.language_label' | t }}</span></label>
+                <select id="FooterLanguage" name="language_code">
+                  {%- for language in localization.available_languages -%}
+                    <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | capitalize }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+            {%- if localization.available_countries.size > 1 -%}
+              <div class="localization-form__field">
+                <label for="FooterCountry" class="visually-hidden">{{ 'localization.country_label' | t }}</label>
+                <select id="FooterCountry" name="country_code">
+                  {%- for country in localization.available_countries -%}
+                    <option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+            <noscript><button type="submit" class="button button--small">{{ 'localization.update' | t }}</button></noscript>
+          {%- endform -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="payment-icons" role="list" aria-label="{{ 'sections.footer.payment' | t }}">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <p class="site-footer__copyright">{{ section.settings.copyright }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-5" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Zahlungsicons anzeigen (aus aktiven Zahlungsarten)", "default": true },
+    { "type": "checkbox", "id": "show_localization", "label": "Sprach- und Länderauswahl anzeigen", "default": true },
+    { "type": "text", "id": "copyright", "label": "Copyright", "default": "© 2026 Padel Village" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Logo & Text",
+      "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Indoor-Padel in Soest – 2 Doppel- + 2 Single-Courts, 24/7.</p>" }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Linkliste",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Überschrift", "default": "Padel Village" },
+        { "type": "link_list", "id": "menu", "label": "Menü", "info": "Ist kein Menü gewählt, werden die Ersatz-Links unten angezeigt." },
+        { "type": "textarea", "id": "fallback_links", "label": "Ersatz-Links (eine Zeile: Titel>URL)", "default": "Über uns>/pages/ueber-uns\nStandort & Anfahrt>/pages/padel-village-soest\nBlog>/blogs/blog" },
+        { "type": "checkbox", "id": "show_contact", "label": "Telefon und E-Mail anhängen", "default": false },
+        { "type": "checkbox", "id": "show_cookie_link", "label": "Link „Cookie-Einstellungen“ anhängen", "default": false }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Überschrift", "default": "Überschrift" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

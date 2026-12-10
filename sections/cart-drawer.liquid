@@ -1,0 +1,42 @@
+<div class="drawer drawer--right" id="CartDrawer" data-drawer data-cart-drawer hidden>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel color-scheme-1" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+    <div data-cart-drawer-inner>
+      <div class="drawer__header">
+        <h2 class="drawer__title h4" id="CartDrawerTitle">{{ 'cart.title' | t }}{% if cart.item_count > 0 %} <span class="drawer__count">({{ cart.item_count }})</span>{% endif %}</h2>
+        <button type="button" class="site-header__icon" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+
+      {%- if cart.item_count == 0 -%}
+        <div class="cart-empty">
+          {% render 'icon', name: 'cart', class: 'cart-empty__icon' %}
+          <p class="cart-empty__text h4">{{ settings.cart_empty_text }}</p>
+          {% render 'button', label: settings.cart_empty_button, url: settings.cart_empty_link %}
+        </div>
+      {%- else -%}
+        <div class="drawer__body">
+          {% render 'cart-items', context: 'drawer' %}
+        </div>
+        <div class="drawer__footer cart-summary">
+          <p class="cart-summary__total">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <strong>{{ cart.total_price | money_with_currency }}</strong>
+          </p>
+          <p class="cart-summary__taxes">{{ 'cart.taxes_note' | t }}</p>
+          {%- if settings.cart_note_text != blank -%}<div class="cart-summary__note rte">{{ settings.cart_note_text }}</div>{%- endif -%}
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="button button--primary button--full">{% render 'icon', name: 'lock' %}<span>{{ 'cart.checkout' | t }}</span></button>
+          </form>
+          <a href="{{ routes.cart_url }}" class="link-arrow cart-summary__link">{{ 'cart.view' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Warenkorb-Drawer",
+  "settings": []
+}
+{% endschema %}

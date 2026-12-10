@@ -1,0 +1,285 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Gruppe teilt sich einen Doppel-Court]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Preise Soest",
+        "heading": "Padel Preise in Soest – transparent und fair",
+        "is_page_title": true,
+        "text": "<p>Bei Padel Village zahlst du pro Court und Zeitfenster – nicht pro Person. So bleibt Padel für die ganze Gruppe erschwinglich. In den Nebenzeiten spielst du günstiger als zu den beliebten Abend- und Wochenend-Slots.</p>",
+        "button_1_label": "Zur Platzbuchung",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "",
+        "button_2_link": "",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "Preis pro Court"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Günstigere Nebenzeiten"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Ohne Mitgliedschaft"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "So rechnen wir ab",
+        "heading": "Pro Court, nicht pro Person",
+        "is_page_title": false,
+        "text": "<p>Ihr bucht den Platz gemeinsam und teilt euch die Kosten. Aufgeteilt auf vier Spieler kostet eine Doppel-Runde damit oft weniger als ein Kinobesuch – ohne Mitgliedschaft und ohne Jahresbeitrag.</p><p>In den Nebenzeiten – vor allem vormittags und am frühen Nachmittag – spielst du günstiger als zu den beliebten Abend- und Wochenend-Slots.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "price_table_3": {
+      "type": "price-table",
+      "settings": {
+        "eyebrow": "Preisliste",
+        "heading": "Court-Preise im Überblick",
+        "text": "<p>Preise pro Court und Zeitfenster. [[PLATZHALTER: Preisliste Doppel- und Single-Court nach Zeitfenstern]]</p>",
+        "col_slot": "Zeitfenster",
+        "col_double": "Doppel-Court (2 gegen 2)",
+        "col_single": "Single-Court (1 gegen 1)",
+        "example": "<p><strong>Rechenbeispiel:</strong> Doppel-Court [[PLATZHALTER: Preis]] € ÷ 4 Personen = [[PLATZHALTER: Betrag]] € pro Person · Single-Court [[PLATZHALTER: Preis]] € ÷ 2 Personen = [[PLATZHALTER: Betrag]] € pro Person.</p>",
+        "footnote": "Preisstand: [[PLATZHALTER: Datum]]",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "preisliste"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "group": "Montag – Freitag",
+            "slot": "[[PLATZHALTER: Nebenzeit, z. B. vormittags]]",
+            "price_double": "[[PLATZHALTER: Preis Doppel]]",
+            "price_single": "[[PLATZHALTER: Preis Single]]"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "group": "Montag – Freitag",
+            "slot": "[[PLATZHALTER: früher Nachmittag]]",
+            "price_double": "[[PLATZHALTER: Preis Doppel]]",
+            "price_single": "[[PLATZHALTER: Preis Single]]"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "group": "Montag – Freitag",
+            "slot": "[[PLATZHALTER: Abend]]",
+            "price_double": "[[PLATZHALTER: Preis Doppel]]",
+            "price_single": "[[PLATZHALTER: Preis Single]]"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "group": "Samstag – Sonntag",
+            "slot": "[[PLATZHALTER: Nebenzeit, z. B. vormittags]]",
+            "price_double": "[[PLATZHALTER: Preis Doppel]]",
+            "price_single": "[[PLATZHALTER: Preis Single]]"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "group": "Samstag – Sonntag",
+            "slot": "[[PLATZHALTER: früher Nachmittag]]",
+            "price_double": "[[PLATZHALTER: Preis Doppel]]",
+            "price_single": "[[PLATZHALTER: Preis Single]]"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "group": "Samstag – Sonntag",
+            "slot": "[[PLATZHALTER: Abend]]",
+            "price_double": "[[PLATZHALTER: Preis Doppel]]",
+            "price_single": "[[PLATZHALTER: Preis Single]]"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "multicolumn_4": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Leihen & Extras",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "racket",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Leihschläger",
+            "text": "<p>Ohne eigene Ausrüstung spielen: kleiner Aufpreis pro Leihschläger.</p>",
+            "price": "[[PLATZHALTER: Preis]]",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "ball",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Bälle",
+            "text": "<p>Bälle bekommst du ebenfalls vor Ort.</p>",
+            "price": "[[PLATZHALTER: Preis]]",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "check",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Mitgliedschaft",
+            "text": "<p>Aktuell keine Mitgliedschaft nötig – kein Jahresbeitrag.</p>",
+            "price": "0 €",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen zu den Preisen",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Zahle ich pro Person oder pro Court?",
+            "answer": "<p>Pro Court – der Preis wird unter den Spielern geteilt. Zu viert wird Padel damit besonders günstig.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Wann ist es am günstigsten?",
+            "answer": "<p>In den Off-Peak-Zeiten, vor allem vormittags und am frühen Nachmittag.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet der Schlägerverleih?",
+            "answer": "<p>Leihschläger gibt es zu einem kleinen Aufpreis pro Schläger. Die genauen Beträge veröffentlichen wir vor der Eröffnung.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "cta_box_6": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "Bereit für dein nächstes Match?",
+        "heading": "4 Courts · 24/7 · ab {preis} €/h · Parken kostenlos",
+        "text": "",
+        "button_label": "Court buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "price_table_3",
+    "multicolumn_4",
+    "faq_5",
+    "cta_box_6"
+  ]
+}

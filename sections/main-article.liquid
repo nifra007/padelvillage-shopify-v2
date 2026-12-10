@@ -1,0 +1,103 @@
+{%- liquid
+  assign s = section.settings
+  assign months = 'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember' | split: ','
+  assign m = article.published_at | date: '%m' | plus: -1
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | at_least: 1
+  if article.metafields.custom.reading_time != blank
+    assign minutes = article.metafields.custom.reading_time
+  endif
+  assign author_block = nil
+  for block in section.blocks
+    if block.type == 'author' and block.settings.name == article.author
+      assign author_block = block
+    endif
+  endfor
+-%}
+<article class="section section--pad-medium article" {{ section.shopify_attributes }}>
+  <div class="page-width page-width--narrow">
+    <a href="{{ blog.url }}" class="link-back">{% render 'icon', name: 'chevron-left' %}{{ 'blogs.article.back' | t }}</a>
+    <header class="article__header">
+      {%- if article.tags.size > 0 -%}<p><a class="chip" href="{{ blog.url }}/tagged/{{ article.tags.first | handleize }}">{{ article.tags.first }}</a></p>{%- endif -%}
+      <h1 class="h1">{{ article.title }}</h1>
+      <p class="article__meta">
+        <span>{{ article.author }}{% if author_block and author_block.settings.role != blank %} · {{ author_block.settings.role }}{% endif %}</span>
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{% render 'icon', name: 'calendar' %}{{ article.published_at | date: '%d.' }} {{ months[m] }} {{ article.published_at | date: '%Y' }}</time>
+        <span>{% render 'icon', name: 'clock' %}{{ 'blogs.article.reading_time' | t: minutes: minutes }}</span>
+      </p>
+    </header>
+    {%- if article.image -%}
+      <div class="article__image">{% render 'media', image: article.image, ratio: 'landscape', eager: true, sizes: '(min-width: 990px) 800px, 100vw' %}</div>
+    {%- endif -%}
+    <div class="rte article__content">{{ article.content }}</div>
+
+    {%- if s.show_cta -%}
+      <aside class="note-box article__cta">
+        {% render 'icon', name: 'instagram' %}
+        <div>
+          <p class="h5">{{ s.cta_heading }}</p>
+          <div class="rte">{{ s.cta_text }}</div>
+          <div class="button-row">
+            {% render 'button', label: s.cta_button_1, url: settings.instagram_url, size: 'small' %}
+            {% render 'button', label: s.cta_button_2, url: '/pages/kontakt', style: 'secondary', size: 'small' %}
+          </div>
+        </div>
+      </aside>
+    {%- endif -%}
+
+    {%- if author_block -%}
+      <aside class="author-box" {{ author_block.shopify_attributes }}>
+        <span class="author-box__initials" aria-hidden="true">{{ author_block.settings.initials }}</span>
+        <div>
+          <p class="eyebrow">{{ 'blogs.article.about_author' | t }}</p>
+          <p class="h5">{{ author_block.settings.name }}{% if author_block.settings.role != blank %} – {{ author_block.settings.role }}{% endif %}</p>
+          <div class="rte">{{ author_block.settings.bio }}</div>
+        </div>
+      </aside>
+    {%- endif -%}
+  </div>
+
+  {%- if s.show_related and blog.articles_count > 1 -%}
+    <div class="page-width article__related">
+      <h2 class="h3">{{ s.related_heading }}</h2>
+      <ul class="grid grid--3-cols" role="list">
+        {%- assign shown = 0 -%}
+        {%- for a in blog.articles -%}
+          {%- if a.id != article.id and shown < 3 -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <li>{% render 'article-card', article: a %}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Artikel",
+  "class": "section-main-article",
+  "settings": [
+    { "type": "checkbox", "id": "show_cta", "label": "Box „Nichts verpassen“ anzeigen", "default": true },
+    { "type": "text", "id": "cta_heading", "label": "Box – Überschrift", "default": "Nichts verpassen" },
+    { "type": "richtext", "id": "cta_text", "label": "Box – Text", "default": "<p>Neuigkeiten, Termine und Aktionen erfährst du am schnellsten auf Instagram – oder schreib uns direkt.</p>" },
+    { "type": "text", "id": "cta_button_1", "label": "Box – Button 1", "default": "Auf Instagram folgen" },
+    { "type": "text", "id": "cta_button_2", "label": "Box – Button 2", "default": "Kontakt aufnehmen" },
+    { "type": "checkbox", "id": "show_related", "label": "Weitere Artikel anzeigen", "default": true },
+    { "type": "text", "id": "related_heading", "label": "Überschrift weitere Artikel", "default": "Das könnte dich auch interessieren" }
+  ],
+  "blocks": [
+    {
+      "type": "author",
+      "name": "Autor:in",
+      "settings": [
+        { "type": "paragraph", "content": "Wird angezeigt, wenn der Name exakt dem Autor des Artikels entspricht." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Name" },
+        { "type": "text", "id": "initials", "label": "Initialen", "default": "PV" },
+        { "type": "text", "id": "role", "label": "Themen" },
+        { "type": "richtext", "id": "bio", "label": "Kurzbio" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,356 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Halle von außen mit Parkplatz]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Kreis Soest",
+        "heading": "Padel im Kreis Soest – deine zentrale Indoor-Halle",
+        "is_page_title": true,
+        "text": "<p>Der Kreis Soest bekommt sein Padel-Zuhause: Padel Village in Soest wird die moderne Indoor-Halle für die gesamte Region. Zentral gelegen, gut erreichbar und ganzjährig bespielbar – egal, aus welcher Ecke des Kreises du kommst.</p>",
+        "button_1_label": "Court im Kreis Soest buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Zentral im Kreis Soest"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Indoor-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "parking",
+            "text": "Kostenlos parken"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Für die ganze Region gut erreichbar",
+        "is_page_title": false,
+        "text": "<p>Ob aus Lippstadt, Werl, Möhnesee, Warstein, Anröchte, Erwitte oder Bad Sassendorf – bis zu unserer Halle am Overweg 27, 59494 Soest ist es nur eine kurze Fahrt. Kostenlose Parkplätze gibt es direkt vor der Tür.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "multicolumn_3": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Padel in deiner Stadt",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 4,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Lippstadt",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": "/pages/padel-lippstadt"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Werl",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": "/pages/padel-werl"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Bad Sassendorf",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": "/pages/padel-bad-sassendorf"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Möhnesee",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": "/pages/padel-moehnesee"
+          }
+        },
+        "column_5": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Erwitte",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": "/pages/padel-erwitte"
+          }
+        },
+        "column_6": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Anröchte",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": "/pages/padel-anroechte"
+          }
+        },
+        "column_7": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Warstein",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": "/pages/padel-warstein"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4",
+        "column_5",
+        "column_6",
+        "column_7"
+      ]
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Warum Indoor die beste Wahl ist",
+        "is_page_title": false,
+        "text": "<p>In einer klimatisierten Indoor-Halle spielst du unabhängig vom Wetter – im gesamten Kreis Soest die verlässlichste Art, das ganze Jahr Padel zu spielen. Mehr dazu liest du unter <a href=\"/pages/indoor-padel-soest\">Indoor Padel in Soest</a>.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen aus der Region",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Wo genau liegt die Halle?",
+            "answer": "<p>Overweg 27, 59494 Soest – zentral im Kreis Soest und aus der ganzen Region gut erreichbar.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Gibt es kostenlose Parkplätze?",
+            "answer": "<p>Ja, kostenlose Parkplätze stehen direkt an der Halle zur Verfügung.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ]
+    },
+    "multicolumn_6": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Mehr aus der Region",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Die Halle im Zentrum des Kreises.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel für Lippstadt",
+            "text": "<p>Rund 20 Minuten über die B1.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-lippstadt"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel für Werl",
+            "text": "<p>Nur eine kurze Fahrt nach Soest.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-werl"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Indoor Padel Soest",
+            "text": "<p>Ganzjährig spielen, bei jedem Wetter.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/indoor-padel-soest"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_7": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Die Padelhalle für den Kreis Soest",
+        "text": "<p>Zentral in Soest, gut erreichbar aus der ganzen Region – ab [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]].</p>",
+        "button_label": "Jetzt Court sichern",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "multicolumn_3",
+    "rich_text_4",
+    "faq_5",
+    "multicolumn_6",
+    "cta_box_7"
+  ]
+}

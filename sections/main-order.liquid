@@ -1,0 +1,34 @@
+<section class="section section--pad-medium">
+  <div class="page-width account">
+    <a href="{{ routes.account_url }}" class="link-back">{% render 'icon', name: 'chevron-left' %}{{ 'customer.account.title' | t }}</a>
+    <h1 class="h2">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <p>{{ 'customer.order.date' | t: date: order.created_at }}</p>
+    {%- if order.cancelled -%}<p class="badge badge--muted">{{ 'customer.order.cancelled' | t: date: order.cancelled_at }}</p>{%- endif -%}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">{{ 'customer.order.product' | t }}</th><th scope="col" class="num">{{ 'customer.order.quantity' | t }}</th><th scope="col" class="num">{{ 'customer.order.total' | t }}</th></tr></thead>
+        <tbody>
+          {%- for line_item in order.line_items -%}
+            <tr>
+              <td>{{ line_item.title | link_to: line_item.product.url }}{% if line_item.fulfillment %}<br><small>{{ line_item.fulfillment.created_at | date: '%d.%m.%Y' }}</small>{% endif %}</td>
+              <td class="num">{{ line_item.quantity }}</td>
+              <td class="num">{{ line_item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="2">{{ 'customer.order.subtotal' | t }}</th><td class="num">{{ order.line_items_subtotal_price | money }}</td></tr>
+          {%- for tax_line in order.tax_lines -%}<tr><th scope="row" colspan="2">{{ tax_line.title }} ({{ tax_line.rate_percentage }} %)</th><td class="num">{{ tax_line.price | money }}</td></tr>{%- endfor -%}
+          <tr><th scope="row" colspan="2">{{ 'customer.order.total' | t }}</th><td class="num"><strong>{{ order.total_net_amount | money_with_currency }}</strong></td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="account__grid">
+      <div><h2 class="h5">{{ 'customer.order.billing_address' | t }}</h2>{{ order.billing_address | format_address }}</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Bestellung", "settings": [] }
+{% endschema %}

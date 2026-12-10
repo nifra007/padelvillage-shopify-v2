@@ -1,0 +1,558 @@
+{%- liquid
+  assign s = section.settings
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign inquiry_only = false
+  if product.tags contains 'nur-anfrage'
+    assign inquiry_only = true
+  endif
+  assign media_count = product.media.size
+-%}
+<section class="section section--pad-small product color-{{ s.color_scheme }}" data-product-section data-section-id="{{ section.id }}" {{ section.shopify_attributes }}>
+  <div class="page-width product__grid">
+    {%- comment -%} Bildergalerie {%- endcomment -%}
+    <div class="product__gallery" data-gallery>
+      <div class="product__gallery-main" data-gallery-track tabindex="0" aria-label="{{ 'products.product.gallery' | t }}">
+        {%- if media_count > 0 -%}
+          {%- for media in product.media -%}
+            <div class="product__slide" data-media-id="{{ media.id }}" id="Slide-{{ section.id }}-{{ media.id }}">
+              {%- if media.media_type == 'image' -%}
+                {%- if forloop.first -%}{%- assign is_eager = true -%}{%- else -%}{%- assign is_eager = false -%}{%- endif -%}
+                {% render 'media', image: media, ratio: s.media_ratio, eager: is_eager, sizes: '(min-width: 990px) 55vw, 100vw' %}
+              {%- else -%}
+                <div class="media media--{{ s.media_ratio }}">{{ media | media_tag: image_size: '1500x' }}</div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign gallery_ph = '[[PLATZHALTER: Produktbild – ' | append: product.title | append: ']]' -%}
+          <div class="product__slide">{% render 'media', ratio: 'square', placeholder: gallery_ph %}</div>
+        {%- endif -%}
+      </div>
+      {%- if media_count > 1 -%}
+        <ul class="product__thumbs" role="list">
+          {%- for media in product.media -%}
+            <li>
+              <button type="button" class="product__thumb{% if forloop.first %} is-active{% endif %}" data-thumb="{{ media.id }}" aria-label="{{ 'products.product.show_media' | t: index: forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+                {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Infos {%- endcomment -%}
+    <div class="product__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+
+          {%- when 'eyebrow' -%}
+            <p class="eyebrow" {{ block.shopify_attributes }}>{{ block.settings.text | default: product.type }}</p>
+
+          {%- when 'title' -%}
+            <h1 class="product__title h2" {{ block.shopify_attributes }}>{{ product.title }}</h1>
+
+          {%- when 'price' -%}
+            {%- unless inquiry_only -%}
+              <div class="product__price" {{ block.shopify_attributes }} data-product-price>
+                {% render 'price', product: product, variant: current_variant %}
+                {%- if block.settings.show_from_hint and product.price_varies -%}
+                  <p class="product__price-hint">{{ 'products.product.price_from' | t }} {{ product.price_min | money }}</p>
+                {%- endif -%}
+                <p class="product__tax">{{ 'products.product.tax_included' | t }}</p>
+              </div>
+            {%- endunless -%}
+
+          {%- when 'short_info' -%}
+            {%- liquid
+              assign mf = product.metafields.custom
+              assign info_duration = mf.event_duration | default: block.settings.duration
+              assign info_courts = mf.event_courts | default: block.settings.courts
+              assign info_persons = mf.event_persons | default: block.settings.persons
+            -%}
+            <ul class="product__facts" role="list" {{ block.shopify_attributes }}>
+              {%- if info_duration != blank -%}<li>{% render 'icon', name: 'clock' %}<span>{{ info_duration }}</span></li>{%- endif -%}
+              {%- if info_courts != blank -%}<li>{% render 'icon', name: 'court' %}<span>{{ info_courts }}</span></li>{%- endif -%}
+              {%- if info_persons != blank -%}<li>{% render 'icon', name: 'users' %}<span>{{ info_persons }}</span></li>{%- endif -%}
+            </ul>
+
+          {%- when 'variant_picker' -%}
+            {%- unless product.has_only_default_variant or inquiry_only -%}
+              <div class="variant-picker" data-variant-picker {{ block.shopify_attributes }}>
+                {%- for option in product.options_with_values -%}
+                  <fieldset class="variant-picker__option">
+                    <legend class="variant-picker__label">{{ option.name }}{% if option.selected_value %}: <span data-option-value="{{ forloop.index0 }}">{{ option.selected_value }}</span>{% endif %}</legend>
+                    <div class="variant-picker__values">
+                      {%- assign option_index = forloop.index0 -%}
+                      {%- for value in option.values -%}
+                        <input type="radio" class="visually-hidden" id="Option-{{ section.id }}-{{ option_index }}-{{ forloop.index0 }}" name="option-{{ section.id }}-{{ option_index }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %} data-option-index="{{ option_index }}">
+                        <label class="pill" for="Option-{{ section.id }}-{{ option_index }}-{{ forloop.index0 }}">{{ value }}</label>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                {%- endfor -%}
+                <script type="application/json" data-variants-json>
+                  [
+                    {%- for v in product.variants -%}
+                      { "id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "price": {{ v.price | money | json }}, "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %}, "zero": {% if v.price == 0 %}true{% else %}false{% endif %}, "media": {% if v.featured_media %}{{ v.featured_media.id }}{% else %}null{% endif %} }{% unless forloop.last %},{% endunless %}
+                    {%- endfor -%}
+                  ]
+                </script>
+              </div>
+            {%- endunless -%}
+
+          {%- when 'gift_card_recipient' -%}
+            {%- if product.gift_card? and inquiry_only == false -%}
+              <div {{ block.shopify_attributes }}>{% render 'gift-card-recipient', product: product, form_id: form_id, section_id: section.id %}</div>
+            {%- endif -%}
+
+          {%- when 'buy_buttons' -%}
+            <div class="product__buy" {{ block.shopify_attributes }}>
+              {%- unless inquiry_only -%}
+                {%- form 'product', product, id: form_id, class: 'product-form js-product-form' -%}
+                  <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+                  <div class="product-form__row">
+                    {%- if block.settings.show_quantity -%}
+                      <div class="qty qty--large">
+                        <button type="button" class="qty__btn" data-qty-step="-1" aria-label="{{ 'products.product.quantity_decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
+                        <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
+                        <input class="qty__input" id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+                        <button type="button" class="qty__btn" data-qty-step="1" aria-label="{{ 'products.product.quantity_increase' | t }}">{% render 'icon', name: 'plus' %}</button>
+                      </div>
+                    {%- endif -%}
+                    <button type="submit" name="add" class="button button--primary button--large product-form__submit" data-add-to-cart{% unless current_variant.available %} disabled{% endunless %}>
+                      <span data-add-label>{%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
+                    </button>
+                  </div>
+                  <p class="form-message form-message--error" data-product-error role="alert" hidden></p>
+                {%- endform -%}
+              {%- endunless -%}
+
+              {%- if block.settings.show_inquiry or inquiry_only -%}
+                {%- assign inquiry_url = block.settings.inquiry_url | default: '/pages/events-turniere' -%}
+                {%- assign occasion = product.metafields.custom.inquiry_occasion | default: product.title -%}
+                <a href="{{ inquiry_url }}?anlass={{ occasion | url_encode }}#anfrage" class="button {% if inquiry_only %}button--primary{% else %}button--secondary{% endif %} button--large product__inquiry">
+                  {% render 'icon', name: 'mail' %}<span>{{ block.settings.inquiry_label }}</span>
+                </a>
+              {%- endif -%}
+
+              {%- if product.gift_card? or product.tags contains 'Gutschein' -%}
+                <ul class="product__trust" role="list">
+                  <li>{% render 'icon', name: 'mail' %}{{ 'products.product.trust_email' | t }}</li>
+                  <li>{% render 'icon', name: 'gift' %}{{ 'products.product.trust_print' | t }}</li>
+                </ul>
+              {%- endif -%}
+            </div>
+
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              <div class="product__description rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+            {%- endif -%}
+
+          {%- when 'text' -%}
+            <div class="rte product__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+
+          {%- when 'collapsible_tab' -%}
+            {%- liquid
+              assign tab_content = block.settings.content
+              if block.settings.metafield_key != blank
+                assign key_parts = block.settings.metafield_key | split: '.'
+                assign mf_value = product.metafields[key_parts[0]][key_parts[1]]
+                if mf_value != blank
+                  assign tab_content = mf_value | metafield_tag
+                endif
+              endif
+              if block.settings.page != blank and tab_content == blank
+                assign tab_content = block.settings.page.content
+              endif
+            -%}
+            <details class="accordion" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+              <summary class="accordion__summary">
+                <span>{% if block.settings.icon != 'none' %}{% render 'icon', name: block.settings.icon %}{% endif %}{{ block.settings.heading }}</span>
+                {% render 'icon', name: 'plus', class: 'accordion__icon' %}
+              </summary>
+              <div class="accordion__content rte">{{ tab_content }}</div>
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Produkt",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Produkte mit dem Tag „nur-anfrage“ zeigen statt Preis und Warenkorb nur den Button „Event anfragen“."
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Bildformat",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Wie Bild"
+        },
+        {
+          "value": "square",
+          "label": "Quadratisch"
+        },
+        {
+          "value": "portrait",
+          "label": "Hochformat"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "eyebrow",
+      "name": "Dachzeile",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text (leer = Produkttyp)"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Titel",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "price",
+      "name": "Preis",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_from_hint",
+          "label": "„ab“-Hinweis bei Staffelpreisen",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "short_info",
+      "name": "Kurzinfo",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Produktspezifisch über Metafelder custom.event_duration, custom.event_courts, custom.event_persons – sonst diese Standardwerte."
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "Dauer",
+          "default": "[[PLATZHALTER: Dauer]]"
+        },
+        {
+          "type": "text",
+          "id": "courts",
+          "label": "Courts",
+          "default": "[[PLATZHALTER: Courts]]"
+        },
+        {
+          "type": "text",
+          "id": "persons",
+          "label": "Personen",
+          "default": "[[PLATZHALTER: Personen]]"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variantenwahl",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "gift_card_recipient",
+      "name": "Geschenkkarten-Empfänger",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Nur bei Produkten vom Typ Geschenkkarte sichtbar: Empfänger-E-Mail, Name, Nachricht, Versanddatum."
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Kaufen-Buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "Mengenauswahl",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_inquiry",
+          "label": "Zweiter Button „Event anfragen“",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "inquiry_label",
+          "label": "Text Anfrage-Button",
+          "default": "Event anfragen"
+        },
+        {
+          "type": "text",
+          "id": "inquiry_url",
+          "label": "Seite mit Anfrageformular",
+          "default": "/pages/events-turniere"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Beschreibung",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "Akkordeon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Überschrift",
+          "default": "Akkordeon"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "Kein Icon"
+            },
+            {
+              "value": "check",
+              "label": "Haken"
+            },
+            {
+              "value": "court",
+              "label": "Court"
+            },
+            {
+              "value": "single",
+              "label": "Single-Court"
+            },
+            {
+              "value": "clock",
+              "label": "Uhr"
+            },
+            {
+              "value": "calendar",
+              "label": "Kalender"
+            },
+            {
+              "value": "parking",
+              "label": "Parken"
+            },
+            {
+              "value": "racket",
+              "label": "Schläger"
+            },
+            {
+              "value": "ball",
+              "label": "Ball"
+            },
+            {
+              "value": "users",
+              "label": "Gruppe"
+            },
+            {
+              "value": "user",
+              "label": "Person"
+            },
+            {
+              "value": "climate",
+              "label": "Klima"
+            },
+            {
+              "value": "light",
+              "label": "Licht"
+            },
+            {
+              "value": "shower",
+              "label": "Dusche"
+            },
+            {
+              "value": "key",
+              "label": "Code/Schlüssel"
+            },
+            {
+              "value": "door",
+              "label": "Tür"
+            },
+            {
+              "value": "pin",
+              "label": "Standort"
+            },
+            {
+              "value": "car",
+              "label": "Auto"
+            },
+            {
+              "value": "train",
+              "label": "Bahn"
+            },
+            {
+              "value": "bike",
+              "label": "Fahrrad"
+            },
+            {
+              "value": "euro",
+              "label": "Preis"
+            },
+            {
+              "value": "kids",
+              "label": "Kinder"
+            },
+            {
+              "value": "trophy",
+              "label": "Pokal"
+            },
+            {
+              "value": "star",
+              "label": "Stern"
+            },
+            {
+              "value": "heart",
+              "label": "Herz"
+            },
+            {
+              "value": "bolt",
+              "label": "Blitz"
+            },
+            {
+              "value": "target",
+              "label": "Ziel"
+            },
+            {
+              "value": "smile",
+              "label": "Smiley"
+            },
+            {
+              "value": "gift",
+              "label": "Geschenk"
+            },
+            {
+              "value": "briefcase",
+              "label": "Business"
+            },
+            {
+              "value": "handshake",
+              "label": "Partner"
+            },
+            {
+              "value": "sparkle",
+              "label": "Highlight"
+            },
+            {
+              "value": "shield",
+              "label": "Schutz"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "mail",
+              "label": "E-Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            },
+            {
+              "value": "globe",
+              "label": "Web"
+            },
+            {
+              "value": "map",
+              "label": "Karte"
+            },
+            {
+              "value": "lock",
+              "label": "Schloss"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Inhalt"
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "Metafeld (überschreibt Inhalt, z. B. custom.event_expect)"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "oder Inhalt einer Seite"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Standardmäßig geöffnet",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

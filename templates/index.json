@@ -1,0 +1,563 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Doppel-Court mit vier Spieler:innen in der Halle Soest]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "large",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Village Soest",
+        "heading": "[[PLATZHALTER: Claim]]",
+        "is_page_title": true,
+        "text": "<p>Indoor-Padel in Soest – 2 Doppel- + 2 Single-Courts, 24/7</p>",
+        "button_1_label": "Court buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "Gutschein verschenken",
+        "button_2_link": "/collections/gutscheine",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "2 Doppel-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "single",
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "climate",
+            "text": "Klimatisiert"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "icon": "key",
+            "text": "Online buchen, mit Code rein"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
+    },
+    "facts_bar_2": {
+      "type": "facts-bar",
+      "settings": {
+        "label": "Kurzfakten",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "clock",
+            "text": "24/7"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "parking",
+            "text": "Parken kostenlos"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "icon": "racket",
+            "text": "Leihschläger vor Ort"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
+    },
+    "image_with_text_3": {
+      "type": "image-with-text",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Eingang der Halle mit Code-Tastenfeld]]",
+        "image_position": "left",
+        "image_ratio": "landscape",
+        "eyebrow": "Online buchen · Code · los",
+        "heading": "Spontan spielen – rund um die Uhr",
+        "text": "<p>Die Halle ist rund um die Uhr geöffnet, an allen sieben Tagen der Woche. Du buchst deinen Court online und kommst per Zugangscode direkt hinein.</p>",
+        "button_1_label": "So funktioniert's",
+        "button_1_link": "/pages/so-funktionierts",
+        "button_1_style": "primary",
+        "button_2_label": "Öffnungszeiten & Anfahrt",
+        "button_2_link": "/pages/padel-village-soest",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
+          "settings": {
+            "icon": "key",
+            "text": "Zugang zur Halle per Code – direkt nach der Online-Buchung, ohne Personal vor Ort"
+          }
+        },
+        "bullet_2": {
+          "type": "bullet",
+          "settings": {
+            "icon": "clock",
+            "text": "Frühe Runde vor der Arbeit oder spätes Match nach Feierabend – beides passt"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "icon": "calendar",
+            "text": "Auch am Wochenende spontan spielen, statt auf ein Zeitfenster zu warten"
+          }
+        }
+      },
+      "block_order": [
+        "bullet_1",
+        "bullet_2",
+        "bullet_3"
+      ]
+    },
+    "image_with_text_4": {
+      "type": "image-with-text",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Single-Court mit zwei Spieler:innen]]",
+        "image_position": "right",
+        "image_ratio": "landscape",
+        "eyebrow": "Unser Unterschied",
+        "heading": "Single-Court: Padel 1 gegen 1",
+        "text": "<p>Kein vierter Mitspieler in Sicht? Auf dem Single-Court spielst du Padel zu zweit – im direkten 1-gegen-1 auf einem schmaleren Feld. Bei Padel Village stehen dafür gleich zwei Single-Courts bereit, nicht nur einer.</p>",
+        "button_1_label": "Mehr zum Single-Court",
+        "button_1_link": "/pages/single-court",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
+          "settings": {
+            "icon": "single",
+            "text": "Rund 6 × 20 Meter statt 10 × 20 Meter – gleiche Regeln wie im Doppel"
+          }
+        },
+        "bullet_2": {
+          "type": "bullet",
+          "settings": {
+            "icon": "users",
+            "text": "Kein 4. Spieler nötig – zu zweit spontan spielen"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "icon": "bolt",
+            "text": "Intensiver: jeder Ball gehört dir"
+          }
+        }
+      },
+      "block_order": [
+        "bullet_1",
+        "bullet_2",
+        "bullet_3"
+      ]
+    },
+    "events_list_5": {
+      "type": "events-list",
+      "settings": {
+        "eyebrow": "Termine",
+        "heading": "Nächste Termine",
+        "text": "<p>[[PLATZHALTER: Datenquelle Termine – API/Embed des Buchungssystems]]</p>",
+        "data_source": "",
+        "limit": 4,
+        "show_filters": false,
+        "group_by_month": false,
+        "register_label": "Anmelden",
+        "link_label": "Alle Termine",
+        "link_url": "/pages/termine",
+        "empty_heading": "Neue Termine folgen",
+        "empty_text": "<p>Open Matches, Schnupperkurse und Turniere erscheinen hier, sobald sie feststehen.</p>",
+        "color_scheme": "scheme-1",
+        "padding": "medium"
+      }
+    },
+    "image_with_text_6": {
+      "type": "image-with-text",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Coach erklärt Gruppe den Aufschlag]]",
+        "image_position": "left",
+        "image_ratio": "landscape",
+        "eyebrow": "Academy",
+        "heading": "Padel lernen in der Village Academy",
+        "text": "<p>Noch nie gespielt? Padel ist der ideale Einstiegssport. Die Regeln sind schnell erklärt, die ersten Ballwechsel gelingen fast von allein. Wer strukturiert lernen möchte, startet mit einem Schnupper- oder Anfängerkurs bei unseren Coaches.</p><p>[[PLATZHALTER: Kursangebot und Start der Academy]]</p>",
+        "button_1_label": "Kurs finden",
+        "button_1_link": "/pages/academy",
+        "button_1_style": "primary",
+        "button_2_label": "Training anfragen",
+        "button_2_link": "/pages/training",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "bullet_1": {
+          "type": "bullet",
+          "settings": {
+            "icon": "smile",
+            "text": "Schnupperkurs für Einsteiger:innen"
+          }
+        },
+        "bullet_2": {
+          "type": "bullet",
+          "settings": {
+            "icon": "kids",
+            "text": "Kinder- und Jugendtraining"
+          }
+        },
+        "bullet_3": {
+          "type": "bullet",
+          "settings": {
+            "icon": "target",
+            "text": "Training für Fortgeschrittene"
+          }
+        }
+      },
+      "block_order": [
+        "bullet_1",
+        "bullet_2",
+        "bullet_3"
+      ]
+    },
+    "featured_collection_7": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Events",
+        "heading": "Erlebe unvergessliche Momente",
+        "text": "<p>Geburtstag, Teamevent oder Junggesellenabschied – wir machen euren Anlass zum Match.</p>",
+        "collection_handle": "events",
+        "limit": 8,
+        "layout": "carousel",
+        "columns": 4,
+        "link_label": "Alle Events",
+        "link_url": "/collections/events",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "empty_text": "[[PLATZHALTER: Event-Produkte in der Kollektion „events“ anlegen]]"
+      }
+    },
+    "featured_collection_8": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Gutscheine",
+        "heading": "Das perfekte Geschenk",
+        "text": "<p>Digital, sofort per E-Mail – zum Ausdrucken oder direkt an die beschenkte Person.</p>",
+        "collection_handle": "gutscheine",
+        "limit": 4,
+        "layout": "grid",
+        "columns": 4,
+        "link_label": "Alle Gutscheine",
+        "link_url": "/collections/gutscheine",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "empty_text": "[[PLATZHALTER: Gutschein-Produkte in der Kollektion „gutscheine“ anlegen]]"
+      }
+    },
+    "multicolumn_9": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "Vorteile & Ausstattung",
+        "heading": "Warum Padel Village?",
+        "text": "<p>Entdecke die Vorzüge unseres Indoor-Padel-Erlebnisses in Soest – ausgestattet mit zwei Single- und zwei Doppel-Courts.</p>",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "court",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Flexible Court-Wahl",
+            "text": "<p>Mit 2 Single-Courts (1-gegen-1) und 2 Doppel-Courts (2-gegen-2) steht das passende Format für dein Match bereit.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "users",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Gruppendynamik stärken",
+            "text": "<p>Gemeinsames Spielen schafft ein aktives Erlebnis und fördert die Zusammenarbeit.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "heart",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Zusammenhalt verbessern",
+            "text": "<p>Teams und Freundeskreise erleben gemeinsame Erfolgsmomente abseits des Alltags.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "smile",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Einfach gemeinsam starten",
+            "text": "<p>Padel ist schnell verständlich und eignet sich für unterschiedliche Erfahrungsstufen.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_5": {
+          "type": "column",
+          "settings": {
+            "icon": "bolt",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Aktiv und sozial",
+            "text": "<p>Bewegung, Wettbewerb und Austausch finden in einer Aktivität zusammen.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_6": {
+          "type": "column",
+          "settings": {
+            "icon": "calendar",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Flexibel planbar",
+            "text": "<p>Die externe Buchungs-App ermöglicht eine einfache Planung von Spielzeiten.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4",
+        "column_5",
+        "column_6"
+      ]
+    },
+    "ranking_10": {
+      "type": "ranking",
+      "settings": {
+        "eyebrow": "Community",
+        "heading": "Top 5 im Village",
+        "data_source": "",
+        "show_tabs": false,
+        "limit": 5,
+        "empty_text": "[[PLATZHALTER: Ranking-Daten]]",
+        "link_label": "",
+        "link_url": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "note": "<p>Angezeigt werden Vorname und Initial. Du möchtest nicht im Ranking erscheinen? Schreib uns an <a href=\"mailto:info@padelvillage.de\">info@padelvillage.de</a>.</p>"
+      }
+    },
+    "reviews_11": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Das sagen unsere Spieler:innen",
+        "empty_text": "[[PLATZHALTER: echte Google-Bewertungen]]",
+        "link_label": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium"
+      }
+    },
+    "multicolumn_12": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "Business",
+        "heading": "Padel fürs Business",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "briefcase",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Firmenevents & Teambuilding",
+            "text": "<p>Gemeinsam spielen, lachen, gewinnen – Padel bringt Teams zusammen, egal auf welchem Level.</p>",
+            "price": "",
+            "link_label": "Firmenevent ansehen",
+            "link": "/products/event-firmenevent"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "handshake",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Partner werden",
+            "text": "<p>Sponsoring, Kooperation oder Firmenfitness – lass uns gemeinsam etwas aufbauen.</p>",
+            "price": "",
+            "link_label": "Zu Business",
+            "link": "/pages/business"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    },
+    "newsletter_13": {
+      "type": "newsletter",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "padding": "medium"
+      }
+    },
+    "community_14": {
+      "type": "community",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding": "small"
+      }
+    },
+    "collection_tiles_15": {
+      "type": "collection-tiles",
+      "settings": {
+        "heading": "Entdecke mehr",
+        "color_scheme": "scheme-1",
+        "padding": "medium"
+      },
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "collection_handle": "gutscheine",
+            "title": "Gutscheine",
+            "link": "/collections/gutscheine",
+            "image_placeholder": "[[PLATZHALTER: Foto – Gutschein-Motive]]"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "collection_handle": "events",
+            "title": "Events",
+            "link": "/collections/events",
+            "image_placeholder": "[[PLATZHALTER: Foto – Gruppe beim Event]]"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "collection_handle": "",
+            "title": "[[PLATZHALTER: Merch/Bälle, falls Shop-Artikel geplant]]",
+            "link": "/collections/all",
+            "image_placeholder": "[[PLATZHALTER: Foto – Merch / Bälle]]"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3"
+      ]
+    }
+  },
+  "order": [
+    "hero_1",
+    "facts_bar_2",
+    "image_with_text_3",
+    "image_with_text_4",
+    "events_list_5",
+    "image_with_text_6",
+    "featured_collection_7",
+    "featured_collection_8",
+    "multicolumn_9",
+    "ranking_10",
+    "reviews_11",
+    "multicolumn_12",
+    "newsletter_13",
+    "community_14",
+    "collection_tiles_15"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Kolleg:innen beim Padel nach Feierabend]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Business",
+        "heading": "Firmenfitness",
+        "is_page_title": true,
+        "text": "<p>Mit deinem Firmenfitness-Programm zu Padel Village. [[PLATZHALTER: Kooperationen bestätigt?]]</p>",
+        "button_1_label": "Court buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "",
+        "button_2_link": "",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Wellpass"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Epassi"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Diese Programme sind dabei",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "check",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Wellpass",
+            "text": "<p>[[PLATZHALTER: Konditionen Wellpass]]</p>",
+            "price": "",
+            "link_label": "Zu Wellpass",
+            "link": "/pages/wellpass"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "check",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Epassi",
+            "text": "<p>[[PLATZHALTER: Konditionen Epassi]]</p>",
+            "price": "",
+            "link_label": "Zu Epassi",
+            "link": "/pages/epassi"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    },
+    "multicolumn_3": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "So funktioniert's",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": true,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Über den Arbeitgeber anmelden",
+            "text": "<p>Du nutzt ein Firmenfitness-Programm deines Arbeitgebers.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Check-in",
+            "text": "<p>[[PLATZHALTER: Check-in-Ablauf mit Firmenfitness]]</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Spielen",
+            "text": "<p>Court buchen, mit Code rein, spielen.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "faq_4": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": false,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Leistungen sind enthalten?",
+            "answer": "<p>[[PLATZHALTER: Leistungsumfang Firmenfitness]]</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Gilt das auch für Single-Courts?",
+            "answer": "<p>[[PLATZHALTER: Firmenfitness – Single-Court inklusive?]]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ]
+    },
+    "contact_form_5": {
+      "type": "contact-form",
+      "settings": {
+        "form_type": "business",
+        "eyebrow": "",
+        "heading": "Ihr Unternehmen ist noch nicht dabei?",
+        "text": "<p>Sprich uns an – wir finden eine Lösung für euer Team.</p>",
+        "show_aside": false,
+        "button_label": "Anfrage senden",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "anfrage"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "multicolumn_2",
+    "multicolumn_3",
+    "faq_4",
+    "contact_form_5"
+  ]
+}

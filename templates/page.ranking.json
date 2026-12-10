@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "rich_text_1": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Community",
+        "heading": "Ranking",
+        "is_page_title": true,
+        "text": "<p>Wer ist am aktivsten im Village? Punkte gibt es für Matches, Turniere und Events.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "ranking_2": {
+      "type": "ranking",
+      "settings": {
+        "heading": "",
+        "data_source": "",
+        "show_tabs": true,
+        "limit": 20,
+        "empty_text": "[[PLATZHALTER: Ranking-Daten]]",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "note": "<p>Angezeigt werden Vorname und Initial. Du möchtest nicht im Ranking erscheinen? Schreib uns an <a href=\"mailto:info@padelvillage.de\">info@padelvillage.de</a> – wir nehmen dich sofort heraus.</p>"
+      }
+    },
+    "multicolumn_3": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Punktesystem & Badges",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "star",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Punkte",
+            "text": "<p>[[PLATZHALTER: Punktesystem – eigenes System]]</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "trophy",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Badges",
+            "text": "<p>[[PLATZHALTER: Badges – eigenes System]]</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    }
+  },
+  "order": [
+    "rich_text_1",
+    "ranking_2",
+    "multicolumn_3"
+  ]
+}

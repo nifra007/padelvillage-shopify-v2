@@ -1,0 +1,172 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "new_window": "(opens in a new window)",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "general": {
+    "pagination": { "label": "Pagination", "previous": "Previous page", "next": "Next page", "page": "Page {{ number }}" }
+  },
+  "sections": {
+    "announcement": { "label": "Announcements", "previous": "Previous announcement", "next": "Next announcement" },
+    "header": { "menu": "Menu", "main_navigation": "Main navigation", "search": "Search", "search_placeholder": "What are you looking for?" },
+    "footer": { "cookie_settings": "Cookie settings", "payment": "Payment methods" },
+    "faq": { "categories": "FAQ categories" },
+    "location": { "address": "Location", "hours": "Opening hours", "contact": "Contact", "route": "Get directions (Google Maps)" },
+    "reviews": { "rating": "{{ rating }} out of 5 stars" }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "price_from": "from",
+      "regular_price": "Regular price",
+      "tax_included": "incl. VAT",
+      "digital": "Digital via email",
+      "gallery": "Product images",
+      "show_media": "Show image {{ index }}",
+      "quantity": "Quantity",
+      "quantity_decrease": "Decrease quantity",
+      "quantity_increase": "Increase quantity",
+      "trust_email": "Code arrives instantly via email",
+      "trust_print": "Print it or give it digitally"
+    }
+  },
+  "gift_card": {
+    "recipient": {
+      "legend": "Recipient",
+      "checkbox": "I want to send this gift card directly to someone",
+      "email": "Recipient email",
+      "name": "Recipient name",
+      "message": "Personal message",
+      "message_help": "Max. 200 characters",
+      "send_on": "Send on",
+      "send_on_help": "Leave empty to send right after purchase"
+    },
+    "page": {
+      "title": "Your {{ value }} gift card – {{ shop }}",
+      "voucher": "Padel gift card",
+      "balance": "Remaining balance: {{ balance }}",
+      "expired": "Expired on {{ date }}",
+      "disabled": "Disabled",
+      "expires_on": "Valid until {{ date }}",
+      "for": "For {{ name }}",
+      "code_label": "Gift card code",
+      "copy": "Copy code",
+      "copied": "Copied!",
+      "qr": "Gift card QR code",
+      "how_to_redeem": "How to redeem",
+      "validity": "Validity",
+      "partial": "Partial redemption",
+      "print": "Print gift card",
+      "wallet": "Add to Apple Wallet",
+      "shop_link": "Go to Padel Village"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "subtotal": "Subtotal",
+    "taxes_note": "VAT included. Discount codes are entered at checkout.",
+    "checkout": "Check out",
+    "view": "View cart",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity for {{ product }}",
+    "increase": "Increase quantity for {{ product }}",
+    "note": "Order note",
+    "added": "Added to cart",
+    "error": "Something went wrong. Please try again.",
+    "item_count": { "one": "{{ count }} item", "other": "{{ count }} items" }
+  },
+  "collections": {
+    "filter": "Filter:",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "clear": "Clear filters",
+    "sort_by": "Sort by",
+    "product_count": { "one": "{{ count }} product", "other": "{{ count }} products" }
+  },
+  "blogs": {
+    "all": "All",
+    "categories": "Categories",
+    "empty": "The first articles are coming soon.",
+    "article": { "back": "Back to blog", "read_more": "Read more", "reading_time": "{{ minutes }} min read", "about_author": "About the author" }
+  },
+  "search": {
+    "title": "Search",
+    "page": "Page",
+    "results_count": { "one": "{{ count }} result for “{{ terms }}”", "other": "{{ count }} results for “{{ terms }}”" }
+  },
+  "events": {
+    "filter_label": "Filter dates",
+    "filter_all": "All",
+    "filter_events": "Events",
+    "filter_academy": "Academy",
+    "filter_free": "Spots available",
+    "type_event": "Event",
+    "type_academy": "Academy",
+    "status_open": "Spots available",
+    "status_few": "Few spots left",
+    "status_full": "Fully booked",
+    "status_cancelled": "Cancelled",
+    "capacity_label": "{{ booked }} of {{ capacity }} spots taken",
+    "empty": "New dates coming soon",
+    "register": "Sign up",
+    "full": "Fully booked",
+    "spots_left": "{{ count }} spots left"
+  },
+  "ranking": { "period_label": "Period", "month": "Month", "season": "Season", "all_time": "All time", "rank": "Rank", "name": "Name", "activities": "Activities", "points": "Points" },
+  "consent": {
+    "heading": "Load {{ service }}?",
+    "text": "Loading transfers data such as your IP address to {{ service }}, including to countries outside the EU.",
+    "load": "Load {{ service }}",
+    "remember": "Remember my choice",
+    "policy": "Privacy policy"
+  },
+  "forms": {
+    "optional": "optional",
+    "choose": "Please choose",
+    "required_note": "* Required",
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Please enter a valid email address.",
+      "consent": "Please accept the privacy policy.",
+      "summary": "Please check the highlighted fields."
+    }
+  },
+  "newsletter": { "email_label": "Your email address" },
+  "localization": { "language_label": "Language", "country_label": "Country/region", "update": "Update" },
+  "password": { "login": "Enter using password", "password": "Password", "enter": "Enter" },
+  "customer": {
+    "log_in": "Log in",
+    "log_out": "Log out",
+    "account": { "title": "My account", "welcome": "Hi {{ name }}!", "details": "Account details" },
+    "login": { "title": "Log in", "email": "Email", "password": "Password", "submit": "Log in", "forgot": "Forgot your password?", "guest": "Continue as guest", "guest_continue": "Continue as guest" },
+    "recover": { "title": "Reset your password", "submit": "Send link", "success": "We've sent you an email with a link." },
+    "register": { "title": "Create account", "first_name": "First name", "last_name": "Last name", "submit": "Create account" },
+    "activate": { "title": "Activate account", "confirm": "Confirm password", "submit": "Activate account", "decline": "Decline invitation" },
+    "reset": { "title": "Set a new password", "submit": "Save password" },
+    "orders": { "title": "Orders", "order": "Order", "date": "Date", "status": "Payment status", "total": "Total", "none": "You haven't placed any orders yet." },
+    "order": { "title": "Order {{ name }}", "date": "Placed on {{ date }}", "cancelled": "Cancelled on {{ date }}", "product": "Product", "quantity": "Quantity", "subtotal": "Subtotal", "total": "Total", "billing_address": "Billing address" },
+    "addresses": {
+      "title": "Addresses",
+      "view": "View addresses ({{ count }})",
+      "default": "Default address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "add": "Add a new address",
+      "company": "Company",
+      "address1": "Street and house number",
+      "zip": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone",
+      "set_default": "Set as default address"
+    }
+  }
+}

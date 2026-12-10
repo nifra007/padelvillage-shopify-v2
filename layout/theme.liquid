@@ -1,0 +1,98 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.pv_blue }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- liquid
+      assign page_title_full = page_title
+      if current_tags
+        assign page_title_full = page_title_full | append: ' – ' | append: current_tags.first
+      endif
+      if current_page != 1
+        assign page_title_full = page_title_full | append: ' – Seite ' | append: current_page
+      endif
+      unless page_title contains shop.name
+        assign page_title_full = page_title_full | append: ' | ' | append: shop.name
+      endunless
+    -%}
+    <title>{{ page_title_full | strip_html | escape }}</title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | strip_html | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    {%- unless settings.type_header_font.system? -%}
+      {{ settings.type_header_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+    {%- endunless -%}
+    {%- unless settings.type_body_font.system? -%}
+      {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+    {%- endunless -%}
+
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+
+    {% render 'structured-data' %}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}{% if settings.highlight_placeholders %} show-placeholders{% endif %}">
+    <a class="skip-link button" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main-content" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    <div class="toast" id="Toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+      window.theme = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }}
+        },
+        cartType: {{ settings.cart_type | json }},
+        embedsFollowConsent: {{ settings.embeds_follow_shopify_consent | json }},
+        highlightPlaceholders: {{ settings.highlight_placeholders | json }},
+        strings: {
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          added: {{ 'cart.added' | t | json }},
+          cartError: {{ 'cart.error' | t | json }},
+          required: {{ 'forms.errors.required' | t | json }},
+          email: {{ 'forms.errors.email' | t | json }},
+          consent: {{ 'forms.errors.consent' | t | json }},
+          formHasErrors: {{ 'forms.errors.summary' | t | json }},
+          eventsEmpty: {{ 'events.empty' | t | json }},
+          eventsRegister: {{ 'events.register' | t | json }},
+          eventsFull: {{ 'events.full' | t | json }},
+          eventsSpotsLeft: {{ 'events.spots_left' | t | json }}
+        }
+      };
+    </script>
+  </body>
+</html>

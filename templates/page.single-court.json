@@ -1,0 +1,394 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Single-Court, Duell 1 gegen 1]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Single-Court Soest",
+        "heading": "Single-Court in Soest – Padel 1 gegen 1",
+        "is_page_title": true,
+        "text": "<p>Kein vierter Mitspieler in Sicht? Auf dem Single-Court spielst du Padel zu zweit – im direkten 1-gegen-1 auf einem schmaleren Feld. Bei Padel Village stehen dafür gleich zwei Single-Courts bereit, nicht nur einer.</p>",
+        "button_1_label": "Zur Platzbuchung",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "single",
+            "text": "2 Single-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "single",
+            "text": "1 gegen 1"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Ohne Mitgliedschaft"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Rund um die Uhr"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Was einen Single-Court unterscheidet",
+        "text": "<p>Ein normaler Padel-Court ist <strong>10 × 20 Meter</strong> groß und auf das Doppel ausgelegt. Der Single-Court ist mit rund <strong>6 × 20 Metern</strong> deutlich schmaler – die Länge bleibt gleich, nur die Breite schrumpft. Aufschlag, Zählweise und Wandregeln sind identisch zum Doppel. Der Unterschied: Ohne Partner an deiner Seite deckst du das ganze Feld allein ab, jeder Ball gehört dir.</p>",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "single",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Schmaleres Feld",
+            "text": "<p>Rund 6 × 20 Meter statt 10 × 20 Meter – gleiche Länge, weniger Breite.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "bolt",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Direkter, intensiver",
+            "text": "<p>Jeder Ball gehört dir – mehr Laufarbeit, mehr Präzision, kein Abstimmen mit einem Partner.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "target",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Ideal zum Training",
+            "text": "<p>Wer jeden Ball selbst nehmen muss, verbessert Kondition und Ballkontrolle besonders schnell.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "2 Single-Courts statt nur einem",
+        "is_page_title": false,
+        "text": "<p>Die meisten Padelhallen bauen fast ausschließlich Doppel-Courts – Single-Courts sind die Ausnahme. Bei uns sind es gleich zwei. Das heißt: Du bist nicht darauf angewiesen, vier Leute zusammenzubekommen, und zwei Duelle können parallel laufen, statt dass ihr euch einen Platz teilen müsst.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Für wen sich der Single-Court lohnt",
+        "is_page_title": false,
+        "text": "<p>Perfekt, wenn ihr <strong>nur zu zweit</strong> seid und trotzdem spielen wollt – spontan nach Feierabend oder als feste Verabredung. Genauso beliebt ist der Single-Court als <strong>Trainingsform</strong>: Ambitionierte Spieler:innen nutzen das 1-gegen-1 gezielt, um an Technik, Beinarbeit und Ballkontrolle zu feilen, weil hier niemand einen Ball für dich mitnehmen kann.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "multicolumn_5": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "So buchst du deinen Single-Court",
+        "text": "<p>Auch auf dem Single-Court zahlst du pro Court, nicht pro Person – zu zweit geteilt bleibt Padel günstig.</p>",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": true,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Single-Court auswählen",
+            "text": "<p>Bei der Buchung wählst du gezielt einen der zwei Single-Courts statt eines Doppel-Courts.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Vorbeikommen & Schläger leihen",
+            "text": "<p>Falls du keine eigene Ausrüstung hast, bekommst du Schläger und Bälle direkt bei uns.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "1 gegen 1 spielen",
+            "text": "<p>Rund um die Uhr, ohne Mitgliedschaft und ohne Verpflichtungen – so oft du willst.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "faq_6": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen zum Single-Court",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Was ist ein Single-Court beim Padel?",
+            "answer": "<p>Ein schmaleres Spielfeld (ca. 6 × 20 Meter statt 10 × 20 Meter) für ein Duell zu zweit statt im klassischen Doppel. Die Grundregeln bleiben gleich, nur die Fläche pro Person ist größer.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Wie viele Single-Courts hat Padel Village?",
+            "answer": "<p>Zwei. Damit kannst du auch ohne vierten Mitspieler spontan zu zweit spielen – und es können zwei 1-gegen-1-Duelle gleichzeitig laufen.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Ist Single-Padel für Anfänger geeignet?",
+            "answer": "<p>Ja. Die Regeln sind identisch zum Doppel. Weil du das ganze Feld allein abdeckst, ist Single-Padel etwas anstrengender, aber genauso leicht zu verstehen.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich den Single-Court auch zum Training nutzen?",
+            "answer": "<p>Sehr gut sogar. Weil du jeden Ball selbst nehmen musst, verbessert 1-gegen-1 Kondition, Beinarbeit und Ballkontrolle schneller als eine Doppel-Runde.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ]
+    },
+    "multicolumn_7": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Das könnte dich auch interessieren",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Alle 4 Courts, Ablauf und Standort im Überblick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel spielen in Soest",
+            "text": "<p>In drei Schritten auf den Court – auch ohne Erfahrung.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-spielen-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Preise",
+            "text": "<p>Preis pro Court statt pro Person.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/preise"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Unsere Padelhalle",
+            "text": "<p>Ausstattung und Verleih im Detail.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padelhalle-soest"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_8": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Bereit fürs Duell zu zweit?",
+        "text": "<p>Sieh dir den aktuellen Stand zur Platzbuchung an und sichere dir einen unserer zwei Single-Courts.</p>",
+        "button_label": "Single-Court in Soest buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "multicolumn_2",
+    "rich_text_3",
+    "rich_text_4",
+    "multicolumn_5",
+    "faq_6",
+    "multicolumn_7",
+    "cta_box_8"
+  ]
+}

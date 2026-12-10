@@ -1,0 +1,24 @@
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }} section--pad-{{ s.padding }}" {{ section.shopify_attributes }}>
+  <div class="page-width page-width--narrow">
+    {%- if s.show_title -%}<h1 class="h1 page-title">{{ page.title }}</h1>{%- endif -%}
+    {%- if page.content != blank -%}
+      <div class="rte">{{ page.content }}</div>
+    {%- elsif s.empty_text != blank -%}
+      <div class="rte">{{ s.empty_text }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Seiteninhalt",
+  "class": "section-main-page",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "Seitentitel anzeigen", "default": true },
+    { "type": "richtext", "id": "empty_text", "label": "Text, wenn die Seite im Admin keinen Inhalt hat" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "select", "id": "padding", "label": "Abstand", "options": [ { "value": "small", "label": "Klein" }, { "value": "medium", "label": "Mittel" }, { "value": "large", "label": "Groß" } ], "default": "medium" }
+  ]
+}
+{% endschema %}

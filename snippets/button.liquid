@@ -1,0 +1,73 @@
+{%- comment -%}
+  Button / Link mit zentraler Buchungslogik.
+  Parameter:
+  - label (string, Pflicht)
+  - url (string): "/booking" (oder leer mit booking: true) → Buchungssystem-URL aus den Theme-Einstellungen
+  - style: 'primary' (Standard) | 'secondary' | 'link' | 'book'
+  - booking (bool): Link immer auf das Buchungssystem
+  - class (string): zusätzliche Klassen
+  - size: 'small' | 'large'
+  Solange die Buchungs-URL fehlt, zeigen Buchen-Buttons auf /pages/so-funktionierts und werden als Platzhalter markiert.
+{%- endcomment -%}
+{%- liquid
+  assign href = url
+  assign is_booking = false
+  if booking or url == '/booking' or url == 'booking'
+    assign is_booking = true
+  endif
+
+  assign missing_booking = false
+  if is_booking
+    if settings.booking_url != blank
+      assign href = settings.booking_url
+    else
+      assign href = '/pages/so-funktionierts'
+      assign missing_booking = true
+    endif
+  endif
+
+  assign is_external = false
+  if href contains '://'
+    unless href contains request.host
+      assign is_external = true
+    endunless
+  endif
+
+  assign new_tab = false
+  if is_external
+    if is_booking
+      assign new_tab = settings.booking_new_tab
+    else
+      assign new_tab = true
+    endif
+  endif
+
+  assign btn_style = style | default: 'primary'
+  if btn_style == 'link'
+    assign btn_class = 'link-arrow'
+  else
+    assign btn_class = 'button button--' | append: btn_style
+  endif
+  if size
+    assign btn_class = btn_class | append: ' button--' | append: size
+  endif
+  if missing_booking
+    assign btn_class = btn_class | append: ' is-placeholder-link'
+  endif
+-%}
+{%- if label != blank -%}
+  {%- if href != blank -%}
+    <a href="{{ href }}" class="{{ btn_class }}{% if class %} {{ class }}{% endif %}"
+      {%- if is_booking %} data-booking-link{% endif -%}
+      {%- if missing_booking %} title="[[PLATZHALTER: Buchungs-URL in den Theme-Einstellungen eintragen]]"{% endif -%}
+      {%- if new_tab %} target="_blank" rel="noopener"{% endif -%}
+    >
+      {%- if btn_style == 'book' %}{% render 'icon', name: 'calendar' %}{% endif -%}
+      <span>{{ label }}</span>
+      {%- if btn_style == 'link' %}{% render 'icon', name: 'arrow-right' %}{% endif -%}
+      {%- if new_tab %}<span class="visually-hidden"> {{ 'accessibility.new_window' | t }}</span>{% endif -%}
+    </a>
+  {%- else -%}
+    <span class="{{ btn_class }} is-disabled{% if class %} {{ class }}{% endif %}" aria-disabled="true"><span>{{ label }}</span></span>
+  {%- endif -%}
+{%- endif -%}

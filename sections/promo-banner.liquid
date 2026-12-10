@@ -1,0 +1,52 @@
+{%- liquid
+  assign s = section.settings
+  assign hide = false
+  if s.hide_on_gift_pages
+    if request.page_type == 'collection' and collection.handle == 'gutscheine'
+      assign hide = true
+    elsif request.page_type == 'product' and product.tags contains 'Gutschein'
+      assign hide = true
+    elsif request.page_type == 'product' and product.gift_card?
+      assign hide = true
+    elsif request.page_type == 'cart'
+      assign hide = true
+    endif
+  endif
+-%}
+{%- unless hide -%}
+  <section class="section section--pad-{{ s.padding }}" {{ section.shopify_attributes }}>
+    <div class="page-width">
+      <a href="{{ s.link }}" class="promo-banner color-{{ s.color_scheme }}">
+        <div class="promo-banner__media">
+          {% render 'media', image: s.image, ratio: 'landscape', placeholder: s.image_placeholder, sizes: '(min-width: 750px) 40vw, 100vw' %}
+        </div>
+        <div class="promo-banner__content">
+          {%- if s.eyebrow != blank -%}<p class="eyebrow">{% render 'icon', name: 'gift' %}{{ s.eyebrow }}</p>{%- endif -%}
+          <h2 class="h3">{{ s.heading }}</h2>
+          {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+          <span class="button button--primary"><span>{{ s.button_label }}</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Gutschein-Kachel",
+  "class": "section-promo-banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "text", "id": "image_placeholder", "label": "Motivbeschreibung", "default": "[[PLATZHALTER: Foto – Gutschein-Motiv Classic Hellblau]]" },
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Gutscheine" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Verschenke Padel" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Digital, sofort per E-Mail – für Freunde, Familie oder dein Team.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Gutscheine entdecken" },
+    { "type": "url", "id": "link", "label": "Link", "default": "/collections/all" },
+    { "type": "checkbox", "id": "hide_on_gift_pages", "label": "Auf Gutschein-Seiten und im Warenkorb ausblenden", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-3" },
+    { "type": "select", "id": "padding", "label": "Abstand", "options": [ { "value": "small", "label": "Klein" }, { "value": "medium", "label": "Mittel" }, { "value": "large", "label": "Groß" } ], "default": "small" }
+  ],
+  "presets": [ { "name": "Gutschein-Kachel" } ]
+}
+{% endschema %}

@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "rich_text_1": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Academy",
+        "heading": "Training anfragen",
+        "is_page_title": true,
+        "text": "<p>Sag uns, was dich interessiert – wir melden uns mit passenden Terminen bei dir.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "contact_form_2": {
+      "type": "contact-form",
+      "settings": {
+        "form_type": "training",
+        "eyebrow": "",
+        "heading": "Deine Anfrage",
+        "text": "",
+        "show_aside": true,
+        "button_label": "Anfrage senden",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "anfrage",
+        "success_text": "Danke! Wir melden uns mit passenden Terminen bei dir."
+      }
+    }
+  },
+  "order": [
+    "rich_text_1",
+    "contact_form_2"
+  ]
+}

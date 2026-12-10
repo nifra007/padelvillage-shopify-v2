@@ -1,0 +1,193 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "media_ratio": "square",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "eyebrow_1": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Wertgutschein"
+          }
+        },
+        "title_2": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_3": {
+          "type": "price",
+          "settings": {
+            "show_from_hint": false
+          }
+        },
+        "variant_picker_4": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "gift_card_recipient_5": {
+          "type": "gift_card_recipient",
+          "settings": {}
+        },
+        "buy_buttons_6": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_inquiry": false,
+            "inquiry_label": "Event anfragen",
+            "inquiry_url": "/pages/events-turniere"
+          }
+        },
+        "description_7": {
+          "type": "description",
+          "settings": {}
+        },
+        "collapsible_tab_8": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "So funktioniert's",
+            "icon": "sparkle",
+            "content": "<ol><li>Motiv und Betrag wählen, optional direkt an die beschenkte Person schicken.</li><li>Der Gutscheincode kommt per E-Mail – sofort oder zum gewünschten Datum.</li><li>Gutschein ausdrucken oder digital weitergeben und einlösen.</li></ol>",
+            "metafield_key": "",
+            "open": false
+          }
+        },
+        "collapsible_tab_9": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Einlösung",
+            "icon": "check",
+            "content": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>",
+            "metafield_key": "",
+            "open": false
+          }
+        },
+        "collapsible_tab_10": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Gültigkeit & Teileinlösung",
+            "icon": "calendar",
+            "content": "<p>Gültigkeit: [[PLATZHALTER: Gültigkeit, z. B. 3 Jahre gesetzlich]]</p><p>Teileinlösung: [[PLATZHALTER: Teileinlösung möglich ja/nein]]</p>",
+            "metafield_key": "",
+            "open": false
+          }
+        },
+        "collapsible_tab_11": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ausdrucken & Verschenken",
+            "icon": "gift",
+            "content": "<p>Mit dem Link in der E-Mail öffnest du deinen Gutschein im Padel-Village-Design – mit Code und QR-Code. Einfach ausdrucken oder digital weiterleiten.</p>",
+            "metafield_key": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow_1",
+        "title_2",
+        "price_3",
+        "variant_picker_4",
+        "gift_card_recipient_5",
+        "buy_buttons_6",
+        "description_7",
+        "collapsible_tab_8",
+        "collapsible_tab_9",
+        "collapsible_tab_10",
+        "collapsible_tab_11"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "So funktioniert's",
+        "text": "",
+        "header_alignment": "center",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "center",
+        "numbered": true,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Kaufen",
+            "text": "<p>Motiv und Betrag wählen – auf Wunsch direkt mit Empfänger-E-Mail und persönlicher Nachricht.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "E-Mail mit Code",
+            "text": "<p>Der Gutschein kommt sofort oder zum Wunschdatum per E-Mail – zum Ausdrucken oder Weiterleiten.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Einlösen",
+            "text": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "featured_collection_3": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Weitere Gutscheine",
+        "text": "",
+        "collection_handle": "gutscheine",
+        "limit": 8,
+        "layout": "carousel",
+        "columns": 4,
+        "link_label": "Alle Gutscheine",
+        "link_url": "/collections/gutscheine",
+        "color_scheme": "scheme-1",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "multicolumn_2",
+    "featured_collection_3"
+  ]
+}

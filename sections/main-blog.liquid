@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+<section class="section section--pad-medium" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    <header class="section-header">
+      <div class="section-header__titles">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h1 class="h1">{% if current_tags %}{{ current_tags.first }}{% else %}{{ s.heading | default: blog.title }}{% endif %}</h1>
+        {%- if s.text != blank -%}<div class="rte section-header__text">{{ s.text }}</div>{%- endif -%}
+      </div>
+    </header>
+    {%- if blog.all_tags.size > 0 -%}
+      <nav class="tag-nav" aria-label="{{ 'blogs.categories' | t }}">
+        <a href="{{ blog.url }}" class="chip{% unless current_tags %} is-active{% endunless %}"{% unless current_tags %} aria-current="page"{% endunless %}>{{ 'blogs.all' | t }}</a>
+        {%- for tag in blog.all_tags -%}
+          {%- assign is_current = false -%}
+          {%- if current_tags contains tag -%}{%- assign is_current = true -%}{%- endif -%}
+          <a href="{{ blog.url }}/tagged/{{ tag | handleize }}" class="chip{% if is_current %} is-active{% endif %}"{% if is_current %} aria-current="page"{% endif %}>{{ tag }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+    {%- paginate blog.articles by 9 -%}
+      {%- if blog.articles.size > 0 -%}
+        <ul class="grid grid--3-cols blog-grid" role="list">
+          {%- for article in blog.articles -%}
+            <li>{% render 'article-card', article: article %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <div class="empty-note">{% render 'icon', name: 'info' %}<p>{{ 'blogs.empty' | t }}</p></div>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "class": "section-main-blog",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Padel Blog" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Padel Blog – Neuigkeiten aus Soest" },
+    { "type": "richtext", "id": "text", "label": "Einleitung", "default": "<p>Regeln, Technik, Ausrüstung und Neuigkeiten rund um Padel Village in Soest.</p>" }
+  ]
+}
+{% endschema %}

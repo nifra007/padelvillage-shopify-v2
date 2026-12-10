@@ -1,0 +1,127 @@
+{
+  "sections": {
+    "rich_text_1": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Kontakt",
+        "heading": "Kontakt & Anfahrt",
+        "is_page_title": true,
+        "text": "<p>Besuche uns in Soest oder schreib uns eine Nachricht. Wir helfen dir gerne bei Fragen weiter.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "center",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "phone",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Telefon",
+            "text": "<p><a href=\"tel:+4915772939680\">+49 1577 2939680</a></p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "mail",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "E-Mail",
+            "text": "<p><a href=\"mailto:info@padelvillage.de\">info@padelvillage.de</a></p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "instagram",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Instagram",
+            "text": "<p><a href=\"https://www.instagram.com/padelvillagesoest/\">@padelvillagesoest</a></p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "contact_form_3": {
+      "type": "contact-form",
+      "settings": {
+        "form_type": "contact",
+        "eyebrow": "",
+        "heading": "Schreib uns eine Nachricht",
+        "text": "",
+        "show_aside": true,
+        "button_label": "Nachricht absenden",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "anfrage"
+      }
+    },
+    "location_4": {
+      "type": "location",
+      "settings": {
+        "eyebrow": "Anfahrt & Standort",
+        "heading": "So findest du uns",
+        "text": "",
+        "show_contact": true,
+        "show_map": true,
+        "button_label": "Court buchen",
+        "button_link": "/booking",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "anfahrt"
+      }
+    }
+  },
+  "order": [
+    "rich_text_1",
+    "multicolumn_2",
+    "contact_form_3",
+    "location_4"
+  ]
+}

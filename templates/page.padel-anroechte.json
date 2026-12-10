@@ -1,0 +1,250 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Halle Padel Village Soest]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Anröchte",
+        "heading": "Padel in Anröchte – Indoor spielen in Soest",
+        "is_page_title": true,
+        "text": "<p>Anröchte hat eine aktive Vereinssportlandschaft, aber noch keine eigene Padel-Halle. Über die A44 bist du in rund 20–22 Minuten bei Padel Village in Soest – vier moderne Indoor-Courts, ganzjährig bespielbar.</p>",
+        "button_1_label": "Court in Soest buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "ca. 20–22 Min. über die A44"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Indoor-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Für Vereinssportler"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Von Anröchte über die A44 nach Soest",
+        "is_page_title": false,
+        "text": "<p>Über die A44 (Anschlussstelle Erwitte/Anröchte bis Abfahrt Soest-Ost / B229) bist du in etwa 20–22 Minuten (rund 21 km) bei uns am Overweg 27, 59494 Soest.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Neue Racket-Option für den südlichen Kreis Soest",
+        "is_page_title": false,
+        "text": "<p>In Anröchte gibt es eine aktive Sport- und Tennis-Vereinslandschaft – aber bislang keine eigene Padel-Infrastruktur. Über die Autobahn ist Padel Village in Soest schnell erreichbar und wird so zur naheliegenden Ergänzung für Vereinssportler:innen und alle, die nach Feierabend spontan ein Match spielen wollen.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Ganzjährig, wetterunabhängig",
+        "is_page_title": false,
+        "text": "<p>In unserer <a href=\"/pages/indoor-padel-soest\">klimatisierten Indoor-Halle</a> spielst du unabhängig von Regen, Kälte oder Hitze. Schläger und Bälle leihst du bei Bedarf direkt vor Ort.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen aus Anröchte",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Wie weit ist Padel Village von Anröchte entfernt?",
+            "answer": "<p>Rund 20–22 Minuten mit dem Auto (ca. 21 km) über die A44 (Anschlussstelle Erwitte/Anröchte bis Abfahrt Soest-Ost / B229).</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Gibt es in Anröchte schon Padel-Angebote?",
+            "answer": "<p>Anröchte hat eine aktive Sport- und Tennis-Vereinslandschaft, aber keine eigene Padel-Infrastruktur. Die nächste Halle ist Padel Village in Soest.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ]
+    },
+    "multicolumn_6": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Mehr erfahren",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel im Kreis Soest",
+            "text": "<p>Die zentrale Halle für die ganze Region.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-kreis-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Courts, Ablauf und Standort im Überblick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel für Erwitte",
+            "text": "<p>Ebenfalls über die A44 gut erreichbar.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-erwitte"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel für Werl",
+            "text": "<p>Nur eine kurze Fahrt nach Soest.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-werl"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_7": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Aus Anröchte auf den Padel Court",
+        "text": "<p>Vier Indoor-Courts in Soest, ganzjährig bespielbar – ab [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]].</p>",
+        "button_label": "Jetzt Court in Soest buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "rich_text_3",
+    "rich_text_4",
+    "faq_5",
+    "multicolumn_6",
+    "cta_box_7"
+  ]
+}

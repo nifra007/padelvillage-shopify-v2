@@ -1,0 +1,54 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "interval": 5
+      },
+      "blocks": {
+        "a1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Gutscheine online kaufen – sofort per E-Mail",
+            "link": "/collections/gutscheine"
+          }
+        },
+        "a2": {
+          "type": "announcement",
+          "settings": {
+            "text": "24/7 geöffnet – online buchen, mit Code rein",
+            "link": "/pages/so-funktionierts"
+          }
+        },
+        "a3": {
+          "type": "announcement",
+          "settings": {
+            "text": "[[PLATZHALTER: aktuelle Aktion]]",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "sticky": true,
+        "book_label": "Court buchen",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

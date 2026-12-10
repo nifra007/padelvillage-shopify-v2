@@ -1,0 +1,16 @@
+<div class="section section--pad-{{ section.settings.padding }} color-{{ section.settings.color_scheme }}" {{ section.shopify_attributes }}>
+  <div class="page-width">{{ section.settings.custom_liquid }}</div>
+</div>
+
+{% schema %}
+{
+  "name": "Eigenes Liquid",
+  "class": "section-custom-liquid",
+  "settings": [
+    { "type": "liquid", "id": "custom_liquid", "label": "Liquid / HTML", "info": "Externe Einbettungen besser über die Sektion „Einbettung (mit Einwilligung)“." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "select", "id": "padding", "label": "Abstand", "options": [ { "value": "small", "label": "Klein" }, { "value": "medium", "label": "Mittel" }, { "value": "large", "label": "Groß" } ], "default": "medium" }
+  ],
+  "presets": [ { "name": "Eigenes Liquid" } ]
+}
+{% endschema %}

@@ -1,0 +1,250 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Halle Padel Village Soest]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Werl",
+        "heading": "Padel in Werl – Indoor spielen bei Padel Village in Soest",
+        "is_page_title": true,
+        "text": "<p>Werl und Soest liegen nur eine kurze Fahrt auseinander – ideal, um in einer modernen Indoor-Halle Padel zu spielen. Bei Padel Village erwarten dich vier Courts, Schlägerverleih und kostenlose Parkplätze.</p>",
+        "button_1_label": "Court in Soest buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Kurze Fahrt über die A44"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Indoor-Courts"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "racket",
+            "text": "Verleih vor Ort"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Von Werl in wenigen Minuten nach Soest",
+        "is_page_title": false,
+        "text": "<p>Über die A44 oder die Landstraße bist du zügig bei uns am Overweg 27, 59494 Soest. Perfekt für ein schnelles Match nach der Arbeit oder eine ausgiebige Wochenend-Session.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Ganzjährig, wetterunabhängig, komfortabel",
+        "is_page_title": false,
+        "text": "<p>In unserer <a href=\"/pages/indoor-padel-soest\">klimatisierten Halle</a> spielst du unabhängig von Regen, Kälte oder Hitze – mit Umkleiden, Duschen und Verleih vor Ort.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Für Einsteiger aus Werl",
+        "is_page_title": false,
+        "text": "<p>Noch nie gespielt? Zur Eröffnung starten unsere Schnupperkurse – du lernst Padel von Grund auf, die Ausrüstung stellen wir. Wie der Einstieg abläuft, liest du unter <a href=\"/pages/padel-spielen-soest\">Padel spielen in Soest</a>.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen aus Werl",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Wie weit ist es von Werl nach Padel Village?",
+            "answer": "<p>Nur wenige Minuten mit dem Auto Richtung Soest – über die A44 oder die Landstraße.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich ohne eigene Ausrüstung kommen?",
+            "answer": "<p>Ja, Schläger und Bälle leihst du direkt vor Ort.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ]
+    },
+    "multicolumn_6": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Mehr erfahren",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Courts, Ablauf und Standort im Überblick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel im Kreis Soest",
+            "text": "<p>Die zentrale Halle für die ganze Region.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-kreis-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Unsere Padelhalle",
+            "text": "<p>Ausstattung, Umkleiden und Verleih.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padelhalle-soest"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel für Lippstadt",
+            "text": "<p>Rund 20 Minuten über die B1.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-lippstadt"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_7": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Aus Werl schnell auf den Padel Court",
+        "text": "<p>Vier Indoor-Courts in Soest, ganzjährig bespielbar – ab [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]].</p>",
+        "button_label": "Jetzt Court in Soest buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "rich_text_3",
+    "rich_text_4",
+    "faq_5",
+    "multicolumn_6",
+    "cta_box_7"
+  ]
+}

@@ -1,0 +1,43 @@
+<section class="section section--pad-medium">
+  <div class="page-width page-width--narrow account">
+    <a href="{{ routes.account_url }}" class="link-back">{% render 'icon', name: 'chevron-left' %}{{ 'customer.account.title' | t }}</a>
+    <h1 class="h2">{{ 'customer.addresses.title' | t }}</h1>
+    {%- paginate customer.addresses by 10 -%}
+      <ul class="address-list" role="list">
+        {%- for address in customer.addresses -%}
+          <li class="location__card">
+            {%- if address == customer.default_address -%}<p class="eyebrow">{{ 'customer.addresses.default' | t }}</p>{%- endif -%}
+            {{ address | format_address }}
+            <details class="accordion">
+              <summary class="accordion__summary"><span>{{ 'customer.addresses.edit' | t }}</span>{% render 'icon', name: 'plus', class: 'accordion__icon' %}</summary>
+              <div class="accordion__content">
+                {%- form 'customer_address', address, class: 'form' -%}
+                  {% render 'address-fields', address: address, id: address.id %}
+                  <button type="submit" class="button button--primary button--small">{{ 'customer.addresses.save' | t }}</button>
+                {%- endform -%}
+                <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}">
+                  <input type="hidden" name="_method" value="delete">
+                  <button type="submit" class="link-button">{{ 'customer.addresses.delete' | t }}</button>
+                </form>
+              </div>
+            </details>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+    {%- endpaginate -%}
+    <details class="accordion">
+      <summary class="accordion__summary"><span>{{ 'customer.addresses.add' | t }}</span>{% render 'icon', name: 'plus', class: 'accordion__icon' %}</summary>
+      <div class="accordion__content">
+        {%- form 'customer_address', customer.new_address, class: 'form' -%}
+          {% render 'address-fields', address: form, id: 'new' %}
+          <button type="submit" class="button button--primary button--small">{{ 'customer.addresses.add' | t }}</button>
+        {%- endform -%}
+      </div>
+    </details>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Adressen", "settings": [] }
+{% endschema %}

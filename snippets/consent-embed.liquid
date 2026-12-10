@@ -1,0 +1,24 @@
+{%- comment -%}
+  Externe Einbettung erst nach Einwilligung (Zwei-Klick-Lösung).
+  Parameter: service ('google-maps' | 'instagram' | …), service_name, src (iframe-URL) oder html (Einbettungscode), title, ratio (CSS, z. B. '16 / 9'), text
+  Lädt automatisch, wenn die Shopify-Marketing-Einwilligung vorliegt (Theme-Einstellung) oder der Dienst zuvor freigegeben wurde.
+{%- endcomment -%}
+<div class="consent-embed" data-consent-embed data-service="{{ service }}" style="--embed-ratio: {{ ratio | default: '16 / 9' }}">
+  <template data-consent-template>
+    {%- if src != blank -%}
+      <iframe src="{{ src }}" title="{{ title | escape }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    {%- else -%}
+      {{ html }}
+    {%- endif -%}
+  </template>
+  <div class="consent-embed__notice">
+    {%- if service == 'google-maps' -%}{% render 'icon', name: 'map' %}{%- elsif service == 'instagram' -%}{% render 'icon', name: 'instagram' %}{%- else -%}{% render 'icon', name: 'shield' %}{%- endif -%}
+    <p class="h5">{{ 'consent.heading' | t: service: service_name }}</p>
+    <p class="consent-embed__text">{% if text != blank %}{{ text }}{% else %}{{ 'consent.text' | t: service: service_name }}{% endif %}</p>
+    <div class="button-row button-row--center">
+      <button type="button" class="button button--primary button--small" data-consent-accept>{{ 'consent.load' | t: service: service_name }}</button>
+      <label class="consent-embed__remember"><input type="checkbox" data-consent-remember checked> {{ 'consent.remember' | t }}</label>
+    </div>
+    <a class="consent-embed__policy" href="/policies/privacy-policy">{{ 'consent.policy' | t }}</a>
+  </div>
+</div>

@@ -1,0 +1,335 @@
+{%- liquid
+  assign s = section.settings
+  assign address = settings.street | append: ', ' | append: settings.zip | append: ' ' | append: settings.city
+  assign maps_query = address | url_encode
+  assign route_url = 'https://www.google.com/maps/dir/?api=1&destination=' | append: maps_query
+  assign embed_url = 'https://www.google.com/maps?q=' | append: maps_query | append: '&output=embed'
+-%}
+<section class="section color-{{ s.color_scheme }} section--pad-{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} {{ section.shopify_attributes }}>
+  <div class="page-width">
+    {% render 'section-header', eyebrow: s.eyebrow, heading: s.heading, text: s.text %}
+    <div class="location{% if s.show_map %} location--map{% endif %}">
+      <div class="location__info">
+        <div class="location__card">
+          <h3 class="h5">{% render 'icon', name: 'pin' %}{{ 'sections.location.address' | t }}</h3>
+          <p>{{ settings.company_name }}<br>{{ settings.street }}<br>{{ settings.zip }} {{ settings.city }}</p>
+          <a class="link-arrow" href="{{ route_url }}" target="_blank" rel="noopener"><span>{{ 'sections.location.route' | t }}</span>{% render 'icon', name: 'arrow-right' %}<span class="visually-hidden"> {{ 'accessibility.new_window' | t }}</span></a>
+        </div>
+        <div class="location__card">
+          <h3 class="h5">{% render 'icon', name: 'clock' %}{{ 'sections.location.hours' | t }}</h3>
+          <p><strong>{{ settings.opening_hours }}</strong></p>
+          {%- if settings.status_text != blank -%}<p class="pill">{{ settings.status_text }}</p>{%- endif -%}
+          {%- if s.hours_note != blank -%}<div class="rte">{{ s.hours_note }}</div>{%- endif -%}
+        </div>
+        {%- if s.show_contact -%}
+          <div class="location__card">
+            <h3 class="h5">{% render 'icon', name: 'phone' %}{{ 'sections.location.contact' | t }}</h3>
+            <p><a href="tel:{{ settings.phone_link }}">{{ settings.phone }}</a><br><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>
+          </div>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          <div class="location__card location__card--route" {{ block.shopify_attributes }}>
+            <h3 class="h5">{% render 'icon', name: block.settings.icon %}{{ block.settings.title }}</h3>
+            <div class="rte">{{ block.settings.text }}</div>
+          </div>
+        {%- endfor -%}
+        {%- if s.button_label != blank -%}
+          {% render 'button', label: s.button_label, url: s.button_link, style: 'book' %}
+        {%- endif -%}
+      </div>
+      {%- if s.show_map -%}
+        <div class="location__map">
+          {% render 'consent-embed', service: 'google-maps', service_name: 'Google Maps', src: embed_url, title: 'Karte: Padel Village Soest', ratio: '4 / 3' %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Standort & Anfahrt",
+  "class": "section-location",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Adresse, Öffnungszeiten und Kontakt kommen aus den Theme-Einstellungen (Padel Village – Fakten)."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Dachzeile",
+      "default": "Anfahrt & Standort"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "So findest du uns"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Einleitung"
+    },
+    {
+      "type": "richtext",
+      "id": "hours_note",
+      "label": "Hinweis Öffnungszeiten",
+      "default": "<p>Rund um die Uhr geöffnet. Buchung vorab online – mit deinem Zugangscode kommst du rein.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact",
+      "label": "Kontakt-Karte anzeigen",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_map",
+      "label": "Google Maps (nach Einwilligung) anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button – Text",
+      "default": "Court buchen"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button – Link",
+      "info": "/booking = Buchungssystem"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Abstand",
+      "options": [
+        {
+          "value": "small",
+          "label": "Klein"
+        },
+        {
+          "value": "medium",
+          "label": "Mittel"
+        },
+        {
+          "value": "large",
+          "label": "Groß"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anker-ID",
+      "default": "anfahrt"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "route",
+      "name": "Anfahrt",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "check",
+              "label": "Haken"
+            },
+            {
+              "value": "court",
+              "label": "Court"
+            },
+            {
+              "value": "single",
+              "label": "Single-Court"
+            },
+            {
+              "value": "clock",
+              "label": "Uhr"
+            },
+            {
+              "value": "calendar",
+              "label": "Kalender"
+            },
+            {
+              "value": "parking",
+              "label": "Parken"
+            },
+            {
+              "value": "racket",
+              "label": "Schläger"
+            },
+            {
+              "value": "ball",
+              "label": "Ball"
+            },
+            {
+              "value": "users",
+              "label": "Gruppe"
+            },
+            {
+              "value": "user",
+              "label": "Person"
+            },
+            {
+              "value": "climate",
+              "label": "Klima"
+            },
+            {
+              "value": "light",
+              "label": "Licht"
+            },
+            {
+              "value": "shower",
+              "label": "Dusche"
+            },
+            {
+              "value": "key",
+              "label": "Code/Schlüssel"
+            },
+            {
+              "value": "door",
+              "label": "Tür"
+            },
+            {
+              "value": "pin",
+              "label": "Standort"
+            },
+            {
+              "value": "car",
+              "label": "Auto"
+            },
+            {
+              "value": "train",
+              "label": "Bahn"
+            },
+            {
+              "value": "bike",
+              "label": "Fahrrad"
+            },
+            {
+              "value": "euro",
+              "label": "Preis"
+            },
+            {
+              "value": "kids",
+              "label": "Kinder"
+            },
+            {
+              "value": "trophy",
+              "label": "Pokal"
+            },
+            {
+              "value": "star",
+              "label": "Stern"
+            },
+            {
+              "value": "heart",
+              "label": "Herz"
+            },
+            {
+              "value": "bolt",
+              "label": "Blitz"
+            },
+            {
+              "value": "target",
+              "label": "Ziel"
+            },
+            {
+              "value": "smile",
+              "label": "Smiley"
+            },
+            {
+              "value": "gift",
+              "label": "Geschenk"
+            },
+            {
+              "value": "briefcase",
+              "label": "Business"
+            },
+            {
+              "value": "handshake",
+              "label": "Partner"
+            },
+            {
+              "value": "sparkle",
+              "label": "Highlight"
+            },
+            {
+              "value": "shield",
+              "label": "Schutz"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "mail",
+              "label": "E-Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            },
+            {
+              "value": "globe",
+              "label": "Web"
+            },
+            {
+              "value": "map",
+              "label": "Karte"
+            },
+            {
+              "value": "lock",
+              "label": "Schloss"
+            }
+          ],
+          "default": "car"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Mit dem Auto"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>[[PLATZHALTER: Anfahrt]]</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Standort & Anfahrt",
+      "settings": {
+        "button_link": "/booking"
+      }
+    }
+  ]
+}
+{% endschema %}

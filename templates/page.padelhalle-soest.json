@@ -1,0 +1,358 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Hallenübersicht mit allen 4 Courts]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padelhalle Soest",
+        "heading": "Die Padelhalle in Soest – modern, klimatisiert, ganzjährig",
+        "is_page_title": true,
+        "text": "<p>Padel Village wird deine Padelhalle in Soest: eine moderne Indoor-Anlage, in der du das ganze Jahr über bei besten Bedingungen spielst. Keine geschlossene Saison, keine Wetterausfälle – einfach ankommen und loslegen.</p>",
+        "button_1_label": "Court in der Padelhalle Soest buchen",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "climate",
+            "text": "Klimatisiert"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "light",
+            "text": "LED-Licht"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "shower",
+            "text": "Umkleiden & Duschen"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "icon": "racket",
+            "text": "Verleih vor Ort"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Ausstattung, die den Unterschied macht",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "single",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "4 vollverglaste Courts",
+            "text": "<p>Zwei Doppel- und zwei Single-Courts mit professionellem Belag.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "climate",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Klimatisierte Halle",
+            "text": "<p>Konstante Bedingungen zu jeder Jahreszeit – kein Hitzestau, keine Eiseskälte.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "light",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Moderne LED-Beleuchtung",
+            "text": "<p>Gleichmäßiges Licht ohne Schatten und ohne Blendung.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "shower",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Umkleiden & Duschen",
+            "text": "<p>Komfort vor und nach dem Match – direkt in der Halle.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_5": {
+          "type": "column",
+          "settings": {
+            "icon": "racket",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Schläger- & Ballverleih",
+            "text": "<p>Ohne eigene Ausrüstung starten: Leihschläger gibt es vor Ort.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_6": {
+          "type": "column",
+          "settings": {
+            "icon": "parking",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Kostenlose Parkplätze",
+            "text": "<p>Unmittelbar an der Halle – kein Parkplatzstress vor dem Spiel.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4",
+        "column_5",
+        "column_6"
+      ]
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Warum eine Indoor-Halle in Soest?",
+        "is_page_title": false,
+        "text": "<p>Outdoor-Padel klingt schön – bis der erste Regen kommt. In einer Indoor-Halle spielst du unabhängig von Wetter und Uhrzeit: früh morgens, spät abends, im Hochsommer wie im tiefsten Winter. Konstante Lichtverhältnisse und ein trockener, griffiger Belag sorgen für ein gleichbleibend hohes Spielniveau.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_4": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Für jedes Level und jeden Anlass",
+        "is_page_title": false,
+        "text": "<p>Unsere Padelhalle wird Treffpunkt für Einsteiger, Vereinsspieler, Firmenteams und Familien. Von der ersten Probestunde über Kinder- und Jugendtraining bis zum Firmenevent und Turnier findet hier jeder seinen Platz. Für Gruppen- und Eventanfragen erreichst du uns schon jetzt über das Kontaktformular.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_5": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen zur Padelhalle Soest",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Wie viele Courts hat die Padelhalle?",
+            "answer": "<p>Vier: zwei Doppel-Courts und zwei Single-Courts.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Ist die Halle beheizt bzw. klimatisiert?",
+            "answer": "<p>Ja, die Halle wird klimatisiert – im Winter angenehm warm, im Sommer angenehm kühl.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Gibt es Umkleiden und Duschen?",
+            "answer": "<p>Ja, moderne Umkleiden und Duschen stehen zur Verfügung.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ]
+    },
+    "multicolumn_6": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Mehr zur Anlage und zur Region",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel in Soest",
+            "text": "<p>Courts, Ablauf und Einstieg auf einen Blick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Indoor Padel in Soest",
+            "text": "<p>Spielen bei jedem Wetter, das ganze Jahr.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/indoor-padel-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Preise",
+            "text": "<p>Was Padel in Soest kosten wird.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/preise"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel im Kreis Soest",
+            "text": "<p>Zentral für Lippstadt, Werl und Umgebung.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-kreis-soest"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "cta_box_7": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Deine Padelhalle in Soest",
+        "text": "<p>Vier Courts, klimatisiert und ganzjährig bespielbar – ab [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]] am Overweg 27.</p>",
+        "button_label": "Jetzt Court reservieren",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "multicolumn_2",
+    "rich_text_3",
+    "rich_text_4",
+    "faq_5",
+    "multicolumn_6",
+    "cta_box_7"
+  ]
+}

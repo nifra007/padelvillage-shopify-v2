@@ -1,0 +1,16 @@
+<section class="section section--pad-medium">
+  <div class="page-width page-width--narrow account">
+    <h1 class="h2">{{ 'customer.activate.title' | t }}</h1>
+    {%- form 'activate_customer_password', class: 'form' -%}
+      {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field field--full"><label for="ActivatePassword">{{ 'customer.login.password' | t }}</label><input type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required></div>
+      <div class="field field--full"><label for="ActivatePasswordConfirm">{{ 'customer.activate.confirm' | t }}</label><input type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" autocomplete="new-password" required></div>
+      <button type="submit" class="button button--primary">{{ 'customer.activate.submit' | t }}</button>
+      <button type="submit" name="decline" class="button button--secondary">{{ 'customer.activate.decline' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Konto aktivieren", "settings": [] }
+{% endschema %}

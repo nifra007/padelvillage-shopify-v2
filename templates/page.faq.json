@@ -1,0 +1,208 @@
+{
+  "sections": {
+    "rich_text_1": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Hilfe",
+        "heading": "Häufige Fragen",
+        "is_page_title": true,
+        "text": "<p>Alles Wichtige zu Buchung, Halle, Preisen, Gutscheinen und Events. Deine Frage ist nicht dabei? <a href=\"/pages/kontakt\">Schreib uns.</a></p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_2": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "text": "",
+        "layout": "stacked",
+        "show_category_nav": true,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": "gutscheine"
+      },
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "title": "Buchung"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Wie buche ich einen Court?",
+            "answer": "<p>Online über unser Buchungssystem ([[PLATZHALTER: Name des Buchungssystems]]). Du wählst Doppel- oder Single-Court und dein Zeitfenster und bekommst danach deinen Zugangscode.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Brauche ich eine Mitgliedschaft?",
+            "answer": "<p>Nein. Aktuell ist keine Mitgliedschaft nötig und es gibt keinen Jahresbeitrag.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Wie kurzfristig kann ich buchen oder stornieren?",
+            "answer": "<p>[[PLATZHALTER: Buchungs- und Stornobedingungen]]</p>"
+          }
+        },
+        "category_5": {
+          "type": "category",
+          "settings": {
+            "title": "Vor Ort"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Wann ist die Halle geöffnet?",
+            "answer": "<p>Rund um die Uhr – Mo–So 0–24 Uhr. Mit deinem Zugangscode kommst du jederzeit hinein, ganz ohne Personal vor Ort.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Was muss ich mitbringen?",
+            "answer": "<p>Sportkleidung und saubere Hallenschuhe. Schläger und Bälle kannst du vor Ort leihen.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "Gibt es Umkleiden, Duschen und Parkplätze?",
+            "answer": "<p>Ja: Umkleiden und Duschen sind in der Halle, kostenlose Parkplätze direkt an der Halle.</p>"
+          }
+        },
+        "category_9": {
+          "type": "category",
+          "settings": {
+            "title": "Preise"
+          }
+        },
+        "question_10": {
+          "type": "question",
+          "settings": {
+            "question": "Zahle ich pro Person oder pro Court?",
+            "answer": "<p>Pro Court und Zeitfenster – der Preis wird unter den Spieler:innen geteilt (Doppel ÷ 4, Single ÷ 2).</p>"
+          }
+        },
+        "question_11": {
+          "type": "question",
+          "settings": {
+            "question": "Wann ist es am günstigsten?",
+            "answer": "<p>In den Nebenzeiten, vor allem vormittags und am frühen Nachmittag.</p>"
+          }
+        },
+        "question_12": {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet der Schlägerverleih?",
+            "answer": "<p>[[PLATZHALTER: Leihpreise]]</p>"
+          }
+        },
+        "category_13": {
+          "type": "category",
+          "settings": {
+            "title": "Gutscheine"
+          }
+        },
+        "question_14": {
+          "type": "question",
+          "settings": {
+            "question": "Wie bekomme ich meinen Gutschein?",
+            "answer": "<p>Digital per E-Mail – sofort nach dem Kauf oder zum gewünschten Versanddatum. Du kannst ihn ausdrucken oder weiterleiten.</p>"
+          }
+        },
+        "question_15": {
+          "type": "question",
+          "settings": {
+            "question": "Wie löse ich einen Gutschein ein?",
+            "answer": "<p>[[PLATZHALTER: Einlöseweg – z. B. Gutscheincode im Buchungssystem hinterlegen / Code per E-Mail einreichen und Guthaben im Buchungssystem bekommen / anderer Weg]]</p>"
+          }
+        },
+        "question_16": {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange ist ein Gutschein gültig?",
+            "answer": "<p>[[PLATZHALTER: Gültigkeit, z. B. 3 Jahre gesetzlich]]</p>"
+          }
+        },
+        "question_17": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich einen Gutschein in Teilen einlösen?",
+            "answer": "<p>[[PLATZHALTER: Teileinlösung möglich ja/nein]]</p>"
+          }
+        },
+        "category_18": {
+          "type": "category",
+          "settings": {
+            "title": "Events"
+          }
+        },
+        "question_19": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Events bietet ihr an?",
+            "answer": "<p>Geburtstage, Kindergeburtstage, Firmenevents / Teambuilding, Gruppenevents / JGA und Turniere.</p>"
+          }
+        },
+        "question_20": {
+          "type": "question",
+          "settings": {
+            "question": "Wie frage ich ein Event an?",
+            "answer": "<p>Über das <a href=\"/pages/events-turniere#anfrage\">Anfrageformular</a> oder direkt auf der jeweiligen Event-Seite.</p>"
+          }
+        },
+        "question_21": {
+          "type": "question",
+          "settings": {
+            "question": "Was passiert, wenn einzelne Personen absagen?",
+            "answer": "<p>[[PLATZHALTER: Regelung Absage einzelner Personen]]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "category_5",
+        "question_6",
+        "question_7",
+        "question_8",
+        "category_9",
+        "question_10",
+        "question_11",
+        "question_12",
+        "category_13",
+        "question_14",
+        "question_15",
+        "question_16",
+        "question_17",
+        "category_18",
+        "question_19",
+        "question_20",
+        "question_21"
+      ]
+    }
+  },
+  "order": [
+    "rich_text_1",
+    "faq_2"
+  ]
+}

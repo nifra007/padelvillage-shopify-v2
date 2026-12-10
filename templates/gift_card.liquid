@@ -1,0 +1,112 @@
+{%- layout none -%}
+{%- comment -%}
+  Druckbare Gutscheinseite für Shopify-Geschenkkarten im Padel-Village-Design:
+  Logo, Motiv, Betrag, Code, QR-Code, Einlösehinweis.
+{%- endcomment -%}
+{%- liquid
+  assign formatted_initial_value = gift_card.initial_value | money_without_trailing_zeros: gift_card.currency
+  assign formatted_balance = gift_card.balance | money_without_trailing_zeros: gift_card.currency
+-%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>{{ 'gift_card.page.title' | t: value: formatted_initial_value, shop: shop.name }}</title>
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  </head>
+  <body class="gift-card-page{% if settings.highlight_placeholders %} show-placeholders{% endif %}">
+    <main class="gift-card">
+      <header class="gift-card__header">
+        {% render 'logo', class: 'gift-card__logo' %}
+        <p class="eyebrow">{{ shop.name }}</p>
+      </header>
+
+      <div class="gift-card__card color-scheme-4">
+        <div class="gift-card__motif">
+          {%- if gift_card.product.featured_image -%}
+            {{ gift_card.product.featured_image | image_url: width: 900 | image_tag: alt: gift_card.product.title, loading: 'eager' }}
+          {%- else -%}
+            {% render 'logo', inverse: true, class: 'gift-card__motif-logo' %}
+          {%- endif -%}
+        </div>
+        <div class="gift-card__value">
+          <p class="gift-card__label">{{ 'gift_card.page.voucher' | t }}</p>
+          <p class="gift-card__amount">{{ formatted_initial_value }}</p>
+          {%- if gift_card.balance != gift_card.initial_value -%}
+            <p class="gift-card__balance">{{ 'gift_card.page.balance' | t: balance: formatted_balance }}</p>
+          {%- endif -%}
+          {%- if gift_card.enabled == false or gift_card.expired -%}
+            <p class="badge badge--muted">{% if gift_card.expired %}{{ 'gift_card.page.expired' | t: date: gift_card.expires_on }}{% else %}{{ 'gift_card.page.disabled' | t }}{% endif %}</p>
+          {%- elsif gift_card.expires_on -%}
+            <p class="gift-card__expiry">{{ 'gift_card.page.expires_on' | t: date: gift_card.expires_on }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if gift_card.recipient or gift_card.message != blank -%}
+        <section class="gift-card__message">
+          {%- if gift_card.recipient -%}
+            {%- assign recipient_name = gift_card.recipient.name | default: gift_card.recipient.email -%}
+            <p class="h5">{{ 'gift_card.page.for' | t: name: recipient_name }}</p>
+          {%- endif -%}
+          {%- if gift_card.message != blank -%}<blockquote>{{ gift_card.message | escape | newline_to_br }}</blockquote>{%- endif -%}
+        </section>
+      {%- endif -%}
+
+      <section class="gift-card__code-wrap">
+        <div>
+          <p class="gift-card__label">{{ 'gift_card.page.code_label' | t }}</p>
+          <p class="gift-card__code" id="GiftCardCode">{{ gift_card.code | format_code }}</p>
+          <button type="button" class="button button--secondary button--small no-print" data-copy="{{ gift_card.code | format_code }}">{{ 'gift_card.page.copy' | t }}</button>
+        </div>
+        <div class="gift-card__qr" id="GiftCardQr" data-identifier="{{ gift_card.qr_identifier }}" role="img" aria-label="{{ 'gift_card.page.qr' | t }}"></div>
+      </section>
+
+      <section class="gift-card__redeem rte">
+        <h2 class="h4">{{ 'gift_card.page.how_to_redeem' | t }}</h2>
+        {{ settings.voucher_redeem_text }}
+        <p><strong>{{ 'gift_card.page.validity' | t }}:</strong> {{ settings.voucher_validity }}</p>
+        <p><strong>{{ 'gift_card.page.partial' | t }}:</strong> {{ settings.voucher_partial }}</p>
+      </section>
+
+      <div class="button-row button-row--center no-print">
+        <button type="button" class="button button--primary" onclick="window.print()">{{ 'gift_card.page.print' | t }}</button>
+        {%- if gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}" class="button button--secondary">{{ 'gift_card.page.wallet' | t }}</a>
+        {%- endif -%}
+        <a href="{{ shop.url }}" class="button button--secondary">{{ 'gift_card.page.shop_link' | t }}</a>
+      </div>
+
+      <footer class="gift-card__footer">
+        <p>{{ settings.company_name }} · {{ settings.street }}, {{ settings.zip }} {{ settings.city }} · {{ settings.email }} · {{ settings.phone }}</p>
+      </footer>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var qr = document.getElementById('GiftCardQr');
+        if (qr && window.QRCode) {
+          new QRCode(qr, { text: qr.dataset.identifier, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M });
+        }
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!navigator.clipboard) return;
+            navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+              btn.textContent = {{ 'gift_card.page.copied' | t | json }};
+            });
+          });
+        });
+        document.querySelectorAll('.show-placeholders').forEach(function () {
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          var nodes = [];
+          while (walker.nextNode()) { if (/\[\[PLATZHALTER/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode); }
+          nodes.forEach(function (n) { var m = document.createElement('mark'); m.className = 'placeholder'; n.parentNode.replaceChild(m, n); m.appendChild(n); });
+        });
+      });
+    </script>
+  </body>
+</html>

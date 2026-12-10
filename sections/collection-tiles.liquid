@@ -1,0 +1,59 @@
+{%- assign s = section.settings -%}
+<section class="section color-{{ s.color_scheme }} section--pad-{{ s.padding }}" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    {% render 'section-header', eyebrow: s.eyebrow, heading: s.heading, text: s.text %}
+    <ul class="grid grid--{{ section.blocks.size | at_most: 4 }}-cols collection-tiles" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign tile_collection = b.collection
+          if tile_collection == blank and b.collection_handle != blank
+            assign tile_collection = collections[b.collection_handle]
+          endif
+          assign tile_image = b.image | default: tile_collection.featured_image
+          assign tile_title = b.title | default: tile_collection.title
+          assign tile_link = b.link | default: tile_collection.url
+        -%}
+        <li class="collection-tile" {{ block.shopify_attributes }}>
+          <a href="{{ tile_link }}" class="collection-tile__link">
+            {% render 'media', image: tile_image, ratio: 'portrait', placeholder: b.image_placeholder, sizes: '(min-width: 990px) 33vw, 100vw' %}
+            <span class="collection-tile__label">
+              <span class="h4">{{ tile_title }}</span>
+              {% render 'icon', name: 'arrow-right' %}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kollektions-Kacheln",
+  "class": "section-collection-tiles",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Entdecke mehr" },
+    { "type": "richtext", "id": "text", "label": "Einleitung" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema", "default": "scheme-1" },
+    { "type": "select", "id": "padding", "label": "Abstand", "options": [ { "value": "small", "label": "Klein" }, { "value": "medium", "label": "Mittel" }, { "value": "large", "label": "Groß" } ], "default": "medium" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Kachel",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Kollektion" },
+        { "type": "text", "id": "collection_handle", "label": "Kollektions-Handle (Ersatz)" },
+        { "type": "image_picker", "id": "image", "label": "Bild (überschreibt Kollektionsbild)" },
+        { "type": "text", "id": "image_placeholder", "label": "Motivbeschreibung", "default": "[[PLATZHALTER: Foto – Motiv]]" },
+        { "type": "text", "id": "title", "label": "Titel (überschreibt Kollektionstitel)" },
+        { "type": "url", "id": "link", "label": "Link (überschreibt Kollektion)" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kollektions-Kacheln", "blocks": [ { "type": "tile" }, { "type": "tile" }, { "type": "tile" } ] } ]
+}
+{% endschema %}

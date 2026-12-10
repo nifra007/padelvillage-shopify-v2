@@ -1,0 +1,15 @@
+{%- comment -%} Logo. Parameter: inverse (bool) für dunkle Flächen, class {%- endcomment -%}
+{%- liquid
+  if inverse
+    assign logo_img = settings.logo_inverse
+    assign fallback = 'logo-white.png'
+  else
+    assign logo_img = settings.logo
+    assign fallback = 'logo.png'
+  endif
+-%}
+{%- if logo_img != blank -%}
+  {{ logo_img | image_url: width: 600 | image_tag: class: class, alt: shop.name, widths: '150, 300, 450, 600', sizes: '200px', loading: 'eager' }}
+{%- else -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ shop.name | escape }}" class="{{ class }}" width="296" height="338" loading="eager">
+{%- endif -%}

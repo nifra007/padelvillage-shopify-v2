@@ -1,0 +1,281 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Team beim Firmenevent]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Business",
+        "heading": "Your Business @ Padel Village",
+        "is_page_title": true,
+        "text": "<p>Teamevents, Partnerschaften und Firmenfitness – Padel verbindet Menschen und Unternehmen in der Region.</p>",
+        "button_1_label": "Partner werden",
+        "button_1_link": "#anfrage",
+        "button_1_style": "primary",
+        "button_2_label": "Firmenevent ansehen",
+        "button_2_link": "/products/event-firmenevent",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "users",
+            "text": "Teambuilding"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "handshake",
+            "text": "Partnerschaften"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "briefcase",
+            "text": "Firmenfitness"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Warum Padel fürs Business?",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "users",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Teambuilding",
+            "text": "<p>Gemeinsames Spielen schafft ein aktives Erlebnis und fördert die Zusammenarbeit. Teams erleben gemeinsame Erfolgsmomente abseits des Alltags.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "smile",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Für alle etwas",
+            "text": "<p>Padel ist schnell verständlich und eignet sich für unterschiedliche Erfahrungsstufen – vom Azubi bis zur Geschäftsführung.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "handshake",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Networking",
+            "text": "<p>Bewegung, Wettbewerb und Austausch finden in einer Aktivität zusammen – ideal für Kund:innen-Events und Netzwerktreffen.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "multicolumn_3": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Unsere Partner",
+        "text": "<p>[[PLATZHALTER: Partner – Logos und Namen]]</p>",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 4,
+        "style": "plain",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": true,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Partner-Logo]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Partner-Logo]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Partner-Logo]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "[[PLATZHALTER: Partner-Logo]]",
+            "badge": "",
+            "title": "",
+            "text": "",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "multicolumn_4": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Firmenfitness",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "Alles zu Firmenfitness",
+        "link_url": "/pages/firmenfitness",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "check",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Wellpass",
+            "text": "<p>[[PLATZHALTER: Konditionen Wellpass – Kooperation bestätigt?]]</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/wellpass"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "check",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Epassi",
+            "text": "<p>[[PLATZHALTER: Konditionen Epassi – Kooperation bestätigt?]]</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/epassi"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    },
+    "contact_form_5": {
+      "type": "contact-form",
+      "settings": {
+        "form_type": "business",
+        "eyebrow": "",
+        "heading": "Partner werden",
+        "text": "<p>Firmenevent, Sponsoring oder Partnerschaft – schreib uns, wir melden uns.</p>",
+        "show_aside": true,
+        "button_label": "Anfrage senden",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": "anfrage"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "multicolumn_2",
+    "multicolumn_3",
+    "multicolumn_4",
+    "contact_form_5"
+  ]
+}

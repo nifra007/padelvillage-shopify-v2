@@ -1,0 +1,361 @@
+{%- liquid
+  assign s = section.settings
+  assign bullets = section.blocks | where: 'type', 'bullet'
+-%}
+<section class="section color-{{ s.color_scheme }} section--pad-{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} {{ section.shopify_attributes }}>
+  <div class="page-width image-with-text image-with-text--{{ s.image_position }}">
+    <div class="image-with-text__media">
+      {% render 'media', image: s.image, ratio: s.image_ratio, placeholder: s.image_placeholder, sizes: '(min-width: 990px) 50vw, 100vw' %}
+    </div>
+    <div class="image-with-text__content">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+      {%- if bullets.size > 0 -%}
+        <ul class="icon-list" role="list">
+          {%- for block in bullets -%}
+            <li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<span>{{ block.settings.text }}</span></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.button_1_label != blank or s.button_2_label != blank -%}
+        <div class="button-row">
+          {% render 'button', label: s.button_1_label, url: s.button_1_link, style: s.button_1_style %}
+          {% render 'button', label: s.button_2_label, url: s.button_2_link, style: 'secondary' %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bild mit Text",
+  "class": "section-image-with-text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Bild"
+    },
+    {
+      "type": "text",
+      "id": "image_placeholder",
+      "label": "Motivbeschreibung (solange kein Bild gewählt ist)",
+      "default": "[[PLATZHALTER: Foto – Motiv]]"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Bildposition",
+      "options": [
+        {
+          "value": "left",
+          "label": "Links"
+        },
+        {
+          "value": "right",
+          "label": "Rechts"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Bildformat",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "Wie Bild"
+        },
+        {
+          "value": "square",
+          "label": "Quadratisch"
+        },
+        {
+          "value": "portrait",
+          "label": "Hochformat"
+        },
+        {
+          "value": "landscape",
+          "label": "Querformat"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Dachzeile"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Bild mit Text"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Text</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Button 1 – Text"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Button 1 – Link",
+      "info": "/booking = Buchungssystem"
+    },
+    {
+      "type": "select",
+      "id": "button_1_style",
+      "label": "Button 1 – Stil",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primär"
+        },
+        {
+          "value": "book",
+          "label": "Buchen"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Button 2 – Text"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 – Link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Abstand",
+      "options": [
+        {
+          "value": "small",
+          "label": "Klein"
+        },
+        {
+          "value": "medium",
+          "label": "Mittel"
+        },
+        {
+          "value": "large",
+          "label": "Groß"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anker-ID (für Links wie #kids)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Stichpunkt",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "check",
+              "label": "Haken"
+            },
+            {
+              "value": "court",
+              "label": "Court"
+            },
+            {
+              "value": "single",
+              "label": "Single-Court"
+            },
+            {
+              "value": "clock",
+              "label": "Uhr"
+            },
+            {
+              "value": "calendar",
+              "label": "Kalender"
+            },
+            {
+              "value": "parking",
+              "label": "Parken"
+            },
+            {
+              "value": "racket",
+              "label": "Schläger"
+            },
+            {
+              "value": "ball",
+              "label": "Ball"
+            },
+            {
+              "value": "users",
+              "label": "Gruppe"
+            },
+            {
+              "value": "user",
+              "label": "Person"
+            },
+            {
+              "value": "climate",
+              "label": "Klima"
+            },
+            {
+              "value": "light",
+              "label": "Licht"
+            },
+            {
+              "value": "shower",
+              "label": "Dusche"
+            },
+            {
+              "value": "key",
+              "label": "Code/Schlüssel"
+            },
+            {
+              "value": "door",
+              "label": "Tür"
+            },
+            {
+              "value": "pin",
+              "label": "Standort"
+            },
+            {
+              "value": "car",
+              "label": "Auto"
+            },
+            {
+              "value": "train",
+              "label": "Bahn"
+            },
+            {
+              "value": "bike",
+              "label": "Fahrrad"
+            },
+            {
+              "value": "euro",
+              "label": "Preis"
+            },
+            {
+              "value": "kids",
+              "label": "Kinder"
+            },
+            {
+              "value": "trophy",
+              "label": "Pokal"
+            },
+            {
+              "value": "star",
+              "label": "Stern"
+            },
+            {
+              "value": "heart",
+              "label": "Herz"
+            },
+            {
+              "value": "bolt",
+              "label": "Blitz"
+            },
+            {
+              "value": "target",
+              "label": "Ziel"
+            },
+            {
+              "value": "smile",
+              "label": "Smiley"
+            },
+            {
+              "value": "gift",
+              "label": "Geschenk"
+            },
+            {
+              "value": "briefcase",
+              "label": "Business"
+            },
+            {
+              "value": "handshake",
+              "label": "Partner"
+            },
+            {
+              "value": "sparkle",
+              "label": "Highlight"
+            },
+            {
+              "value": "shield",
+              "label": "Schutz"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "mail",
+              "label": "E-Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            },
+            {
+              "value": "globe",
+              "label": "Web"
+            },
+            {
+              "value": "map",
+              "label": "Karte"
+            },
+            {
+              "value": "lock",
+              "label": "Schloss"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Stichpunkt"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bild mit Text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,145 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "media_ratio": "square",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "eyebrow_1": {
+          "type": "eyebrow",
+          "settings": {
+            "text": "Event"
+          }
+        },
+        "title_2": {
+          "type": "title",
+          "settings": {}
+        },
+        "short_info_3": {
+          "type": "short_info",
+          "settings": {
+            "duration": "[[PLATZHALTER: Dauer]]",
+            "courts": "[[PLATZHALTER: Courts]]",
+            "persons": "[[PLATZHALTER: Personen]]"
+          }
+        },
+        "price_4": {
+          "type": "price",
+          "settings": {
+            "show_from_hint": true
+          }
+        },
+        "variant_picker_5": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "buy_buttons_6": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": false,
+            "show_inquiry": true,
+            "inquiry_label": "Event anfragen",
+            "inquiry_url": "/pages/events-turniere"
+          }
+        },
+        "text_7": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Terminwahl: [[PLATZHALTER: Buchungskalender-App oder Terminabstimmung per E-Mail]]</p>"
+          }
+        },
+        "description_8": {
+          "type": "description",
+          "settings": {}
+        },
+        "collapsible_tab_9": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Das erwartet euch",
+            "icon": "sparkle",
+            "content": "<p>[[PLATZHALTER: Das erwartet euch]]</p>",
+            "metafield_key": "custom.event_expect",
+            "open": true
+          }
+        },
+        "collapsible_tab_10": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "So läuft euer Event ab",
+            "icon": "calendar",
+            "content": "<p>[[PLATZHALTER: Ablauf des Events]]</p>",
+            "metafield_key": "custom.event_flow",
+            "open": false
+          }
+        },
+        "collapsible_tab_11": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Euer Weg zur Buchung",
+            "icon": "check",
+            "content": "<p>[[PLATZHALTER: Weg zur Buchung]]</p>",
+            "metafield_key": "custom.event_booking",
+            "open": false
+          }
+        },
+        "collapsible_tab_12": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Stornierung & Verschiebung",
+            "icon": "shield",
+            "content": "<p>[[PLATZHALTER: Stornierung & Verschiebung]]</p>",
+            "metafield_key": "custom.event_cancellation",
+            "open": false
+          }
+        },
+        "collapsible_tab_13": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Absage einzelner Personen",
+            "icon": "users",
+            "content": "<p>[[PLATZHALTER: Absage einzelner Personen]]</p>",
+            "metafield_key": "custom.event_absence",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow_1",
+        "title_2",
+        "short_info_3",
+        "price_4",
+        "variant_picker_5",
+        "buy_buttons_6",
+        "text_7",
+        "description_8",
+        "collapsible_tab_9",
+        "collapsible_tab_10",
+        "collapsible_tab_11",
+        "collapsible_tab_12",
+        "collapsible_tab_13"
+      ]
+    },
+    "featured_collection_2": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Weitere Events",
+        "text": "",
+        "collection_handle": "events",
+        "limit": 8,
+        "layout": "carousel",
+        "columns": 4,
+        "link_label": "Alle Events",
+        "link_url": "/collections/events",
+        "color_scheme": "scheme-1",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "featured_collection_2"
+  ]
+}

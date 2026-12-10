@@ -1,0 +1,166 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Siegerehrung bei einem Turnier]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Events",
+        "heading": "Events & Turniere",
+        "is_page_title": true,
+        "text": "<p>Vom Firmenevent bis zum Turnier: Bei uns wird aus jedem Anlass ein Match.</p>",
+        "button_1_label": "Event anfragen",
+        "button_1_link": "#anfrage",
+        "button_1_style": "primary",
+        "button_2_label": "Alle Events",
+        "button_2_link": "/collections/events",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "trophy",
+            "text": "Turniere"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "gift",
+            "text": "Geburtstage"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "briefcase",
+            "text": "Firmenevents"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
+    },
+    "rich_text_2": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Gemeinsam spielen, gemeinsam feiern",
+        "is_page_title": false,
+        "text": "<p>Padel ist ein sozialer Sport – perfekt für Gruppen. Ob Geburtstag, Teambuilding oder Turnier: Wir stellen Courts, Schläger und Bälle, ihr bringt die gute Laune mit.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "multicolumn_3": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "Wettkampf",
+        "heading": "Turniere",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "trophy",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Turnierformate",
+            "text": "<p>[[PLATZHALTER: Turnierformate – GPS, DPV-Portal]]</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "calendar",
+            "image_placeholder": "",
+            "badge": "[[PLATZHALTER: Datum]]",
+            "title": "Nächstes Turnier",
+            "text": "<p>[[PLATZHALTER: Nächstes Turnier – Name, Format, Anmeldung]]</p>",
+            "price": "",
+            "link_label": "Alle Termine",
+            "link": "/pages/termine"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    },
+    "featured_collection_4": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Event-Formate",
+        "heading": "Euer Anlass",
+        "text": "<p>Geburtstag, Firmenevent, Gruppenevent / JGA oder Kindergeburtstag – mit Staffelpreisen nach Personenzahl.</p>",
+        "collection_handle": "events",
+        "limit": 8,
+        "layout": "carousel",
+        "columns": 4,
+        "link_label": "Alle Events",
+        "link_url": "/collections/events",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "empty_text": "[[PLATZHALTER: Event-Produkte anlegen]]"
+      }
+    },
+    "contact_form_5": {
+      "type": "contact-form",
+      "settings": {
+        "form_type": "event",
+        "eyebrow": "",
+        "heading": "Event anfragen",
+        "text": "<p>Erzähl uns von eurem Anlass – wir melden uns mit einem Vorschlag.</p>",
+        "show_aside": true,
+        "button_label": "Anfrage senden",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": "anfrage",
+        "success_text": "Danke für eure Anfrage! Wir melden uns schnellstmöglich mit einem Vorschlag."
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "rich_text_2",
+    "multicolumn_3",
+    "featured_collection_4",
+    "contact_form_5"
+  ]
+}

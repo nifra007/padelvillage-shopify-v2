@@ -1,0 +1,33 @@
+{%- comment -%}
+  Shopify-Standardfelder für Geschenkkarten-Empfänger (Shopify verschickt die Karte an die Empfänger-E-Mail).
+  Parameter: product, form_id, section_id
+{%- endcomment -%}
+{%- assign rid = 'Recipient-' | append: section_id -%}
+<fieldset class="gift-recipient" data-gift-recipient>
+  <legend class="visually-hidden">{{ 'gift_card.recipient.legend' | t }}</legend>
+  <label class="field__check gift-recipient__toggle" for="{{ rid }}-checkbox">
+    <input type="checkbox" id="{{ rid }}-checkbox" name="properties[__shopify_send_gift_card_to_customer]" value="on" form="{{ form_id }}" data-recipient-toggle>
+    <span>{{ 'gift_card.recipient.checkbox' | t }}</span>
+  </label>
+  <div class="gift-recipient__fields" data-recipient-fields hidden>
+    <div class="field field--full">
+      <label for="{{ rid }}-email">{{ 'gift_card.recipient.email' | t }} <span aria-hidden="true">*</span></label>
+      <input id="{{ rid }}-email" type="email" name="properties[Recipient email]" form="{{ form_id }}" autocomplete="off" placeholder="name@beispiel.de" disabled required>
+    </div>
+    <div class="field field--full">
+      <label for="{{ rid }}-name">{{ 'gift_card.recipient.name' | t }} <span class="field__optional">({{ 'forms.optional' | t }})</span></label>
+      <input id="{{ rid }}-name" type="text" name="properties[Recipient name]" form="{{ form_id }}" autocomplete="off" disabled>
+    </div>
+    <div class="field field--full">
+      <label for="{{ rid }}-message">{{ 'gift_card.recipient.message' | t }} <span class="field__optional">({{ 'forms.optional' | t }})</span></label>
+      <textarea id="{{ rid }}-message" name="properties[Message]" form="{{ form_id }}" rows="3" maxlength="200" disabled></textarea>
+      <p class="field__help">{{ 'gift_card.recipient.message_help' | t }}</p>
+    </div>
+    <div class="field field--full">
+      <label for="{{ rid }}-date">{{ 'gift_card.recipient.send_on' | t }} <span class="field__optional">({{ 'forms.optional' | t }})</span></label>
+      <input id="{{ rid }}-date" type="date" name="properties[Send on]" form="{{ form_id }}" pattern="\d{4}-\d{2}-\d{2}" disabled data-recipient-date>
+      <p class="field__help">{{ 'gift_card.recipient.send_on_help' | t }}</p>
+    </div>
+    <input type="hidden" name="properties[__shopify_offset]" value="" form="{{ form_id }}" disabled data-recipient-offset>
+  </div>
+</fieldset>

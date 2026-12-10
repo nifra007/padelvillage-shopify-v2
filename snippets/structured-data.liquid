@@ -1,0 +1,116 @@
+{%- comment -%}
+  Strukturierte Daten (JSON-LD):
+  - SportsActivityLocation (LocalBusiness) auf Startseite, Standort-, Kontakt- und Regionalseiten
+  - Product auf Produktseiten (Gutscheine, Events)
+  - BlogPosting auf Artikelseiten
+  FAQPage wird direkt von der FAQ-Sektion ausgegeben.
+{%- endcomment -%}
+{%- liquid
+  assign show_business = false
+  if settings.enable_local_business_schema
+    if request.page_type == 'index'
+      assign show_business = true
+    elsif request.page_type == 'page'
+      assign business_pages = 'padel-village-soest,kontakt,padel-soest,padelhalle-soest,indoor-padel-soest,padel-spielen-soest,padel-kreis-soest,padel-lippstadt,padel-werl,padel-bad-sassendorf,padel-moehnesee,padel-erwitte,padel-anroechte,padel-warstein,single-court,preise,die-halle' | split: ','
+      if business_pages contains page.handle
+        assign show_business = true
+      endif
+    endif
+  endif
+  if settings.logo != blank
+    assign logo_src = settings.logo | image_url: width: 600 | prepend: 'https:'
+  else
+    assign logo_src = 'logo.png' | asset_url | prepend: 'https:'
+  endif
+-%}
+{%- if show_business -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["SportsActivityLocation", "LocalBusiness"],
+      "@id": {{ request.origin | append: '/#business' | json }},
+      "name": {{ settings.business_name | json }},
+      "legalName": {{ settings.company_name | json }},
+      "url": {{ request.origin | json }},
+      "logo": {{ logo_src | json }},
+      "image": {{ 'og-image.png' | asset_url | prepend: 'https:' | json }},
+      "telephone": {{ settings.phone_link | json }},
+      "email": {{ settings.email | json }},
+      "priceRange": {{ settings.schema_price_range | json }},
+      "sport": "Padel",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ settings.street | json }},
+        "postalCode": {{ settings.zip | json }},
+        "addressLocality": {{ settings.city | json }},
+        "addressRegion": "Nordrhein-Westfalen",
+        "addressCountry": "DE"
+      },
+      {%- if settings.geo_lat != blank and settings.geo_lng != blank -%}
+      "geo": { "@type": "GeoCoordinates", "latitude": {{ settings.geo_lat | json }}, "longitude": {{ settings.geo_lng | json }} },
+      {%- endif -%}
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }],
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "4 Indoor-Courts (2 Doppel, 2 Single)", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Klimatisiert", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Umkleiden und Duschen", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Schläger- und Ballverleih", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Kostenlose Parkplätze", "value": true }
+      ],
+      "sameAs": [{{ settings.instagram_url | json }}]
+    }
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'product' -%}
+  {%- liquid
+    assign current_variant = product.selected_or_first_available_variant
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "url": {{ request.origin | append: product.url | json }},
+      {%- if product.featured_media -%}
+      "image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],
+      {%- endif -%}
+      "description": {{ product.description | strip_html | strip | truncate: 500 | json }},
+      "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+      {%- if current_variant.sku != blank -%}"sku": {{ current_variant.sku | json }},{%- endif -%}
+      "offers": [
+        {%- for variant in product.variants -%}
+          {
+            "@type": "Offer",
+            "name": {{ variant.title | json }},
+            "availability": "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+            "price": {{ variant.price | divided_by: 100.00 | json }},
+            "priceCurrency": {{ cart.currency.iso_code | json }},
+            "url": {{ request.origin | append: variant.url | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'article' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ article.title | truncate: 110 | json }},
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      "author": { "@type": "Person", "name": {{ article.author | json }} },
+      "publisher": { "@type": "Organization", "name": {{ shop.name | json }}, "logo": { "@type": "ImageObject", "url": {{ logo_src | json }} } },
+      {%- if article.image -%}"image": [{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+      "mainEntityOfPage": {{ request.origin | append: article.url | json }}
+    }
+  </script>
+{%- endif -%}

@@ -1,0 +1,464 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="section color-{{ s.color_scheme }} section--pad-{{ s.padding }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} {{ section.shopify_attributes }}>
+  <div class="page-width">
+    {% render 'section-header', eyebrow: s.eyebrow, heading: s.heading, text: s.text, align: s.header_alignment, link_label: s.link_label, link_url: s.link_url %}
+    <ul class="grid grid--{{ s.columns_desktop }}-cols multicolumn multicolumn--{{ s.style }} multicolumn--align-{{ s.alignment }}{% if s.numbered %} multicolumn--numbered{% endif %}" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="multicolumn__item" {{ block.shopify_attributes }}>
+          {%- if s.show_images -%}
+            {% render 'media', image: b.image, ratio: s.image_ratio, placeholder: b.image_placeholder, sizes: '(min-width: 990px) 33vw, 100vw', class: 'multicolumn__media' %}
+          {%- elsif b.icon != 'none' and s.numbered == false -%}
+            <span class="multicolumn__icon">{% render 'icon', name: b.icon %}</span>
+          {%- endif -%}
+          <div class="multicolumn__body">
+            {%- if b.badge != blank -%}<p class="eyebrow">{{ b.badge }}</p>{%- endif -%}
+            {%- if b.title != blank -%}<h3 class="multicolumn__title h4">{{ b.title }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<div class="rte">{{ b.text }}</div>{%- endif -%}
+            {%- if b.price != blank -%}<p class="multicolumn__price">{{ b.price }}</p>{%- endif -%}
+            {%- if b.link_label != blank -%}
+              {% render 'button', label: b.link_label, url: b.link, style: 'link' %}
+            {%- elsif b.link != blank -%}
+              <a href="{{ b.link }}" class="multicolumn__cover-link" aria-label="{{ b.title | escape }}"></a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.button_label != blank -%}
+      <div class="button-row button-row--center section-footer-cta">
+        {% render 'button', label: s.button_label, url: s.button_link, style: s.button_style %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kacheln / Spalten",
+  "class": "section-multicolumn",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Dachzeile"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Kacheln"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Einleitung"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Ausrichtung Kopf",
+      "options": [
+        {
+          "value": "left",
+          "label": "Links"
+        },
+        {
+          "value": "center",
+          "label": "Mittig"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link im Kopf – Text"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link im Kopf – Ziel"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Spalten Desktop",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Stil",
+      "options": [
+        {
+          "value": "cards",
+          "label": "Karten"
+        },
+        {
+          "value": "plain",
+          "label": "Ohne Rahmen"
+        },
+        {
+          "value": "outline",
+          "label": "Umrandet"
+        }
+      ],
+      "default": "cards"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Textausrichtung",
+      "options": [
+        {
+          "value": "left",
+          "label": "Links"
+        },
+        {
+          "value": "center",
+          "label": "Mittig"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "numbered",
+      "label": "Nummeriert (Schritte)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_images",
+      "label": "Bilder statt Icons",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Bildformat",
+      "options": [
+        {
+          "value": "square",
+          "label": "Quadratisch"
+        },
+        {
+          "value": "portrait",
+          "label": "Hochformat"
+        },
+        {
+          "value": "landscape",
+          "label": "Querformat"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button unten – Text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button unten – Link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button unten – Stil",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primär"
+        },
+        {
+          "value": "secondary",
+          "label": "Sekundär"
+        },
+        {
+          "value": "book",
+          "label": "Buchen"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Abstand",
+      "options": [
+        {
+          "value": "small",
+          "label": "Klein"
+        },
+        {
+          "value": "medium",
+          "label": "Mittel"
+        },
+        {
+          "value": "large",
+          "label": "Groß"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anker-ID"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Kachel",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "Kein Icon"
+            },
+            {
+              "value": "check",
+              "label": "Haken"
+            },
+            {
+              "value": "court",
+              "label": "Court"
+            },
+            {
+              "value": "single",
+              "label": "Single-Court"
+            },
+            {
+              "value": "clock",
+              "label": "Uhr"
+            },
+            {
+              "value": "calendar",
+              "label": "Kalender"
+            },
+            {
+              "value": "parking",
+              "label": "Parken"
+            },
+            {
+              "value": "racket",
+              "label": "Schläger"
+            },
+            {
+              "value": "ball",
+              "label": "Ball"
+            },
+            {
+              "value": "users",
+              "label": "Gruppe"
+            },
+            {
+              "value": "user",
+              "label": "Person"
+            },
+            {
+              "value": "climate",
+              "label": "Klima"
+            },
+            {
+              "value": "light",
+              "label": "Licht"
+            },
+            {
+              "value": "shower",
+              "label": "Dusche"
+            },
+            {
+              "value": "key",
+              "label": "Code/Schlüssel"
+            },
+            {
+              "value": "door",
+              "label": "Tür"
+            },
+            {
+              "value": "pin",
+              "label": "Standort"
+            },
+            {
+              "value": "car",
+              "label": "Auto"
+            },
+            {
+              "value": "train",
+              "label": "Bahn"
+            },
+            {
+              "value": "bike",
+              "label": "Fahrrad"
+            },
+            {
+              "value": "euro",
+              "label": "Preis"
+            },
+            {
+              "value": "kids",
+              "label": "Kinder"
+            },
+            {
+              "value": "trophy",
+              "label": "Pokal"
+            },
+            {
+              "value": "star",
+              "label": "Stern"
+            },
+            {
+              "value": "heart",
+              "label": "Herz"
+            },
+            {
+              "value": "bolt",
+              "label": "Blitz"
+            },
+            {
+              "value": "target",
+              "label": "Ziel"
+            },
+            {
+              "value": "smile",
+              "label": "Smiley"
+            },
+            {
+              "value": "gift",
+              "label": "Geschenk"
+            },
+            {
+              "value": "briefcase",
+              "label": "Business"
+            },
+            {
+              "value": "handshake",
+              "label": "Partner"
+            },
+            {
+              "value": "sparkle",
+              "label": "Highlight"
+            },
+            {
+              "value": "shield",
+              "label": "Schutz"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "mail",
+              "label": "E-Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            },
+            {
+              "value": "globe",
+              "label": "Web"
+            },
+            {
+              "value": "map",
+              "label": "Karte"
+            },
+            {
+              "value": "lock",
+              "label": "Schloss"
+            }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild (wenn „Bilder statt Icons“)"
+        },
+        {
+          "type": "text",
+          "id": "image_placeholder",
+          "label": "Motivbeschreibung",
+          "default": "[[PLATZHALTER: Foto – Motiv]]"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Dachzeile"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Titel"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Preis / Hinweis (z. B. „ab 20 €“)"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link – Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link – Ziel"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kacheln / Spalten",
+      "blocks": [
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        },
+        {
+          "type": "column"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

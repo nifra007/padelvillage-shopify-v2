@@ -1,0 +1,30 @@
+{%- comment -%}
+  Preis mit „ab“-Logik (wie Perlenreich).
+  Parameter: product (Pflicht), variant (optional), show_from (bool, Standard aus Theme-Einstellung)
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign use_from = show_from
+  if use_from == nil
+    assign use_from = settings.card_show_from
+  endif
+  assign price = target.price
+  assign compare_at = target.compare_at_price
+  if variant == nil and use_from and product.price_varies
+    assign price = product.price_min
+    assign compare_at = nil
+  endif
+-%}
+<div class="price{% if compare_at > price %} price--sale{% endif %}{% if product.available == false %} price--sold-out{% endif %}" data-price>
+  {%- if price == 0 and product.gift_card? == false -%}
+    <span class="price__regular placeholder-inline">[[PLATZHALTER: Preis]]</span>
+  {%- else -%}
+    {%- if variant == nil and use_from and product.price_varies -%}
+      <span class="price__from">{{ 'products.product.price_from' | t }}</span>
+    {%- endif -%}
+    <span class="price__regular">{{ price | money }}</span>
+    {%- if compare_at > price -%}
+      <s class="price__compare"><span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>{{ compare_at | money }}</s>
+    {%- endif -%}
+  {%- endif -%}
+</div>

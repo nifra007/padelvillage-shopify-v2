@@ -1,0 +1,414 @@
+{
+  "sections": {
+    "hero_1": {
+      "type": "hero",
+      "settings": {
+        "image_placeholder": "[[PLATZHALTER: Foto – Doppel-Court in der Halle Soest]]",
+        "overlay": 40,
+        "layout": "overlay",
+        "height": "medium",
+        "alignment": "left",
+        "color_scheme": "scheme-4",
+        "eyebrow": "Padel Soest",
+        "heading": "Padel in Soest – dein Court bei Padel Village",
+        "is_page_title": true,
+        "text": "<p>Du suchst nach einem Ort, um in Soest Padel zu spielen? Bei Padel Village entsteht eine moderne Indoor-Anlage mit vier Courts mitten in der Region. Padel ist die dynamische Mischung aus Tennis und Squash – gespielt auf einem verglasten Court, bei dem die Wände Teil des Spiels sind. Das macht jeden Ballwechsel spannend und sorgt dafür, dass Padel so schnell süchtig macht.</p>",
+        "button_1_label": "Zur Platzbuchung",
+        "button_1_link": "/booking",
+        "button_1_style": "book",
+        "button_2_label": "So funktioniert's",
+        "button_2_link": "/pages/so-funktionierts",
+        "button_2_style": "secondary"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "court",
+            "text": "4 Indoor-Courts"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "racket",
+            "text": "Schlägerverleih"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "parking",
+            "text": "Kostenlos parken"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "icon": "check",
+            "text": "Ohne Mitgliedschaft"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
+    },
+    "multicolumn_2": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Vier Courts für jedes Spielformat",
+        "text": "<p>Bei uns spielst du auf <strong>zwei Doppel-Courts</strong> (2 gegen 2) und <strong>zwei Single-Courts</strong> (1 gegen 1). Egal ob ihr zu viert eine lockere Runde dreht oder zu zweit ein intensives Duell austragt – der passende Court steht bereit. Alle Plätze sind vollverglast, mit hochwertigem Belag und moderner LED-Beleuchtung ausgestattet.</p>",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 2,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "court",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "2 Doppel-Courts",
+            "text": "<p>Das klassische Padel-Erlebnis für vier Spieler – der Standard, den du aus jeder Halle kennst.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "single",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "2 Single-Courts",
+            "text": "<p>Schmaler, schneller, intensiver: ideal für ein Duell zu zweit, wenn kein Vierer zustande kommt.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2"
+      ]
+    },
+    "rich_text_3": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Zwei Single-Courts – der Unterschied in Soest",
+        "is_page_title": false,
+        "text": "<p>Die meisten Padelhallen bauen fast ausschließlich Doppel-Courts – Single-Courts sind die Ausnahme. Bei uns sind es gleich zwei. Das heißt für dich: Du bist nicht darauf angewiesen, vier Leute zusammenzubekommen. Zu zweit spontan nach Feierabend spielen funktioniert bei uns genauso gut wie die geplante Vierer-Runde am Wochenende.</p><p>Mehr zum schmaleren Feld, zur Taktik im 1-gegen-1 und wie du deinen Single-Court buchst, findest du auf der <a href=\"/pages/single-court\">eigenen Single-Court-Seite</a>.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "multicolumn_4": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "So einfach spielst du bei uns Padel",
+        "text": "<p>Du zahlst pro Court, nicht pro Person – aufgeteilt auf mehrere Spieler wird Padel damit richtig günstig.</p>",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 3,
+        "style": "cards",
+        "alignment": "left",
+        "numbered": true,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-3",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Court buchen",
+            "text": "<p>Zur Eröffnung reservierst du deinen Court online – freie Zeiten siehst du dann direkt in der Buchung.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Vorbeikommen & Schläger leihen",
+            "text": "<p>Falls du keine eigene Ausrüstung hast, bekommst du Schläger und Bälle direkt bei uns.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Spielen",
+            "text": "<p>90 Minuten Padel, so oft du willst – ohne Mitgliedschaft und ohne Verpflichtungen.</p>",
+            "price": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    },
+    "rich_text_5": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Für Einsteiger und Fortgeschrittene",
+        "is_page_title": false,
+        "text": "<p>Noch nie gespielt? Padel ist der ideale Einstiegssport. Die Regeln sind schnell erklärt, die ersten Ballwechsel gelingen fast von allein. Wer strukturiert lernen möchte, startet später mit einem Schnupper- oder Anfängerkurs bei unseren Coaches. Ambitionierte Spieler verbessern im Training Technik und Taktik – und messen sich bei Events und Turnieren in der Halle.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "rich_text_6": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Zentral in Soest, stark für die Region",
+        "is_page_title": false,
+        "text": "<p>Padel Village liegt am Overweg 27, 59494 Soest, gut erreichbar mit dem Auto und mit kostenlosen Parkplätzen direkt vor der Tür. Als zentrale Indoor-Halle sind wir Anlaufpunkt für den gesamten Kreis Soest – von Lippstadt bis Werl.</p>",
+        "alignment": "left",
+        "width": "narrow",
+        "button_1_label": "",
+        "button_1_link": "",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-2",
+        "padding": "medium",
+        "anchor": ""
+      }
+    },
+    "faq_7": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Häufige Fragen zu Padel in Soest",
+        "text": "",
+        "layout": "side",
+        "show_category_nav": false,
+        "schema_markup": true,
+        "color_scheme": "scheme-1",
+        "padding": "medium",
+        "anchor": ""
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Wo kann man in Soest Padel spielen?",
+            "answer": "<p>Bei Padel Village, Overweg 27 in Soest, auf vier modernen Indoor-Courts – zwei Doppel-Courts und zwei Single-Courts. Die Halle eröffnet [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]].</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Brauche ich eine eigene Ausrüstung?",
+            "answer": "<p>Nein, Schläger und Bälle kannst du vor Ort leihen. Bring nur saubere Hallenschuhe und Sportkleidung mit.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Wie viele Personen brauche ich?",
+            "answer": "<p>Klassisch spielt man Padel zu viert im Doppel. Für 1-gegen-1 stehen bei uns zwei Single-Courts bereit.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Muss ich Mitglied sein?",
+            "answer": "<p>Nein, eine Mitgliedschaft ist nicht nötig. Du buchst einzelne Slots flexibel – ohne Verein, ohne Verpflichtung.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ]
+    },
+    "multicolumn_8": {
+      "type": "multicolumn",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Das könnte dich auch interessieren",
+        "text": "",
+        "header_alignment": "left",
+        "link_label": "",
+        "link_url": "",
+        "columns_desktop": 4,
+        "style": "outline",
+        "alignment": "left",
+        "numbered": false,
+        "show_images": false,
+        "image_ratio": "landscape",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "primary",
+        "color_scheme": "scheme-1",
+        "padding": "small",
+        "anchor": ""
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Moderne Padelhalle in Soest",
+            "text": "<p>Ausstattung, Courts und Komfort im Überblick.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padelhalle-soest"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Indoor Padel in Soest",
+            "text": "<p>Warum du bei jedem Wetter spielen kannst.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/indoor-padel-soest"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel spielen in Soest",
+            "text": "<p>Der einfachste Weg auf den Court – auch ohne Erfahrung.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-spielen-soest"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Padel im Kreis Soest",
+            "text": "<p>Die Halle für die ganze Region.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/padel-kreis-soest"
+          }
+        },
+        "column_5": {
+          "type": "column",
+          "settings": {
+            "icon": "none",
+            "image_placeholder": "",
+            "badge": "",
+            "title": "Single-Court – Padel 1 gegen 1",
+            "text": "<p>2 Single-Courts für ein Duell zu zweit.</p>",
+            "price": "",
+            "link_label": "Mehr erfahren",
+            "link": "/pages/single-court"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4",
+        "column_5"
+      ]
+    },
+    "cta_box_9": {
+      "type": "cta-box",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Bereit für dein erstes Match in Soest?",
+        "text": "<p>Sieh dir den aktuellen Stand zur Platzbuchung an und sei dabei, wenn wir [[PLATZHALTER: Eröffnungsdatum – bisher „Ende 2026“]] eröffnen.</p>",
+        "button_label": "Padel Court in Soest buchen",
+        "button_link": "/booking",
+        "button_2_label": "",
+        "button_2_link": "",
+        "color_scheme": "scheme-4",
+        "padding": "medium"
+      }
+    }
+  },
+  "order": [
+    "hero_1",
+    "multicolumn_2",
+    "rich_text_3",
+    "multicolumn_4",
+    "rich_text_5",
+    "rich_text_6",
+    "faq_7",
+    "multicolumn_8",
+    "cta_box_9"
+  ]
+}
